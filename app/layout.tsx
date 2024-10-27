@@ -3,15 +3,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import {Header, Footer} from '@/app/ui/header-footer-main'
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const nahid = localFont({
+  src: "./fonts/Nahid.woff",
+  variable: "--font-nahid"
 });
 
 export const metadata: Metadata = {
@@ -25,13 +19,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" dir="rtl">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-		style={{direction:'rtl'}}
+        className={`${nahid.variable} antialiased`}
       >
 		<Header/>
-        {children}
+        <div className="min-h-[60vh]">{children}</div>
 		<Footer/>
       </body>
     </html>
