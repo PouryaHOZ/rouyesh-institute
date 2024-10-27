@@ -11,18 +11,18 @@ export function Header(){
 	</header>)
 }
 export function Footer(){
-	return(<footer className="flex flex-row flex-wrap px-4 shadow-inner pt-2">
-		<div className="basis-1/3 flex-col flex">
+	return(<footer className="flex flex-col gap-10 sm:gap-0 sm:flex-row flex-wrap px-4 shadow-inner pt-2 justify-between">
+		<div className=" flex-col flex">
 			<h1 className="text-2xl font-bold mb-2">راهنمای سایت</h1>
 		</div>
-		<div className="basis-1/3 flex-col flex gap-2">
+		<div className=" flex-col flex gap-2">
 			<h1 className="text-2xl font-bold mb-2">آموزشگاه رویش</h1>
 			<div className="flex flex-col">
 				<Link className="link" href="/aboutus">درباره ما</Link>
 				<Link className="link" href="/contactus">تماس با ما</Link>
 			</div>
 		</div>
-		<div className="basis-1/3 flex-col flex gap-2">
+		<div className=" flex-col flex gap-2">
 			<h1 className="text-2xl font-bold mb-2">راه های ارتباطی</h1>
 			<div className="flex flex-col flex-wrap gap-4">
 				<div className="flex flex-row w-full flex-wrap justify-evenly">

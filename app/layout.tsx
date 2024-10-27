@@ -24,7 +24,7 @@ export default function RootLayout({
         className={`${nahid.variable} antialiased`}
       >
 		<Header/>
-        <div className="min-h-[60vh]">{children}</div>
+        <main className="min-h-[60vh]">{children}</main>
 		<Footer/>
       </body>
     </html>
