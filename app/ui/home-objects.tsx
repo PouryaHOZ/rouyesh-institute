@@ -28,8 +28,8 @@ export function IntroductionBanners(){
 			</div>
 	</ShowOnView>
 		<ShowOnView id="b212">
-			<BannerShowcase t="0" xJump="320" n="4" className="h-[432px] mx-auto text-white">
-				<ClassShopList t='0'/>
+			<BannerShowcase xJump={320} n={4} className="h-[432px] mx-auto text-white">
+				<ClassShopList t={0}/>
 			</BannerShowcase>
 		</ShowOnView>
 		<ShowOnView id="b221">
@@ -40,8 +40,8 @@ export function IntroductionBanners(){
 		</div>
 		</ShowOnView>
 		<ShowOnView id="b222">
-			<BannerShowcase t="1" xJump="320" n="4" className="h-[432px] mx-auto text-white">
-				<ClassShopList t='1'/>
+			<BannerShowcase xJump={320} n={4} className="h-[432px] mx-auto text-white">
+				<ClassShopList t={1}/>
 			</BannerShowcase>
 		</ShowOnView>
 	</>)

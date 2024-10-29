@@ -1,11 +1,9 @@
 import Image from "next/image";
-import {useEffect} from "react";
 import {ShowOnView} from '@/app/lib/clientFunc';
 import classroomImg from '@/public/img/classroom.jpeg'
 import {HomeTopFloatingTexts, IntroductionBanners} from '@/app/ui/home-objects'
 
 export default function Home() {
-	const colorL = [0]
   return (<>
 	<ShowOnView id="b1">
 	<div className="h-[600px] home-first-banner-shade overflow-clip">

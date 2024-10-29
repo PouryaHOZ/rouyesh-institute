@@ -1,7 +1,7 @@
 'use client';
-import {useEffect, useState, createElement} from "react";
+import {useEffect, useState} from "react";
 
-export function ShowOnView({children, id}){
+export function ShowOnView({children, id} : {children: React.ReactNode, id: string}){
 	const [state, changeState]= useState("0%");
 	useEffect(()=>{
 		const el = document.getElementById(id)

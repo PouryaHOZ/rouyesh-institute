@@ -3,7 +3,7 @@ import Image from "next/image"
 import {CheckIcon} from "@heroicons/react/24/solid"
 import {clsx} from "clsx"
 
-export function ClassShopList({t}){
+export function ClassShopList({ t }: { t: number }){
 	const classList = [[
 		{
 			title:"انگلیسی",
@@ -79,8 +79,8 @@ export function ClassShopList({t}){
 		{classList[t].map((e,i)=>{
 			return (<div style={{color:"black"}} key={i} className="inline-block">
 				<div className={clsx("aspect-[16/9] flex flex-col gap-2 w-72 pb-2 border-solid border-8 rounded-2xl shadow-md items-center justify-evenly m-4",
-					{"bg-sky-50 border-blue-300":t==='0',
-					"bg-amber-50 border-amber-300":t==='1',
+					{"bg-sky-50 border-blue-300":t==0,
+					"bg-amber-50 border-amber-300":t==1,
 				})}>
 				<Image src={Logo} className="size-16" alt="آموزشگاه رویش"/>
 				<h1 className="font-bold text-3xl w-full text-center shadow-sm pb-2">{e.title}</h1>
@@ -90,8 +90,8 @@ export function ClassShopList({t}){
 					})}
 				</div>
 				<button className={clsx("border-2 border-solid rounded-2xl px-4 py-0.5 text-xl focus:ring",
-					{"bg-white active:bg-blue-200 hover:bg-blue-50 border-blue-500 focus:ring-blue-200":t==="0",
-					"bg-white active:bg-amber-200 hover:bg-amber-50 border-amber-500 focus:ring-amber-200":t==="1",})}>مطالعه بیشتر و ثبت نام</button>
+					{"bg-white active:bg-blue-200 hover:bg-blue-50 border-blue-500 focus:ring-blue-200":t==0,
+					"bg-white active:bg-amber-200 hover:bg-amber-50 border-amber-500 focus:ring-amber-200":t==1,})}>مطالعه بیشتر و ثبت نام</button>
 			</div></div>)
 		})}
 	</>)
