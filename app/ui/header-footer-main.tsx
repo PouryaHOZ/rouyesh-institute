@@ -6,12 +6,12 @@ import Instagram from '@/public/img/instagram.svg'
 import Link from "next/link"
 
 export function Header(){
-	return(<header className="h-16 px-2 w-screen shadow-sm">
+	return(<header className="h-16 px-2 w-full shadow-sm fixed backdrop-blur-md z-10">
 		<Image className="size-16" src={Logo} alt="آموزشگاه رویش"/>
 	</header>)
 }
 export function Footer(){
-	return(<footer className="flex flex-col gap-10 sm:gap-0 sm:flex-row flex-wrap px-4 shadow-inner pt-2 justify-between">
+	return(<><footer className="flex flex-col gap-10 sm:gap-0 sm:flex-row flex-wrap px-4 shadow-inner pt-2 justify-between">
 		<div className=" flex-col flex">
 			<h1 className="text-2xl font-bold mb-2">راهنمای سایت</h1>
 		</div>
@@ -40,6 +40,7 @@ export function Footer(){
 				</div>
 			</div>
 		</div>
-		<p className="mt-4 text-center text-gray-700 w-full bg-gray-100">آموزشگاه زبان رویش {new Date().getFullYear()} &copy;</p>
-	</footer>)
+	</footer>
+	<p className="mt-4 text-center text-gray-700 w-full bg-gray-100">آموزشگاه زبان رویش {new Date().getFullYear()} &copy;</p>
+	<p className="text-center text-sm text-gray-500 w-full bg-gray-100">ساخته شده توسط پوریا حبیب اله زاده</p></>)
 }

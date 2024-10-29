@@ -1,25 +1,26 @@
 import Image from "next/image";
 import {useEffect} from "react";
 import {ShowOnView} from '@/app/lib/clientFunc';
+import classroomImg from '@/public/img/classroom.jpeg'
+import {HomeTopFloatingTexts, IntroductionBanners} from '@/app/ui/home-objects'
 
 export default function Home() {
+	const colorL = [0]
   return (<>
-	<div className="h-72 bg-gradient-to-b from-blue-100 to-green-50 shadow-sm">
-		<p className="absolute right-1/2 translate-x-1/2 mt-5 text-2xl font-bold">رویش استعدادهای زبان</p>
-		<div className="flex justify-evenly w-full absolute mt-52">
-		{["Hello","Hallo","Salut","السلام علبکم"].map((e,i)=>{
-			return (<ShowOnView key={"p"+(i+1)} id={"p"+(i+1)}>
-			<p
-			style={{
-				opacity:"100%",
-				animation:"home-top-float-text 12s cubic-bezier(.65,.05,.36,1) infinite",
-				animationDelay:(Math.floor(Math.random()*10)*400+"ms"),
-				transform:"rotateZ("+(Math.floor(Math.random()*60)-30)+"deg)",
-				}}
-			className={"relative text-4xl text-"+(i==0?"red":i==1?"amber":i==2?"sky":"emerald")+"-300 duration-[2s] ease-in-out"}>{e}</p>
-			</ShowOnView>)
-		})}
+	<ShowOnView id="b1">
+	<div className="h-[600px] home-first-banner-shade overflow-clip">
+		<Image className="absolute h-[600px]" src={classroomImg}
+			style={{ objectFit: "cover", objectPosition: "center -70px"}} alt=""/>
+		<div>
+			<p style={{animation:"home-top-color-changing-text 5s infinite ease-in"}} className="backdrop-blur-sm w-fit duration-2 relative pt-5 mx-auto text-2xl rounded-2xl font-bold">رویش استعدادهای زبان</p>
+			<div className="flex justify-evenly flex-wrap w-full absolute top-80 gap-20">
+				<HomeTopFloatingTexts/>
+			</div>
 		</div>
+	</div>
+	</ShowOnView>
+	<div className="mt-36 mx-4 mb-10 flex flex-col flex-wrap gap-10">
+		<IntroductionBanners/>
 	</div>
   </>);
 }
