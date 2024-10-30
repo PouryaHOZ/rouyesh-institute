@@ -4,12 +4,143 @@ import {PhoneIcon} from '@heroicons/react/20/solid'
 import Gmail from '@/public/img/gmail.svg'
 import Instagram from '@/public/img/instagram.svg'
 import Link from "next/link"
+import {DropdownList} from '@/app/lib/definitions'
+import {DropdownBttn} from '@/app/ui/buttons'
+
+function Nav({list} :{list: DropdownList}){
+
+	return(<>
+		{list.map((e,i)=>{
+			if (e.type) {
+				return(<><DropdownBttn title={e.title} child={e.children}/></>)
+			} else {
+				return(<Link key={"nav-bttn-"+i} className="link" href={e.href?e.href:''}>{e.title}</Link>)
+			}
+		})}
+	</>)
+}
 
 export function Header(){
+	const DropdownList: DropdownList = [
+		{
+			title:"کلاس ها",
+			type: 1,
+			children:[{
+				title:"انگلیسی",
+				children:[
+					{
+						title:"Speaking",
+						href:"/english/speaking",
+					},{
+						title:"Writing",
+						href:"/english/writing",
+					},{
+						title:"Listening",
+						href:"/english/listening",
+					},{
+						title:"کلاس های جامع",
+						href:"/english/all-in-one",
+					},{
+						title:"کلاس های خصوصی",
+						href:"/english/private",
+					},
+				]
+			},{
+				title:"فرانسوی",
+				children:[
+					{
+						title:"Speaking",
+						href:"/english/speaking",
+					},{
+						title:"Writing",
+						href:"/english/writing",
+					},{
+						title:"Listening",
+						href:"/english/listening",
+					},{
+						title:"کلاس های جامع",
+						href:"/english/all-in-one",
+					},{
+						title:"کلاس های خصوصی",
+						href:"/english/private",
+					},
+				]
+			},{
+				title:"عربی",
+				children:[
+					{
+						title:"Speaking",
+						href:"/english/speaking",
+					},{
+						title:"Writing",
+						href:"/english/writing",
+					},{
+						title:"Listening",
+						href:"/english/listening",
+					},{
+						title:"کلاس های جامع",
+						href:"/english/all-in-one",
+					},{
+						title:"کلاس های خصوصی",
+						href:"/english/private",
+					},
+				]
+			},{
+				title:"آلمانی",
+				children:[
+					{
+						title:"Speaking",
+						href:"/english/speaking",
+					},{
+						title:"Writing",
+						href:"/english/writing",
+					},{
+						title:"Listening",
+						href:"/english/listening",
+					},{
+						title:"کلاس های جامع",
+						href:"/english/all-in-one",
+					},{
+						title:"کلاس های خصوصی",
+						href:"/english/private",
+					},
+				]
+			},
+			]
+		}, {
+			title:"ترجمه",
+			type: 1,
+			children:[{
+				title:'ترجمه مدارک',
+				href:'/translation/documents',
+			},{
+				title:'ترجمه مقالات',
+				href:'/translation/articles',
+			},{
+				title:'ترجمه های اختصاصی دیگر',
+				href:'translation/request'
+			}
+			]
+		}, {
+			title:"درباره ما",
+			type: 0,
+			href:"َ/aboutus",
+		}, {
+			title:"تماس با ما",
+			type: 0,
+			href:"/contactus",
+		},{
+			title:"وبلاگ",
+			type: 0,
+			href:"/blog",
+		}
+	];
 	return(<header className="h-16 px-2 w-full shadow-sm fixed backdrop-blur-md z-10">
 		<Image className="size-16" src={Logo} alt="آموزشگاه رویش"/>
+		<Nav list={DropdownList}/>
 	</header>)
 }
+
 export function Footer(){
 	return(<><footer className="flex flex-col gap-10 sm:gap-0 sm:flex-row flex-wrap px-4 shadow-inner pt-2 justify-between">
 		<div className=" flex-col flex">

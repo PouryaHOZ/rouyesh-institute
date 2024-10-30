@@ -1,9 +1,10 @@
 'use client'
 import {useState} from 'react'
 import {ArrowRightCircleIcon, ArrowLeftCircleIcon} from "@heroicons/react/24/solid"
+
 export function BannerShowcase({xJump, children, n, className} : {xJump:number, children: React.ReactNode, n: number, className: string}){
 	const [pos, changePos] = useState(-1*(n)*xJump)
-const movement = (inp: boolean) =>{
+	const movement = (inp: boolean) =>{
 		const posN = (pos)/xJump+n*1
 		if(inp){
 			if(posN>2){
