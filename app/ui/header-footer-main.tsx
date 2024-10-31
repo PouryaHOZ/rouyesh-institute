@@ -9,22 +9,22 @@ import {DropdownBttn} from '@/app/ui/buttons'
 
 function Nav({list} :{list: DropdownList}){
 
-	return(<>
+	return(<nav className="flex flex-wrap gap-2 md:gap-5 items-center mr-2">
 		{list.map((e,i)=>{
 			if (e.type) {
-				return(<><DropdownBttn title={e.title} child={e.children}/></>)
+				return(<DropdownBttn key={"nav-bttn-"+i} title={e.title} child={e.children}/>)
 			} else {
-				return(<Link key={"nav-bttn-"+i} className="link" href={e.href?e.href:''}>{e.title}</Link>)
+				return(<Link key={"nav-bttn-"+i} className="link font-normal z-20" href={e.href?e.href:''}>{e.title}</Link>)
 			}
 		})}
-	</>)
+	</nav>)
 }
 
 export function Header(){
 	const DropdownList: DropdownList = [
 		{
 			title:"کلاس ها",
-			type: 1,
+			type: true,
 			children:[{
 				title:"انگلیسی",
 				children:[
@@ -109,10 +109,13 @@ export function Header(){
 			]
 		}, {
 			title:"ترجمه",
-			type: 1,
+			type: true,
 			children:[{
-				title:'ترجمه مدارک',
+				title:'ترجمه اسناد',
 				href:'/translation/documents',
+			},{
+				title:'ترجمه مدارک',
+				href:'/translation/certificates',
 			},{
 				title:'ترجمه مقالات',
 				href:'/translation/articles',
@@ -123,21 +126,23 @@ export function Header(){
 			]
 		}, {
 			title:"درباره ما",
-			type: 0,
+			type: false,
 			href:"َ/aboutus",
 		}, {
 			title:"تماس با ما",
-			type: 0,
+			type: false,
 			href:"/contactus",
 		},{
 			title:"وبلاگ",
-			type: 0,
+			type: false,
 			href:"/blog",
 		}
 	];
-	return(<header className="h-16 px-2 w-full shadow-sm fixed backdrop-blur-md z-10">
-		<Image className="size-16" src={Logo} alt="آموزشگاه رویش"/>
+	return(<header className="h-16 flex flex-wrap px-2 w-full shadow-sm fixed items-center backdrop-blur-md z-50">
+		<Image className="inline-block size-16 z-20" src={Logo} alt="آموزشگاه رویش"/>
 		<Nav list={DropdownList}/>
+		<Link className="link border-2 absolute left-0 ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/login">ورود / ثبت نام</Link>
+		<div className="z-10 bg-white w-full fixed h-16"/>
 	</header>)
 }
 
@@ -160,10 +165,10 @@ export function Footer(){
 					<Link className="link" href="mailto:Rouyesh@yahoo.com"> <Image className="size-10" src={Gmail} alt="جیمل"/></Link>
 					<Link className="link" target="_blank" href="https://www.instagram.com/amoozesh_zaban53"> <Image className="size-10" src={Instagram} alt="اینستاگرام"/></Link>
 				</div>
-				<div className="flex flex-row-reverse items-top gap-2">
+				<div className="flex flex-row-reverse items-top gap-3">
 					<PhoneIcon className="size-8"/>
 					<div className="flex-col" style={{direction:"ltr"}}>
-						<div className="flex-row gap-2">
+						<div className="flex-row gap-3">
 							<p><Link className="link" href="tel:08642229818">086 4222 9818</Link> - <Link className="link" href="tel:08642221418">086 4222 1418</Link></p>
 						</div>
 						<Link className="link" href="tel:09127560146">0912 756 0146</Link>
@@ -172,6 +177,6 @@ export function Footer(){
 			</div>
 		</div>
 	</footer>
-	<p className="mt-4 text-center text-gray-700 w-full bg-gray-100">آموزشگاه زبان رویش {new Date().getFullYear()} &copy;</p>
-	<p className="text-center text-sm text-gray-500 w-full bg-gray-100">ساخته شده توسط پوریا حبیب اله زاده</p></>)
+	<p className="mt-4 pb-2 text-center text-gray-700 w-full bg-gray-100">آموزشگاه زبان رویش {new Date().getFullYear()} &copy;</p>
+	<p className="text-center text-emerald-800 text-md  w-full bg-blue-100">ساخته شده توسط پوریا حبیب اله زاده</p></>)
 }
