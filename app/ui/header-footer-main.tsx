@@ -6,10 +6,11 @@ import Instagram from '@/public/img/instagram.svg'
 import Link from "next/link"
 import {DropdownList} from '@/app/lib/definitions'
 import {DropdownBttn} from '@/app/ui/buttons'
+import {navBttnList} from '@/app/lib/placeholder-data';
 
 function Nav({list} :{list: DropdownList}){
 
-	return(<nav className="flex flex-wrap gap-2 md:gap-5 items-center mr-2">
+	return(<nav className="flex flex-wrap gap-3 md:gap-5 items-center mr-3">
 		{list.map((e,i)=>{
 			if (e.type) {
 				return(<DropdownBttn key={"nav-bttn-"+i} title={e.title} child={e.children}/>)
@@ -21,127 +22,11 @@ function Nav({list} :{list: DropdownList}){
 }
 
 export function Header(){
-	const DropdownList: DropdownList = [
-		{
-			title:"کلاس ها",
-			type: true,
-			children:[{
-				title:"انگلیسی",
-				children:[
-					{
-						title:"Speaking",
-						href:"/english/speaking",
-					},{
-						title:"Writing",
-						href:"/english/writing",
-					},{
-						title:"Listening",
-						href:"/english/listening",
-					},{
-						title:"کلاس های جامع",
-						href:"/english/all-in-one",
-					},{
-						title:"کلاس های خصوصی",
-						href:"/english/private",
-					},
-				]
-			},{
-				title:"فرانسوی",
-				children:[
-					{
-						title:"Speaking",
-						href:"/english/speaking",
-					},{
-						title:"Writing",
-						href:"/english/writing",
-					},{
-						title:"Listening",
-						href:"/english/listening",
-					},{
-						title:"کلاس های جامع",
-						href:"/english/all-in-one",
-					},{
-						title:"کلاس های خصوصی",
-						href:"/english/private",
-					},
-				]
-			},{
-				title:"عربی",
-				children:[
-					{
-						title:"Speaking",
-						href:"/english/speaking",
-					},{
-						title:"Writing",
-						href:"/english/writing",
-					},{
-						title:"Listening",
-						href:"/english/listening",
-					},{
-						title:"کلاس های جامع",
-						href:"/english/all-in-one",
-					},{
-						title:"کلاس های خصوصی",
-						href:"/english/private",
-					},
-				]
-			},{
-				title:"آلمانی",
-				children:[
-					{
-						title:"Speaking",
-						href:"/english/speaking",
-					},{
-						title:"Writing",
-						href:"/english/writing",
-					},{
-						title:"Listening",
-						href:"/english/listening",
-					},{
-						title:"کلاس های جامع",
-						href:"/english/all-in-one",
-					},{
-						title:"کلاس های خصوصی",
-						href:"/english/private",
-					},
-				]
-			},
-			]
-		}, {
-			title:"ترجمه",
-			type: true,
-			children:[{
-				title:'ترجمه اسناد',
-				href:'/translation/documents',
-			},{
-				title:'ترجمه مدارک',
-				href:'/translation/certificates',
-			},{
-				title:'ترجمه مقالات',
-				href:'/translation/articles',
-			},{
-				title:'ترجمه های اختصاصی دیگر',
-				href:'translation/request'
-			}
-			]
-		}, {
-			title:"درباره ما",
-			type: false,
-			href:"َ/aboutus",
-		}, {
-			title:"تماس با ما",
-			type: false,
-			href:"/contactus",
-		},{
-			title:"وبلاگ",
-			type: false,
-			href:"/blog",
-		}
-	];
-	return(<header className="h-16 flex flex-wrap px-2 w-full shadow-sm fixed items-center backdrop-blur-md z-50">
-		<Image className="inline-block size-16 z-20" src={Logo} alt="آموزشگاه رویش"/>
-		<Nav list={DropdownList}/>
-		<Link className="link border-2 absolute left-0 ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/login">ورود / ثبت نام</Link>
+
+	return(<header className="min-h-16 flex flex-wrap px-2 w-full shadow-sm fixed items-center backdrop-blur-md z-50">
+		<Link className="inline-block size-16 z-20" href="/"><Image src={Logo} alt="آموزشگاه رویش"/></Link>
+		<Nav list={navBttnList}/>
+		<Link className="link border-2 relative mr-auto ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/login">ورود / ثبت نام</Link>
 		<div className="z-10 bg-white w-full fixed h-16"/>
 	</header>)
 }

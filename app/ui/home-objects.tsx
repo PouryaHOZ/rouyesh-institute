@@ -21,9 +21,9 @@ export function HomeTopFloatingTexts(){
 export function IntroductionBanners(){
 	return(<>
 	<ShowOnView id="b211">
-			<div className="flex flex-col flex-wrap gap-5 w-full bg-[rgb(255,236,216)] py-10 px-12 rounded-2xl border-solid h-fit w-full border-[rgb(255,209,169)] border-4 w-fit">
+			<div className="flex flex-col flex-wrap gap-5 bg-[rgb(255,236,216)] py-10 px-12 rounded-2xl border-solid h-fit border-[rgb(255,209,169)] border-4 w-full">
 					<h1 className="text-3xl text-center font-bold text-[rgb(219,102,0)]">کلاس های متنوع! زبان های متنوع!</h1>
-					<p className="text-lg text-center">آموزش زبان های انگلیسی، فرانسه، آلمانی، عربی!</p>
+					<p className="text-lg text-center">آموزش زبان های انگلیسی، فرانسه، آلمانی، ترکی!</p>
 					<p className="text-lg text-center">اساتید مجرب، سابقه چندین و چند ساله!</p>
 			</div>
 	</ShowOnView>
@@ -33,9 +33,9 @@ export function IntroductionBanners(){
 			</BannerShowcase>
 		</ShowOnView>
 		<ShowOnView id="b221">
-		<div className="flex flex-col gap-5 items-center bg-[rgb(150,255,181)] p-6 px-12 rounded-2xl border-solid border-[rgb(95,230,135)] border-4">
+		<div className="flex flex-col flex-wrap gap-5 items-center bg-[rgb(150,255,181)] p-6 px-12 rounded-2xl border-solid border-[rgb(95,230,135)] border-4">
 				<h1 className="text-3xl font-bold text-[#299900]">ترجمه حرفه ای!</h1>
-				<p className="text-lg">ترجمه انواع متون، به زبان های انگلیسی، فرانسوی، آلمانی و عربی، یا بالعکس!</p>
+				<p className="text-lg">ترجمه انواع متون، به زبان های انگلیسی، فرانسوی، آلمانی و ترکی، یا بالعکس!</p>
 				<p className="text-lg">ترجمه های عالی برای مقالات علمی و مدارک تحصیلی!</p>
 		</div>
 		</ShowOnView>

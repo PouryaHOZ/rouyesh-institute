@@ -13,18 +13,18 @@ export function DropdownBttn(
 	<button
         onMouseOver={()=>{setIsDown(true)}}
         onMouseLeave={()=>{setIsDown(false)}}
-        className="z-20 link">
+        className="z-20 link flex-col flex pt-4 sm:block sm:pt-0 items-center">
             {title}
-            <ChevronDownIcon className="size-6 inline-block mr-1"/>
+            <ChevronDownIcon className="size-4 inline-block sm:mr-0.5"/>
     </button>
     
 	<div
         onMouseOver={()=>{setIsDown(true)}}
         onMouseLeave={()=>{setIsDown(false)}}
-        style={{top:isDown?'4rem':'-15rem'}}
-        className='block w-fit gap-2 max-h-64 hover:top-14 fixed border-solid border-2 duration-1000 bg-white to-20% pt-2'>
+        style={{top:isDown?'4rem':'-60rem'}}
+        className='block w-fit gap-2 max-h-64 hover:top-14 fixed border-solid border-2 duration-1000 bg-white to-20% p-2'>
             {child && child.map((e, i) => (
-                        e.children?(<div key={i} className="inline-block mx-2"><div className="flex flex-col flex-wrap pb-2">
+                        e.children?(<div key={i} className="inline-block mx-2"><div className="flex flex-col flex-wrap">
                             <h1 className="text-2xl font-bold mb-2 border-b-2 border-solid border-gray-500 pb-2 w-full">{e.title}</h1>
                             {Array.isArray(e.children) && e.children.map((c, j) => (
                                 <Link key={j} className='link' href={c.href?c.href:''}>

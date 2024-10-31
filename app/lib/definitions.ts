@@ -6,3 +6,8 @@ export interface DropdownItem {
 }
 
 export type DropdownList = DropdownItem[];
+
+export interface BannerShowcaseItem {
+    title: string;
+    features: string[];
+}
