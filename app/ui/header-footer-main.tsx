@@ -165,11 +165,11 @@ export function Footer(){
 					<Link className="link" href="mailto:Rouyesh@yahoo.com"> <Image className="size-10" src={Gmail} alt="جیمل"/></Link>
 					<Link className="link" target="_blank" href="https://www.instagram.com/amoozesh_zaban53"> <Image className="size-10" src={Instagram} alt="اینستاگرام"/></Link>
 				</div>
-				<div className="flex flex-row-reverse items-top gap-3">
+				<div className="flex flex-row-reverse items-top gap-4">
 					<PhoneIcon className="size-8"/>
 					<div className="flex-col" style={{direction:"ltr"}}>
-						<div className="flex-row gap-3">
-							<p><Link className="link" href="tel:08642229818">086 4222 9818</Link> - <Link className="link" href="tel:08642221418">086 4222 1418</Link></p>
+						<div className="flex-row gap-6">
+							<p className="gap-2 flex flex-wrap"><Link className="link" href="tel:08642229818">086 4222 9818</Link> - <Link className="link" href="tel:08642221418">086 4222 1418</Link></p>
 						</div>
 						<Link className="link" href="tel:09127560146">0912 756 0146</Link>
 					</div>
