@@ -19,6 +19,18 @@ export default function Translation (){
                     <option value="2">ترجمه مقالات</option>
                     <option value="3">ترجمه غیره</option>
                 </select>
+                <label> ترجمه از: <select name="TranslateFrom" className="bg-white border-4 border-pink-400 rounded-2xl py-2 px-4 shadow-md hover:bg-pink-50 focus:ring focus:ring-pink-300">
+                    <option value="0">انگلیسی</option>
+                    <option value="1">ترکی</option>
+                    <option value="2">آلمانی</option>
+                    <option value="3">فرانسوی</option>
+                </select></label>
+                <label> ترجمه به: <select name="TranslateTo" className="bg-white border-4 border-pink-400 rounded-2xl py-2 px-4 shadow-md hover:bg-pink-50 focus:ring focus:ring-pink-300">
+                    <option value="0">انگلیسی</option>
+                    <option value="1">ترکی</option>
+                    <option value="2">آلمانی</option>
+                    <option value="3">فرانسوی</option>
+                </select></label>
                 <button className="bg-white hover:bg-pink-50 py-2 px-4 border-pink-400 border-4 rounded-2xl shadow-md focus:ring focus:ring-pink-300" type='submit'>ارسال</button>
                 </div>
                 <textarea name="description" placeholder="توضیحات" className="bg-white hover:bg-pink-50 py-2 px-4 border-pink-400 border-4 rounded-2xl shadow-md accent-pink-300"></textarea>
