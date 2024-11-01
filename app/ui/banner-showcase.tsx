@@ -3,7 +3,7 @@ import {useState} from 'react'
 import {ArrowRightCircleIcon, ArrowLeftCircleIcon} from "@heroicons/react/24/solid"
 
 export function BannerShowcase({xJump, children, n, className} : {xJump:number, children: React.ReactNode, n: number, className: string}){
-	const [pos, changePos] = useState(-1*(n)*xJump)
+	const [pos, changePos] = useState(-1*(n)*xJump+36)
 	const movement = (inp: boolean) =>{
 		const posN = (pos)/xJump+n*1
 		if(inp){
@@ -18,11 +18,13 @@ export function BannerShowcase({xJump, children, n, className} : {xJump:number, 
 			else changePos(pos-xJump*1)
 		}
 	}
-	return (<div className={"w-[90vw] overflow-clip "+className}>
-		<div className="overflow-clip banner-showcase h-full">
+	return (<div className={"w-full overflow-clip h-fit py-4 "+className}>
+		<div className="banner-showcase h-full">
 			<div className="flex flex-nowrap w-max relative duration-[1s]" style={{right:(pos+"px")}}>{children}{children}{children}</div>
 		</div>
-		<ArrowRightCircleIcon onClick={()=>movement(true)} className="text-black relative size-12 bottom-1/2 inline mr-6 hover:cursor-pointer"/>
-		<ArrowLeftCircleIcon onClick={()=>movement(false)} style={{right:"calc(100% - 134px)"}} className="text-black relative size-12 bottom-1/2 inline hover:cursor-pointer"/>
+		<div className="flex relative bottom-1/2">
+			<ArrowRightCircleIcon onClick={()=>movement(true)} className="text-black size-12 mr-6 hover:cursor-pointer"/>
+			<ArrowLeftCircleIcon onClick={()=>movement(false)} className="text-black size-12 mr-auto ml-6 hover:cursor-pointer"/>
+		</div>
 	</div>);
 }

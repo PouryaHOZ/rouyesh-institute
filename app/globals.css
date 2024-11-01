@@ -28,7 +28,7 @@
 }
 
 .button {
-	@apply  border-2 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-amber-200;
+	@apply  border-2 border-solid border-amber-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-amber-200 hover:bg-amber-50 focus:ring focus:ring-amber-200;
 }
 
 @keyframes home-top-float-text{

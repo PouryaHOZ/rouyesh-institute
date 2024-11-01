@@ -17,7 +17,7 @@ export default function Home() {
 		</div>
 	</div>
 	</ShowOnView>
-	<div className="mt-36 mx-4 mb-10 flex flex-col flex-wrap gap-10">
+	<div className="mt-36 mx-auto mb-10 flex flex-col flex-wrap gap-10 container">
 		<IntroductionBanners/>
 	</div>
   </>);

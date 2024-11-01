@@ -1,4 +1,6 @@
-import {DropdownList, BannerShowcaseItem} from '@/app/lib/definitions';
+import {DropdownList,
+     BannerShowcaseItem,
+     CommentOverInstitute,} from '@/app/lib/definitions';
 
 export const navBttnList: DropdownList = [
     {
@@ -9,19 +11,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"/english/speaking",
+                    href:"courses/english/speaking",
                 },{
                     title:"Writing",
-                    href:"/english/writing",
+                    href:"courses/english/writing",
                 },{
                     title:"Listening",
-                    href:"/english/listening",
+                    href:"courses/english/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"/english/all-in-one",
+                    href:"courses/english/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"/english/private",
+                    href:"courses/english/private",
                 },
             ]
         },{
@@ -29,19 +31,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"/french/speaking",
+                    href:"courses/french/speaking",
                 },{
                     title:"Writing",
-                    href:"/french/writing",
+                    href:"courses/french/writing",
                 },{
                     title:"Listening",
-                    href:"/french/listening",
+                    href:"courses/french/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"/french/all-in-one",
+                    href:"courses/french/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"/french/private",
+                    href:"courses/french/private",
                 },
             ]
         },{
@@ -49,19 +51,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"/turkey/speaking",
+                    href:"courses/turkish/speaking",
                 },{
                     title:"Writing",
-                    href:"/turkey/writing",
+                    href:"courses/turkish/writing",
                 },{
                     title:"Listening",
-                    href:"/turkey/listening",
+                    href:"courses/turkish/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"/turkey/all-in-one",
+                    href:"courses/turkish/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"/turkey/private",
+                    href:"courses/turkish/private",
                 },
             ]
         },{
@@ -69,19 +71,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"/germany/speaking",
+                    href:"courses/german/speaking",
                 },{
                     title:"Writing",
-                    href:"/germany/writing",
+                    href:"courses/german/writing",
                 },{
                     title:"Listening",
-                    href:"/germany/listening",
+                    href:"courses/german/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"/germany/all-in-one",
+                    href:"courses/german/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"/germany/private",
+                    href:"courses/german/private",
                 },
             ]
         },
@@ -128,6 +130,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
+        href:'/courses/english',
     },{
         title:"ترکی",
         features:[
@@ -136,6 +139,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
+        href:'/courses/turkish',
     },{
         title:"فرانسوی",
         features:[
@@ -144,6 +148,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
+        href:'/courses/french',
     },{
         title:"آلمانی",
         features:[
@@ -152,6 +157,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
+        href:'/courses/german',
     },
     ],[
         {
@@ -162,6 +168,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
+        href:'/translation/english',
         },			{
         title:"فرانسوی",
         features:[
@@ -170,6 +177,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
+        href:'/translation/french',
         },			{
         title:"ترکی",
         features:[
@@ -178,6 +186,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
+        href:'/translation/turkish',
         },			{
         title:"آلمانی",
         features:[
@@ -186,6 +195,37 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
+        href:'/translation/german',
         },
     ],
 ];
+
+import noProfile from '@/public/img/noprofile.svg'
+export const InsightsOverTransition: CommentOverInstitute[] = [
+    {
+        name:"محمدعلی نکونام",
+        position:"دانشجو",
+        comment:"از موسسه شما خیلی متشکرم! باکمک شما تونستم مقاله پایان نامه ام رو در سطح آکادمیک ترجمه کنم و اون رو به نشریات خارجی ارائه کنم!",
+        profile:noProfile,
+    },{
+        name:"جواد طالبی",
+        position:"حسابدار",
+        comment:"خیلی از اسناد رو نمی تونستم به درستی ترجمه کنم، اما با کمک موسسه شما به راحتی تونستم!",
+        profile:noProfile,
+    },{
+        name:"پوریا کریمی",
+        position:"مدیر IT",
+        comment:"چندتا از اسناد رو برای بررسی گرامر و سطح آکادمیک ترجمه به شما ارائه دادم. از نتیجه خیلی راضیم!",
+        profile:noProfile,
+    },{
+        name:"زهرا خلیلی",
+        position:"محقق، دکتری زیست شناسی",
+        comment:"برای ترجمه بعضی از مقالات به فارسی به شما مراجعه کردم. خیلی مفید بود. ممنونم!",
+        profile:noProfile,
+    },{
+        name:"مرضیه حسینی",
+        position:"فوق لیسانس ریاضیات",
+        comment:"نیاز به ترجمه بعضی مدارک برای مهاجرت داشتم. از کیفیت ترجمه راضیم. متشکرم!",
+        profile:noProfile,
+    }
+]

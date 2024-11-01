@@ -10,4 +10,12 @@ export type DropdownList = DropdownItem[];
 export interface BannerShowcaseItem {
     title: string;
     features: string[];
+    href: string;
+}
+
+export interface CommentOverInstitute {
+    name: string;
+    position: string;
+    comment: string;
+    profile: string;
 }
