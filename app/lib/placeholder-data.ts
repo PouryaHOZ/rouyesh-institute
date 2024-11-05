@@ -229,3 +229,13 @@ export const InsightsOverTransition: CommentOverInstitute[] = [
         profile:noProfile,
     }
 ]
+import imgA from '@/public/img/takhmin-taraz.png'
+import imgB from '@/public/img/shabih-saz-jalaseh.png'
+import imgC from '@/public/img/darsadgir.png'
+import imgD from '@/public/img/mosaheh.png'
+import { StaticImageData } from 'next/image';
+export const homeImgListA: StaticImageData[] = [imgA,
+    imgB,
+    imgC,
+    imgD,
+]
