@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import 'video.js/dist/video-js.css';
 import {Header, Footer} from '@/app/ui/header-footer-main'
 
 const nahid = localFont({

@@ -11,19 +11,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"courses/english/speaking",
+                    href:"/courses/english/speaking",
                 },{
                     title:"Writing",
-                    href:"courses/english/writing",
+                    href:"/courses/english/writing",
                 },{
                     title:"Listening",
-                    href:"courses/english/listening",
+                    href:"/courses/english/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"courses/english/all-in-one",
+                    href:"/courses/english/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"courses/english/private",
+                    href:"/courses/english/private",
                 },
             ]
         },{
@@ -31,19 +31,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"courses/french/speaking",
+                    href:"/courses/french/speaking",
                 },{
                     title:"Writing",
-                    href:"courses/french/writing",
+                    href:"/courses/french/writing",
                 },{
                     title:"Listening",
-                    href:"courses/french/listening",
+                    href:"/courses/french/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"courses/french/all-in-one",
+                    href:"/courses/french/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"courses/french/private",
+                    href:"/courses/french/private",
                 },
             ]
         },{
@@ -51,19 +51,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"courses/turkish/speaking",
+                    href:"/courses/turkish/speaking",
                 },{
                     title:"Writing",
-                    href:"courses/turkish/writing",
+                    href:"/courses/turkish/writing",
                 },{
                     title:"Listening",
-                    href:"courses/turkish/listening",
+                    href:"/courses/turkish/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"courses/turkish/all-in-one",
+                    href:"/courses/turkish/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"courses/turkish/private",
+                    href:"/courses/turkish/private",
                 },
             ]
         },{
@@ -71,19 +71,19 @@ export const navBttnList: DropdownList = [
             children:[
                 {
                     title:"Speaking",
-                    href:"courses/german/speaking",
+                    href:"/courses/german/speaking",
                 },{
                     title:"Writing",
-                    href:"courses/german/writing",
+                    href:"/courses/german/writing",
                 },{
                     title:"Listening",
-                    href:"courses/german/listening",
+                    href:"/courses/german/listening",
                 },{
                     title:"کلاس های جامع",
-                    href:"courses/german/all-in-one",
+                    href:"/courses/german/all-in-one",
                 },{
                     title:"کلاس های خصوصی",
-                    href:"courses/german/private",
+                    href:"/courses/german/private",
                 },
             ]
         },
@@ -102,7 +102,7 @@ export const navBttnList: DropdownList = [
             href:'/translation/articles',
         },{
             title:'ترجمه های اختصاصی دیگر',
-            href:'translation/request'
+            href:'/translation/request'
         }
         ]
     }/*, {
@@ -229,13 +229,93 @@ export const InsightsOverTransition: CommentOverInstitute[] = [
         profile:noProfile,
     }
 ]
-import imgA from '@/public/img/takhmin-taraz.png'
-import imgB from '@/public/img/shabih-saz-jalaseh.png'
-import imgC from '@/public/img/darsadgir.png'
-import imgD from '@/public/img/mosaheh.png'
-import { StaticImageData } from 'next/image';
-export const homeImgListA: StaticImageData[] = [imgA,
-    imgB,
-    imgC,
-    imgD,
+
+export const InsightsOverCourses:CommentOverInstitute[] = [
+    {
+        name:"علیرضا خیابانی",
+        position:"دانشجو صنایع",
+        comment:"کلاس های خیلی خوبی برگذار کردید. خیلی در انگلیسی پیشرفت کردم و الان زبانم عالی شده. از موسسه شما متشکرم",
+        profile:noProfile,
+    },{
+        name:"آرتین صبوحی",
+        position:"فارغ التحصیل",
+        comment:"موسسه خوبی دارید. از کلاسا راضیم. زبانم الان خیلی خوب شده و این رو مدیون معلم های خوبم هستم",
+        profile:noProfile,
+    },{
+        name:"میثم خلیلی",
+        position:"فارغ التحصیل",
+        comment:"من کلاس فرانسه شرکت کردم. از استاد متشکرم، خیلی دلسوز و مفید بودند. ممنون از موسسه خوبتون",
+        profile:noProfile,
+    },{
+        name:"زینب محمدی",
+        position:"شاغل",
+        comment:"چی بگم، کلاس هاتون عالی بود! خیلی ممنونم از معلم دلسوزمون که باعث پیشرفت ما شد!",
+        profile:noProfile,
+    },{
+        name:"فریده نمازی",
+        position:"محصل",
+        comment:"من یک ساله این موسسه اومدم، و خیلی راضیم! نسبت به باقی موسسات که رفتم، حرفه ای ترند! متشکرم از موسسه خوبتون!",
+        profile:noProfile,
+    },
 ]
+
+import imgAA from '@/public/img/courses/290221031_359602819654602_6996102942761902215_n.jpg'
+import imgAB from '@/public/img/courses/290825083_1628439774193613_5607291426409119480_n.jpg'
+import imgAC from '@/public/img/courses/299360065_1564325813982741_1742224814714303395_n.jpg'
+import imgAD from '@/public/img/courses/454929514_3691852461036635_4726024220499265331_n.jpg'
+import imgBA from '@/public/img/translation/119212568_635150630763972_7122480433714862558_n.jpg'
+import imgBB from '@/public/img/translation/119657059_2933601790078142_7405603040970302038_n.jpg'
+import imgBC from '@/public/img/translation/109731502_273780347246848_9106498025802495071_n.jpg'
+import imgBD from '@/public/img/translation/115905285_128476872257447_5404238128588862964_n.jpg'
+
+import { StaticImageData } from 'next/image';
+export const homeImgListA: StaticImageData[] = [imgAA,
+    imgAB,
+    imgAC,
+    imgAD,
+]
+
+export const homeImgListB: StaticImageData[] = [imgBA,
+    imgBB,
+    imgBC,
+    imgBD,
+]
+
+import documentImgA from '@/public/img/translation/122395941_355129442263127_3387907609864178068_n.jpg'
+import documentImgB from '@/public/img/translation/147571013_725622908321941_970610252254736015_n.jpg'
+import documentImgC from '@/public/img/translation/220313471_518659869443579_5186922170624400228_n.jpg'
+import documentImgD from '@/public/img/translation/109731502_273780347246848_9106498025802495071_n.jpg'
+import documentImgE from '@/public/img/translation/115905285_128476872257447_5404238128588862964_n.jpg'
+import documentImgF from '@/public/img/translation/119212568_635150630763972_7122480433714862558_n.jpg'
+
+export const translationDocumentsImgListPrev: StaticImageData[] = [documentImgA,
+    documentImgB,
+    documentImgC,
+    documentImgD,
+    documentImgE,
+    documentImgF,
+]
+
+
+import certificateImgA from '@/public/img/translation/235445247_171165991776635_8924889080708365687_n.jpg'
+import certificateImgB from '@/public/img/translation/117621990_1256971431315357_3768819759970314399_n.jpg'
+import certificateImgC from '@/public/img/translation/117961817_622254715087320_8083415095749552112_n.jpg'
+import certificateImgD from '@/public/img/translation/118644013_2787847178115123_4757915038382311154_n.jpg'
+import certificateImgE from '@/public/img/translation/119657059_2933601790078142_7405603040970302038_n.jpg'
+import certificateImgF from '@/public/img/translation/212462834_194914639126861_3526390825046136752_n.jpg'
+import certificateImgG from '@/public/img/translation/221477708_2997406370535730_3224987750764122166_n.jpg'
+export const translationCertificatesImgListPrev: StaticImageData[] = [certificateImgA,
+    certificateImgB,
+    certificateImgC,
+    certificateImgD,
+    certificateImgE,
+    certificateImgF,
+    certificateImgG,
+]
+
+import coursesImgAA from '@/public/img/courses/454929514_3691852461036635_4726024220499265331_n.jpg'
+import coursesImgAB from '@/public/img/courses/290221031_359602819654602_6996102942761902215_n.jpg'
+export const coursesImgListAA: StaticImageData[] = [coursesImgAA,
+    coursesImgAB]
+export const coursesImgListCA: StaticImageData[] = [coursesImgAA,
+        coursesImgAB]

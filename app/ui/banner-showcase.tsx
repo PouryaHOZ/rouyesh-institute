@@ -1,10 +1,21 @@
 'use client'
-import {useState} from 'react'
+import {useState, useRef, useEffect} from 'react'
 import {ArrowRightCircleIcon, ArrowLeftCircleIcon} from "@heroicons/react/24/solid"
 
-export function BannerShowcase({xJump, children, n, className} : {xJump:number, children: React.ReactNode, n: number, className: string}){
-	const [pos, changePos] = useState(-1*(n)*xJump+36)
+export function BannerShowcase({children, n, className} : {children: React.ReactNode, n: number, className?: string}){
+	const [width, setWidth] = useState(0)
+	const [pos, changePos] = useState(0)
+	const [height, setHeight] = useState(0)
+	const divRef= useRef<HTMLDivElement | null>(null)
+	useEffect(()=>{
+		if(divRef.current){
+			setHeight(divRef.current.clientHeight)
+			setWidth(divRef.current.clientWidth)
+			changePos(width/-3);
+		}
+	},[divRef.current])
 	const movement = (inp: boolean) =>{
+		const xJump = width/3/n
 		const posN = (pos)/xJump+n*1
 		if(inp){
 			if(posN>2){
@@ -18,13 +29,13 @@ export function BannerShowcase({xJump, children, n, className} : {xJump:number, 
 			else changePos(pos-xJump*1)
 		}
 	}
-	return (<div className={"w-full overflow-clip h-fit py-4 "+className}>
+	return (<div style={{height:height}} className={"w-[85vw] container overflow-clip "+className}>
 		<div className="banner-showcase h-full">
-			<div className="flex flex-nowrap w-max relative duration-[1s]" style={{right:(pos+"px")}}>{children}{children}{children}</div>
+			<div className="flex flex-nowrap w-max relative duration-[1s] gap-4" style={{right:(pos+"px")}} ref={divRef}>{children}{children}{children}</div>
 		</div>
 		<div className="flex relative bottom-1/2">
-			<ArrowRightCircleIcon onClick={()=>movement(true)} className="text-black size-12 mr-6 hover:cursor-pointer"/>
-			<ArrowLeftCircleIcon onClick={()=>movement(false)} className="text-black size-12 mr-auto ml-6 hover:cursor-pointer"/>
+			<ArrowRightCircleIcon onClick={()=>movement(true)} className="text-black opacity-50 size-12 mr-6 hover:cursor-pointer"/>
+			<ArrowLeftCircleIcon onClick={()=>movement(false)} className="text-black opacity-50 size-12 mr-auto ml-6 hover:cursor-pointer"/>
 		</div>
 	</div>);
 }

@@ -10,7 +10,7 @@ export default function ImageShowcase({src}:{src:StaticImageData[]}){
   const n:number = src.length;
     const [width, setWidth] = useState(0);
     const [pos, setPos] = useState(0)
-    const [circleState,setCircleState] = useState(Array(n).fill(0,0,n-1).fill(1,n-1,n))
+    const [circleState,setCircleState] = useState(Array(n).fill(0,0,n).fill(1,0,1))
     const [moveable,setMoveable]=useState(true);
     const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -40,7 +40,8 @@ export default function ImageShowcase({src}:{src:StaticImageData[]}){
 
     useEffect(()=>{
       if (containerRef.current){
-        setWidth(containerRef.current.clientWidth)
+          const width = containerRef.current.clientWidth;
+          setWidth(width)
       }
     },[containerRef.current])
 
@@ -54,16 +55,16 @@ export default function ImageShowcase({src}:{src:StaticImageData[]}){
       return () => clearInterval(intervalId);}
     }, [containerRef.current, pos, width, moveable]);
 
-    return(<div className="overflow-clip rounded-2xl w-full shadow-md" ref={containerRef} style={{height:(9/16*width)+"px"}}><div style={{left:pos}} className="h-full duration-500 flex gap-4 w-full relative">
+    return(<div className="overflow-clip rounded-2xl border-gray-200 border-2  shadow-md w-full max-h-96" ref={containerRef}><div style={{left:pos}} className="max-h-96 duration-500 flex gap-4 relative">
           {src.map((e,i)=>{
-             return <Image  className="h-full w-full" objectFit='contain' key={"image-"+i} src={e} alt=""/>
+             return <Image className="bg-gray-200" style={{objectFit:'contain'}} key={"image-"+i} src={e} alt=""/>
            })}</div>
            <div style={{width:width+"px"}} className="absolute w-fit flex justify-center gap-2">
             {src.map((e,i)=>{
               return <Image onClick={()=>{
                 setMoveable(false);
                 jumper(i)
-              }} style={{width:(circleState[i]?"16":"12")+"px",height:(circleState[i]?"16":"12")+"px",bottom:(!circleState[i]?"12":"16")+"px"}} className="hover:cursor-pointer relative" key={"circle-"+i} src={circleState[i]?circleSolid:circleOutline} alt=""/>
+              }} style={{width:(circleState[i]?"16":"12")+"px",height:(circleState[i]?"16":"12")+"px",bottom:(!circleState[i]?"16":"20")+"px"}} className="hover:cursor-pointer relative" key={"circle-"+i} src={circleState[i]?circleSolid:circleOutline} alt=""/>
             })}
            </div>
         </div>)
