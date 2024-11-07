@@ -1,7 +1,7 @@
 'use client'
-import { useState, useEffect, useRef } from 'react';
+//import { useState, useEffect, useRef } from 'react';
 export default function Promotion({children}: {children: React.ReactNode}){
-    const [isAtBottom, setIsAtBottom] = useState(true);
+    /*const [isAtBottom, setIsAtBottom] = useState(true);
     const isAtBottomStyle= {
         position:'fixed',
         bottom:'20px',
@@ -20,6 +20,6 @@ export default function Promotion({children}: {children: React.ReactNode}){
             if (divRef.current) observer.unobserve(divRef.current)
         }
 
-    },[divRef])
-    return (<div style={(isAtBottom?isAtBottomStyle:isntAtBottomStyle)} ref={divRef}>{children}</div>)
+    },[divRef])*/
+    return (<div>{children}</div>)
 }
