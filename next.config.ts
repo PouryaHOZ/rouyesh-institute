@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'export',
-  basePath:'/rouyesh-academy',
-  assetPrefix: '/rouyesh-academy',
+  output: 'export'
   /* config options here */
 };
 
