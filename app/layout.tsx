@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import 'video.js/dist/video-js.css';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import {Header, Footer} from '@/app/ui/header-footer-main'
 
 const nahid = localFont({
@@ -30,6 +31,7 @@ export default function RootLayout({
 		<Header/>
         <main className="min-h-[100vh] pt-16 max-w-screen">{children}</main>
 		<Footer/>
+    <SpeedInsights />
       </body>
     </html>
   );
