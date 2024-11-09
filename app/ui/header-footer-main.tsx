@@ -60,7 +60,7 @@ export function Footer(){
 					</div>
 				</div>
 				<Link href="https://maps.google.com/maps?ll=35.023667,50.353972&z=16&t=m&hl=fa&gl=US&mapclient=embed&q=35%C2%B001%2725.2%22N%2050%C2%B021%2714.3%22E%2035.023667%2C%2050.353972@35.0236667,50.3539722" className="link">آدرس: ساوه، میدان مادر، خیابان شریعتی 12، کوچه داروخانه شبانه روزی<MapPinIcon className="size-8 inline-block mr-4"/></Link>
-				<iframe className="mx-auto" width="300" height="300" src="https://maps.google.com/maps?width=300&amp;height=300&amp;hl=fa&amp;coord=35.0236536,50.3530045&amp;q=35°01'25.2N+50°21'14.3E&amp;ie=UTF8&amp;t=&amp;z=17&amp;iwloc=B&amp;output=embed" scrolling="no"/>
+				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" target="_blank"><iframe title="IntitiutePlace" className="mx-auto" width="300" height="300" src="https://maps.google.com/maps?width=300&amp;height=300&amp;hl=fa&amp;coord=35.0236536,50.3530045&amp;q=35°01'25.2N+50°21'14.3E&amp;ie=UTF8&amp;t=&amp;z=17&amp;iwloc=B&amp;output=embed" scrolling="no"/></Link>
 			</div>
 		</div>
 	</footer>

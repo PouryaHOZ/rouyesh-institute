@@ -4,6 +4,7 @@ import "./globals.css";
 import 'video.js/dist/video-js.css';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import {Header, Footer} from '@/app/ui/header-footer-main'
+import Visibility from "./ui/main-layout-visibility";
 
 const nahid = localFont({
   src: "./fonts/Nahid.woff",
@@ -28,10 +29,11 @@ export default function RootLayout({
       <body
         className={`${nahid.variable} antialiased`}
       >
-		<Header/>
-        <main className="min-h-[100vh] pt-16 max-w-screen">{children}</main>
-		<Footer/>
-    <SpeedInsights />
+        <Visibility><Header/>
+        <div className="h-16 w-full"/></Visibility>
+           <main className="min-h-screen max-w-screen">{children}</main>
+        <Visibility><Footer/></Visibility>
+       <SpeedInsights />
       </body>
     </html>
   );

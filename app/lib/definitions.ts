@@ -19,3 +19,9 @@ export interface CommentOverInstitute {
     comment: string;
     profile: string;
 }
+
+export interface dashboardNavBttnItem {
+    name: string;
+    href: string;
+    icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+}

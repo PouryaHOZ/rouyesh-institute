@@ -15,7 +15,7 @@ export default function Courses(){
         preload: 'auto',
         fluid:true,
         sources: [{
-          src: '/video/Special thanks to the great teacher.mp4',
+          src: '/video/13.mp4',
           type: 'video/mp4'
         }]
       };

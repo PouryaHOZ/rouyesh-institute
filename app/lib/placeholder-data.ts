@@ -319,3 +319,30 @@ export const coursesImgListAA: StaticImageData[] = [coursesImgAA,
     coursesImgAB]
 export const coursesImgListCA: StaticImageData[] = [coursesImgAA,
         coursesImgAB]
+
+import { dashboardNavBttnItem } from '@/app/lib/definitions'
+import {UserCircleIcon, LanguageIcon, AcademicCapIcon, HomeIcon, ShoppingCartIcon} from '@heroicons/react/24/outline'
+
+export const dashboardNavBttnList: dashboardNavBttnItem[] = [
+    {
+        name:'داشبورد',
+        href:'/dashboard',
+        icon:HomeIcon,
+    },{
+        name:"دوره ها",
+        href:"/dashboard/courses",
+        icon:AcademicCapIcon,
+    },{
+        name:"ترجمه ها",
+        href:"/dashboard/translations",
+        icon:LanguageIcon,
+    },{
+        name:"فروشگاه",
+        href:"/dashboard/shop",
+        icon:ShoppingCartIcon,
+    },{
+        name:"پروفایل", 
+        href:"/dashboard/profile",
+        icon:UserCircleIcon,
+    }
+]
