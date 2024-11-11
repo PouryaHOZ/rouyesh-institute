@@ -1,20 +1,23 @@
 'use client';
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 
-export function ShowOnView({children, id} : {children: React.ReactNode, id: string}){
-	const [state, changeState]= useState("0%");
+export function ShowOnView({children} : {children: React.ReactNode}){
+	const [state, changeState]= useState(false);
+	const divRef = useRef<HTMLDivElement>(null)
 	useEffect(()=>{
-		const el = document.getElementById(id)
+		const el = divRef.current
+		if (!el) return;
 		const observer = new IntersectionObserver(entries=>{
 			if(entries[0].intersectionRatio>0) {
-				changeState("100%")
-				return 1
+				changeState(true)
+				observer.disconnect()
 			}
-			return 0;
-			
-		})
+		},{ threshold: 0.1 })
 		if(!!el) observer.observe(el)
-		
+
+		return () => {
+			observer.disconnect();
+		};
 	},[])
-	return(<div style={{opacity:state,transitionDuration:"2s"}} id={id}>{children}</div>);
+	return(<div ref={divRef} style={{opacity:state?'100%':'1%',transitionDuration:"2s"}}>{children}</div>);
 }

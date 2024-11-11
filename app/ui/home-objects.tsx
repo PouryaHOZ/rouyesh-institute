@@ -23,7 +23,7 @@ export function IntroductionBanner({
 export function HomeTopFloatingTexts(){
 	const floatingTexts =["Hello","Hallo","Salut","السلام علیکم"];
 	return (<>{floatingTexts.map((e,i)=>{
-			return (<ShowOnView key={"p"+(i+1)} id={"p"+(i+1)}>
+			return (<ShowOnView key={"p"+(i+1)}>
 			<p
 			style={{
 				opacity:"100%",
@@ -38,7 +38,7 @@ export function HomeTopFloatingTexts(){
 
 export function IntroductionBanners(){
 	return(<>
-	<ShowOnView id="b211">
+	<ShowOnView>
 		<div className="min-m-5 container mx-auto my-10 flex items-center justify-evenly pb-5 px-6 rounded-2xl border-solid mt-36 max-h-[600px] border-4 w-fit shadow-md flex-col-reverse  bg-[rgb(255,236,216)] border-[rgb(255,209,169)]">
 			<div className="flex flex-col w-full items-center flex-wrap gap-5">
 					<p className="text-lg text-center font-bold">آموزش زبان های انگلیسی، فرانسه، آلمانی، ترکی!</p>
@@ -52,13 +52,13 @@ export function IntroductionBanners(){
 			<Image quality={1} className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
 		</div>
 	</ShowOnView>
-	<ShowOnView id="b212">
+	<ShowOnView>
 		<BannerShowcase n={4} className="h-[432px] mx-auto text-white">
 			<ClassShopList t={0}/>
 		</BannerShowcase>
 	</ShowOnView>
 	
-	<ShowOnView id="b221">
+	<ShowOnView>
 		<div className="min-m-5 container mx-auto my-10 flex items-center justify-evenly pb-5 px-6 rounded-2xl border-solid mt-36 max-h-[600px] border-4 w-fit shadow-md flex-col-reverse  bg-[rgb(150,255,181)] border-[rgb(95,230,135)]">
 			<div className="flex flex-col w-full items-center flex-wrap gap-5">
 				<p className="text-lg font-bold">ترجمه انواع متون، به زبان های انگلیسی، فرانسوی، آلمانی و ترکی، یا بالعکس!</p>
@@ -69,7 +69,7 @@ export function IntroductionBanners(){
 			<Image quality={1} className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
 		</div>
 	</ShowOnView>
-	<ShowOnView id="b222">
+	<ShowOnView>
 		<BannerShowcase n={4} className="h-[432px] mx-auto text-white">
 			<ClassShopList t={1}/>
 		</BannerShowcase>

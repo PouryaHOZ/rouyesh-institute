@@ -5,7 +5,7 @@ import {HomeTopFloatingTexts, IntroductionBanners} from '@/app/ui/home-objects'
 
 export default function Home() {
   return (<>
-	<ShowOnView id="b1">
+	<ShowOnView>
 	<div className="h-[600px] home-first-banner-shade overflow-clip">
 		<Image quality={1} className="absolute h-[600px]" src={classroomImg}
 			style={{ objectFit: "cover", objectPosition: "center -70px"}} alt=""/>
