@@ -49,7 +49,7 @@ export function IntroductionBanners(){
 					<h1 className="ml-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">کلاس های متنوع!</h1>
 					<h1 className="mr-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">زبان های متنوع!</h1>
 			</div>
-			<Image className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
+			<Image quality={1} className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
 		</div>
 	</ShowOnView>
 	<ShowOnView id="b212">
@@ -66,7 +66,7 @@ export function IntroductionBanners(){
 				<Link className="link text-2xl" href='/translation'>بیشتر بدانید</Link>
 			</div>
 				<h1 className="text-4xl font-bold text-[#299900] bottom-16 relative">ترجمه حرفه ای!</h1>
-			<Image className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
+			<Image quality={1} className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
 		</div>
 	</ShowOnView>
 	<ShowOnView id="b222">

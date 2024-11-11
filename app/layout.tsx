@@ -3,9 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import 'video.js/dist/video-js.css';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Analytics } from "@vercel/analytics/react"
 import {Header, Footer} from '@/app/ui/header-footer-main'
 import Visibility from "./ui/main-layout-visibility";
+
+export const experimental_ppr = true;
 
 const nahid = localFont({
   src: "./fonts/Nahid.woff",
@@ -35,7 +36,6 @@ export default function RootLayout({
            <main className="min-h-screen max-w-screen">{children}</main>
         <Visibility><Footer/></Visibility>
        <SpeedInsights />
-       <Analytics />
       </body>
     </html>
   );

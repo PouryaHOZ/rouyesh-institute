@@ -24,7 +24,7 @@ function Nav({list} :{list: DropdownList}){
 export function Header(){
 
 	return(<header className="min-h-16 flex flex-wrap px-2 w-full shadow-lg fixed items-center backdrop-blur-md bg-white z-50">
-		<Link className="inline-block size-16 z-20" href="/"><Image src={Logo} alt="آموزشگاه رویش"/></Link>
+		<Link className="inline-block size-16 z-20" href="/"><Image quality={1} src={Logo} alt="آموزشگاه رویش"/></Link>
 		<Nav list={navBttnList}/>
 		<Link className="link border-2 relative mr-auto ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/login">ورود / ثبت نام</Link>
 		<div className="z-10 bg-white w-full fixed h-16"/>
@@ -59,8 +59,8 @@ export function Footer(){
 						<Link className="link" href="tel:09127560146">0912 756 0146</Link>
 					</div>
 				</div>
-				<Link href="https://maps.google.com/maps?ll=35.023667,50.353972&z=16&t=m&hl=fa&gl=US&mapclient=embed&q=35%C2%B001%2725.2%22N%2050%C2%B021%2714.3%22E%2035.023667%2C%2050.353972@35.0236667,50.3539722" className="link">آدرس: ساوه، میدان مادر، خیابان شریعتی 12، کوچه داروخانه شبانه روزی<MapPinIcon className="size-8 inline-block mr-4"/></Link>
-				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" target="_blank"><iframe title="IntitiutePlace" className="mx-auto" width="300" height="300" src="https://maps.google.com/maps?width=300&amp;height=300&amp;hl=fa&amp;coord=35.0236536,50.3530045&amp;q=35°01'25.2N+50°21'14.3E&amp;ie=UTF8&amp;t=&amp;z=17&amp;iwloc=B&amp;output=embed" scrolling="no"/></Link>
+				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="link">آدرس: ساوه، میدان مادر، خیابان شریعتی 12، کوچه داروخانه شبانه روزی<MapPinIcon className="size-8 inline-block mr-4"/></Link>
+				<iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3267.3222767826414!2d50.3539722!3d35.0236667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzXCsDAxJzI1LjIiTiA1MMKwMjEnMTQuMyJF!5e0!3m2!1sen!2s!4v1731311279453!5m2!1sen!2s" width="300" height="300" style={{border:0}} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>
 			</div>
 		</div>
 	</footer>

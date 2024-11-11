@@ -7,10 +7,10 @@ export default function Home() {
   return (<>
 	<ShowOnView id="b1">
 	<div className="h-[600px] home-first-banner-shade overflow-clip">
-		<Image className="absolute h-[600px]" src={classroomImg}
+		<Image quality={1} className="absolute h-[600px]" src={classroomImg}
 			style={{ objectFit: "cover", objectPosition: "center -70px"}} alt=""/>
 		<div>
-			<p style={{animation:"home-top-color-changing-text 5s infinite ease-in"}} className="backdrop-blur-sm w-fit duration-2 relative pt-5 mx-auto text-2xl rounded-2xl font-bold">رویش استعدادهای زبان</p>
+			<p style={{animation:"home-top-color-changing-text 5s infinite ease-in"}} className="backdrop-blur-sm w-fit duration-2 relative pt-5 mx-auto text-3xl rounded-2xl font-bold">رویش استعدادهای زبان</p>
 			<div className="flex justify-evenly flex-wrap w-full absolute top-80 gap-20">
 				<HomeTopFloatingTexts/>
 			</div>
