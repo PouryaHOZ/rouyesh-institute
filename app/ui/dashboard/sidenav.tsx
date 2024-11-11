@@ -7,7 +7,7 @@ import { ArrowRightEndOnRectangleIcon } from '@heroicons/react/24/outline';
 export default function Sidenav(){
     return(
         <div className="flex flex-col justify-between w-48 h-screen bg-slate-50 shadow-md">
-            <Link href="/"> <Image className="px-4 shadow-sm bg-emerald-50" alt="آموزشگاه رویش" src={Logo}/></Link>
+            <Link href="/"> <Image quality={1} className="px-4 shadow-sm bg-emerald-50" alt="آموزشگاه رویش" src={Logo}/></Link>
             <nav>
             {dashboardNavBttnList.map((e, i) => {
                 const Icon = e.icon;

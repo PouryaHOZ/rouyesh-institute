@@ -13,7 +13,7 @@ export function ClassShopList({ t }: { t: number }){
 					{"bg-sky-50 border-blue-300":t==0,
 					"bg-amber-50 border-amber-300":t==1,
 				})}>
-				<Image src={Logo} className="size-16" alt="آموزشگاه رویش"/>
+				<Image quality={1} src={Logo} className="size-16" alt="آموزشگاه رویش"/>
 				<h1 className="font-bold text-3xl w-full text-center shadow-sm pb-2">{e.title}</h1>
 				<div className=" px-2">
 					{e.features.map((e,i)=>{

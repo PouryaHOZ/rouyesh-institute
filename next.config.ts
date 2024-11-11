@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  ppr: 'incremental',
+  experimental:{
+    ppr: true,
+  }
   /*output: 'export'*/
 };
 
