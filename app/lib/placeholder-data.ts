@@ -346,3 +346,123 @@ export const dashboardNavBttnList: dashboardNavBttnItem[] = [
         icon:UserCircleIcon,
     }
 ]
+
+export const shopList = [{
+    title:'حضوری',
+    list:[{
+        title:"آمادگی آیلتس",
+        lang:1,
+        price:'--',
+    },{
+        title:"آمادگی تافل",
+        lang:1,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:1,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:2,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:3,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:4,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:1,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:2,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:3,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:4,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:1,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:2,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:3,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:4,
+        price:'--',
+    }]
+},{
+    title:"آنلاین",
+    list:[{
+        title:"آمادگی آیلتس",
+        lang:1,
+        price:'--',
+    },{
+        title:"آمادگی تافل",
+        lang:1,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:1,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:2,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:3,
+        price:'--',
+    },{
+        title:"مکالمه خصوصی",
+        lang:4,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:1,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:2,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:3,
+        price:'--',
+    },{
+        title:"کلاس گروهی",
+        lang:4,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:1,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:2,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:3,
+        price:'--',
+    },{
+        title:"کلاس خصوصی پیشرفته",
+        lang:4,
+        price:'--',
+    }]
+}]
