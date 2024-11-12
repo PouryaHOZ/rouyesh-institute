@@ -1,5 +1,7 @@
+
 import { AcademicCapIcon, CheckIcon, ClipboardDocumentListIcon } from "@heroicons/react/24/outline"
-import GetDateAPI from '@/app/lib/actions'
+import {GetDateAPI} from '@/app/lib/actions'
+
 export default function Dashboard() {
     const date = GetDateAPI();
     const classesStatus = [

@@ -44,6 +44,10 @@ export default function LoginCompletion(){
         
         await response.json();
 
+        if (response.ok) { 
+            window.location.href = '/dashboard'
+        }
+
         } catch (error) {
             console.error('Error updating session:', error);
         }
