@@ -67,7 +67,6 @@ export const authOptions: AuthOptions = {
   },
 }
 const handler = NextAuth(authOptions);
-export default handler;
 
 export { handler as POST };
 export { handler as GET };
