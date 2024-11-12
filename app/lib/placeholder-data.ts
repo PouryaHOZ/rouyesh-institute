@@ -8,101 +8,33 @@ export const navBttnList: DropdownList = [
         type: true,
         children:[{
             title:"انگلیسی",
-            children:[
-                {
-                    title:"Speaking",
-                    href:"/courses/english/speaking",
-                },{
-                    title:"Writing",
-                    href:"/courses/english/writing",
-                },{
-                    title:"Listening",
-                    href:"/courses/english/listening",
-                },{
-                    title:"کلاس های جامع",
-                    href:"/courses/english/all-in-one",
-                },{
-                    title:"کلاس های خصوصی",
-                    href:"/courses/english/private",
-                },
-            ]
+            href:"courses?lang=english",
         },{
             title:"فرانسوی",
-            children:[
-                {
-                    title:"Speaking",
-                    href:"/courses/french/speaking",
-                },{
-                    title:"Writing",
-                    href:"/courses/french/writing",
-                },{
-                    title:"Listening",
-                    href:"/courses/french/listening",
-                },{
-                    title:"کلاس های جامع",
-                    href:"/courses/french/all-in-one",
-                },{
-                    title:"کلاس های خصوصی",
-                    href:"/courses/french/private",
-                },
-            ]
+            href:"courses?lang=french",
         },{
             title:"ترکی",
-            children:[
-                {
-                    title:"Speaking",
-                    href:"/courses/turkish/speaking",
-                },{
-                    title:"Writing",
-                    href:"/courses/turkish/writing",
-                },{
-                    title:"Listening",
-                    href:"/courses/turkish/listening",
-                },{
-                    title:"کلاس های جامع",
-                    href:"/courses/turkish/all-in-one",
-                },{
-                    title:"کلاس های خصوصی",
-                    href:"/courses/turkish/private",
-                },
-            ]
+            href:"courses?lang=turkish",
         },{
             title:"آلمانی",
-            children:[
-                {
-                    title:"Speaking",
-                    href:"/courses/german/speaking",
-                },{
-                    title:"Writing",
-                    href:"/courses/german/writing",
-                },{
-                    title:"Listening",
-                    href:"/courses/german/listening",
-                },{
-                    title:"کلاس های جامع",
-                    href:"/courses/german/all-in-one",
-                },{
-                    title:"کلاس های خصوصی",
-                    href:"/courses/german/private",
-                },
-            ]
-        },
+            href:"courses?lang=german",
+        }
         ]
     }, {
         title:"ترجمه",
         type: true,
         children:[{
             title:'ترجمه اسناد',
-            href:'/translation/documents',
+            href:'/translation?for=documents',
         },{
             title:'ترجمه مدارک',
-            href:'/translation/certificates',
+            href:'/translation?for=certificates',
         },{
             title:'ترجمه مقالات',
-            href:'/translation/articles',
+            href:'/translation?for=articles',
         },{
             title:'ترجمه های اختصاصی دیگر',
-            href:'/translation/request'
+            href:'/translation?for=request'
         }
         ]
     }/*, {
@@ -130,7 +62,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
-        href:'/courses/english',
+        href:'/courses?lang=english',
     },{
         title:"ترکی",
         features:[
@@ -139,7 +71,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
-        href:'/courses/turkish',
+        href:'/courses?lang=turkish',
     },{
         title:"فرانسوی",
         features:[
@@ -148,7 +80,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
-        href:'/courses/french',
+        href:'/courses?lang=french',
     },{
         title:"آلمانی",
         features:[
@@ -157,7 +89,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "آنلاین یا حضوری، به انتخاب خود",
             "به صرفه و ارزان، در عین کیفیت و کارایی"
         ],
-        href:'/courses/german',
+        href:'/courses?lang=german',
     },
     ],[
         {
@@ -168,7 +100,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
-        href:'/translation/english',
+        href:'/translation?lang=english',
         },			{
         title:"فرانسوی",
         features:[
@@ -177,7 +109,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
-        href:'/translation/french',
+        href:'/translation?lang=french',
         },			{
         title:"ترکی",
         features:[
@@ -186,7 +118,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
-        href:'/translation/turkish',
+        href:'/translation?lang=turkish',
         },			{
         title:"آلمانی",
         features:[
@@ -195,7 +127,7 @@ export const bannerShowcaseList: BannerShowcaseItem[][] = [[
             "ترجمه انواع مقالات و نامه ها و مدارک تحصیلی",
             "با کمک مترجمین خبره و توانمند",
         ],
-        href:'/translation/german',
+        href:'/translation?lang=german',
         },
     ],
 ];
@@ -315,8 +247,13 @@ export const translationCertificatesImgListPrev: StaticImageData[] = [certificat
 
 import coursesImgAA from '@/public/img/courses/454929514_3691852461036635_4726024220499265331_n.jpg'
 import coursesImgAB from '@/public/img/courses/290221031_359602819654602_6996102942761902215_n.jpg'
+import coursesImgAC from '@/public/img/courses/299360065_1564325813982741_1742224814714303395_n.jpg'
+import coursesImgAD from '@/public/img/courses/454929514_3691852461036635_4726024220499265331_n.jpg'
 export const coursesImgListAA: StaticImageData[] = [coursesImgAA,
-    coursesImgAB]
+    coursesImgAB,
+    coursesImgAC,
+    coursesImgAD,
+]
 export const coursesImgListCA: StaticImageData[] = [coursesImgAA,
         coursesImgAB]
 
