@@ -41,11 +41,11 @@ export default function Courses(){
         </IntroductionBanner></ShowOnView>
 
         
-        <Promotion><Link href="/login" className="flex flex-col container md:w-1/2 mx-auto border-4 border-amber-300 bg-white hover:bg-amber-50 focus:border-amber-400 focus:ring focus:ring-amber-50 focus:bg-amber-100 shadow-md rounded-2xl p-2">
+        <Promotion><Link href="auth/login" className="flex flex-col container md:w-1/2 mx-auto border-4 border-amber-300 bg-white hover:bg-amber-50 focus:border-amber-400 focus:ring focus:ring-amber-50 focus:bg-amber-100 shadow-md rounded-2xl p-2">
             <p className="font-bold ml-auto text-xl">همین الان ثبت نام کنید</p>
             <p className="font-bold mr-auto text-xl">و چند جلسه اول را رایگان تماشا کنید!</p>
         </Link></Promotion>
-        <ShowOnView><Link className="hover:bg-green-50 focus:ring focus:ring-green-200 focus:border-green-300 focus:bg-green-100 block mt-5 text-2xl font-bold border-4 border-green-200 bg-white px-5 py-2 mx-auto w-fit shadow-md rounded-2xl container" href="/login"><p>ثبت نام کنید!</p></Link></ShowOnView>
+        <ShowOnView><Link className="hover:bg-green-50 focus:ring focus:ring-green-200 focus:border-green-300 focus:bg-green-100 block mt-5 text-2xl font-bold border-4 border-green-200 bg-white px-5 py-2 mx-auto w-fit shadow-md rounded-2xl container" href="auth/login"><p>ثبت نام کنید!</p></Link></ShowOnView>
 
         <ShowOnView><div className="flex flex-col items-center border-8 border-yellow-400 pb-5 text-center bg-white rounded-2xl container mx-auto mt-16">
             <h1 className="border-8 border-yellow-400 font-bold w-fit bg-white px-16 py-2 text-3xl rounded-3xl relative bottom-8">حس خوب رضایت!</h1>

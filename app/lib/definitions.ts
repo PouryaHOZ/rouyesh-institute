@@ -5,6 +5,24 @@ export interface DropdownItem {
     href?: string;
 }
 
+export type getUser = {
+    id: string;
+      firstName: string;
+      lastName: string;
+      mobile: string;
+      birthDay: string;
+      birthMonth: string;
+      birthYear: string;
+      education: string;
+      address: string;
+      rememberMe: boolean;
+}
+export interface newUser {
+    id: number,
+    mobile: number,
+    password: string,
+}
+
 export type DropdownList = DropdownItem[];
 
 export interface BannerShowcaseItem {

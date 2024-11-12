@@ -1,9 +1,11 @@
+'use client'
 import Logo from '@/public/img/Rouyesh Logo.png'
 import Image from 'next/image';
 import {dashboardNavBttnList} from '@/app/lib/placeholder-data'
 import SidenavButton from './sidenav-button';
 import Link from 'next/link'
 import { ArrowRightEndOnRectangleIcon } from '@heroicons/react/24/outline';
+import { signOut } from "next-auth/react"
 export default function Sidenav(){
     return(
         <div className="flex flex-col justify-between w-48 h-screen bg-slate-50 shadow-md">
@@ -14,7 +16,7 @@ export default function Sidenav(){
                 return <SidenavButton key={'sidenav-button-'+i} name={e.name} href={e.href}><Icon className="size-6"/></SidenavButton>;
             })}
             </nav>
-            <button className="flex gap-2 pr-8 text-xl font-bold px-4 py-2 hover:shadow-md bg-indigo-300 hover:bg-indigo-400"><ArrowRightEndOnRectangleIcon className="size-6"/>خروج</button>
+            <button onClick={()=>signOut()} className="flex gap-2 pr-8 text-xl font-bold px-4 py-2 hover:shadow-md bg-indigo-300 hover:bg-indigo-400"><ArrowRightEndOnRectangleIcon className="size-6"/>خروج</button>
         </div>
     )
 }

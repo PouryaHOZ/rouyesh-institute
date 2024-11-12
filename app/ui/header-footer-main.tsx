@@ -26,7 +26,7 @@ export function Header(){
 	return(<header className="min-h-16 flex flex-wrap px-2 w-full shadow-lg fixed items-center backdrop-blur-md bg-white z-50">
 		<Link className="inline-block size-16 z-20" href="/"><Image quality={1} src={Logo} alt="آموزشگاه رویش"/></Link>
 		<Nav list={navBttnList}/>
-		<Link className="link border-2 relative mr-auto ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/login">ورود / ثبت نام</Link>
+		<Link className="link border-2 relative mr-auto ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/auth/login">ورود / ثبت نام</Link>
 		<div className="z-10 bg-white w-full fixed h-16"/>
 	</header>)
 }
