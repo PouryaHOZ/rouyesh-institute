@@ -69,3 +69,14 @@ export async function getUserById(id: string) {
     console.error('Error fetching user:', error);    
   }
 }
+
+export function getCookie(cookieName: string) {
+  const cookies = document.cookie.split('; ');
+  for (const cookie of cookies) {
+    const [name, value] = cookie.split('=');
+    if (name === cookieName) {
+      return JSON.parse(decodeURIComponent(value));
+    }
+  }
+  return null;
+}
