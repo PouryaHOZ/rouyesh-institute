@@ -35,7 +35,7 @@ export const authOptions: NextAuthOptions = {
                   JSON.stringify({firstName:user.firstName, lastName:user.lastName}),
                   {
                     path:'/',
-                    maxAge: user.rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),
+                    maxAge: rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),
                   });
                 return {id: String(user.id), rememberMe: Boolean(rememberMe)}
               } else {
@@ -43,7 +43,14 @@ export const authOptions: NextAuthOptions = {
               }
             } else {
               
-              console.log('signing up')
+              console.log('signing up');
+              
+              (await cookies()).set("user",
+                JSON.stringify({firstName:'', lastName:''}),
+                {
+                  path:'/',
+                  maxAge: rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),
+                });
   
             // If user doesn't exist, register a new user (auto-signup)
             const newUser = await createUser({ mobile:Number(mobile), password });

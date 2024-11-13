@@ -28,7 +28,9 @@ function Nav({list} :{list: DropdownList}){
 export async function Header(){
 	const session = await getServerSession(authOptions)
 	const isSession = session?session.user?true:false:false;
-	const username = isSession?JSON.parse((await cookies()).get('user')!.value).firstName:''
+	const cookie = await cookies();
+	
+	const username = isSession?cookie.has('user')?JSON.parse(cookie.get('user')!.value).firstName:'':'';
 
 	return(<header className="min-h-16 flex flex-wrap px-2 w-full shadow-lg fixed items-center backdrop-blur-md bg-white z-50">
 		<Link className="inline-block size-16 z-20" href="/"><Image quality={1} src={Logo} alt="آموزشگاه رویش"/></Link>
