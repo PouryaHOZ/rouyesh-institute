@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/authOptions";
 import supabase from '@/app/lib/supabaseClient';
+import { cookies } from 'next/headers';
 
 export async function POST(request: Request){
     const session = await getServerSession(authOptions);
@@ -20,6 +21,13 @@ export async function POST(request: Request){
     if (error) {
         return NextResponse.redirect(new URL('/auth/login', request.url))
     }
+    
+    (await cookies()).set("user",
+        JSON.stringify({firstName:session!.user.firstName, lastName:session!.user.lastName}),
+        {
+          path:'/',
+          maxAge: session!.user.rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),
+        });
 
     return NextResponse.json(session)
 

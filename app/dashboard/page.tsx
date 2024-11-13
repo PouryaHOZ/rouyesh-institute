@@ -6,8 +6,9 @@ import { redirect } from "next/navigation";
 
 export default async function Dashboard() {
     const checkInfo = async()=>{
-        const cookie = await cookies()
-        if (JSON.parse(cookie.get('user')!.value).firstName == '' || undefined)
+        const firstName = JSON.parse((await cookies()).get('user')!.value).firstName
+        console.log(firstName)
+        if (!firstName)
             redirect('/auth/login/completion')
     }
     await checkInfo()
