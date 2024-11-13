@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "آموزشگاه زبان رویش",
-    short_name: "رویش",
+    short_name: "آموزشگاه رویش",
     description: "آموزش زبان های خارجه و ترجمه",
     start_url: "/",
     icons: [
@@ -19,12 +19,12 @@ export default function manifest(): MetadataRoute.Manifest {
       },
       {
         src: "/favicon.ico",
-        sizes: "16x16",
+        sizes: "48x48",
         type: "image/x-icon"
       }
     ],
-    theme_color: "#ffffff",
-    background_color: "#ffffff",
+    theme_color: "#fff",
+    background_color: "#fff",
     display: "standalone",
   }
 }
