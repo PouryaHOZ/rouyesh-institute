@@ -23,14 +23,9 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon"
       }
     ],
-    display_override: ["fullscreen", "minimal-ui"],
     theme_color: "#ffffff",
     background_color: "#ffffff",
     display: "standalone",
-    id: "/",
-    dir: "rtl",
-    lang: "fa",
-    categories: ["business", "education"]
   }
 }
   
