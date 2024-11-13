@@ -5,6 +5,7 @@ import { findUserByMobile, createUser } from "@/app/lib/actions";
 import { getUser } from "@/app/lib/definitions";
 import { JWT } from "next-auth/jwt";
 import { AdapterUser } from "next-auth/adapters";
+import { cookies } from "next/headers";
 
 export const authOptions: NextAuthOptions = {
     providers: [
@@ -28,6 +29,12 @@ export const authOptions: NextAuthOptions = {
               
   
               if (isPasswordValid) {
+                (await cookies()).set("user",
+                  JSON.stringify({firstName:user.firstName, lastName:user.lastName}),
+                  {
+                    path:'/',
+                    maxAge: user.rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),
+                  });
                 return {id: String(user.id), rememberMe: Boolean(rememberMe)}
               } else {
                 return null; // Invalid password
