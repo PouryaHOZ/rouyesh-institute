@@ -16,7 +16,7 @@ export default function Sidenav(){
                 return <SidenavButton key={'sidenav-button-'+i} name={e.name} href={e.href}><Icon className="size-6"/></SidenavButton>;
             })}
             </nav>
-            <button onClick={()=>signOut()} className="flex gap-2 pr-8 text-xl font-bold px-4 py-2 hover:shadow-md bg-indigo-300 hover:bg-indigo-400"><ArrowRightEndOnRectangleIcon className="size-6"/>خروج</button>
+            <button onClick={()=>signOut({callbackUrl:"/"})} className="flex gap-2 pr-8 text-xl font-bold px-4 py-2 hover:shadow-md bg-indigo-300 hover:bg-indigo-400"><ArrowRightEndOnRectangleIcon className="size-6"/>خروج</button>
         </div>
     )
 }
