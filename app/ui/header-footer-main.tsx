@@ -7,6 +7,9 @@ import Link from "next/link"
 import {DropdownList} from '@/app/lib/definitions'
 import {DropdownBttn} from '@/app/ui/buttons'
 import {navBttnList} from '@/app/lib/placeholder-data';
+import { getServerSession } from 'next-auth'
+import { authOptions } from '../api/auth/[...nextauth]/authOptions'
+import { cookies } from 'next/headers'
 
 function Nav({list} :{list: DropdownList}){
 
@@ -21,12 +24,19 @@ function Nav({list} :{list: DropdownList}){
 	</nav>)
 }
 
-export function Header(){
+
+export async function Header(){
+	const session = await getServerSession(authOptions)
+	const isSession = session!.user?true:false
+	const username = session!.user?JSON.parse((await cookies()).get('user')!.value).firstName:''
 
 	return(<header className="min-h-16 flex flex-wrap px-2 w-full shadow-lg fixed items-center backdrop-blur-md bg-white z-50">
 		<Link className="inline-block size-16 z-20" href="/"><Image quality={1} src={Logo} alt="آموزشگاه رویش"/></Link>
 		<Nav list={navBttnList}/>
-		<Link className="link border-2 relative mr-auto ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50" href="/auth/login">ورود / ثبت نام</Link>
+		<Link className="link border-2 relative mr-auto ml-1 border-amber-300 rounded-lg p-2 z-20 h-fit w-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50"
+			href={isSession?"/dashboard":"/auth/login"}>{
+				isSession?'سلام '+username+'!':'ورود/ثبت نام'
+		}</Link>
 		<div className="z-10 bg-white w-full fixed h-16"/>
 	</header>)
 }

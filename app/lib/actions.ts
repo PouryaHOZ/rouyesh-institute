@@ -1,6 +1,7 @@
 import supabase from '@/app/lib/supabaseClient'
 import bcrypt from 'bcryptjs'
 import { nanoid } from 'nanoid';
+import { updateUser } from './definitions';
 
 export async function GetDateAPI() {
     let date = '';
@@ -71,4 +72,16 @@ export async function getUserById(id: string) {
   }
 }
 
-
+export async function updateUserData({id, userData}: {id:string, userData:updateUser}){
+  try {
+    const {data: user, error} = await supabase
+    .from('users')
+    .update(userData)
+    .eq('id',id)
+    .single();
+    if (error) throw error;
+    else if (user) return user
+  } catch (error) {
+    console.error('Error updating user:', error);  
+  }
+}

@@ -7,15 +7,32 @@ export interface DropdownItem {
 
 export type getUser = {
     id: string;
-      firstName: string;
-      lastName: string;
+      firstName?: string;
+      lastName?: string;
       mobile: string;
-      birthDay: string;
-      birthMonth: string;
-      birthYear: string;
-      education: string;
-      address: string;
+      birthDay?: number;
+      birthMonth?: number;
+      birthYear?: number;
+      education?: string;
+      address?: string;
       rememberMe: boolean;
+      email?:string;
+      profileImage?:string
+}
+
+export type updateUser = {
+    id?: string;
+      firstName?: string;
+      lastName?: string;
+      mobile?: string;
+      birthDay?: number;
+      birthMonth?: number;
+      birthYear?: number;
+      education?: string;
+      address?: string;
+      rememberMe?: boolean;
+      email?:string;
+      profileImage?:string
 }
 export interface newUser {
     id: number,
