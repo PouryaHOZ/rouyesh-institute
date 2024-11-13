@@ -8,12 +8,12 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     icons: [
       {
-        src: "icon/android-chrome-192x192.png",
+        src: "/icon/android-chrome-192x192.png",
         sizes: "192x192",
         type: "image/png"
       },
       {
-        src: "icon/android-chrome-512x512.png",
+        src: "/icon/android-chrome-512x512.png",
         sizes: "512x512",
         type: "image/png"
       },
