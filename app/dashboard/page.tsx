@@ -1,8 +1,17 @@
 
 import { AcademicCapIcon, CheckIcon, ClipboardDocumentListIcon } from "@heroicons/react/24/outline"
 import {GetDateAPI} from '@/app/lib/actions'
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
-export default function Dashboard() {
+export default async function Dashboard() {
+    const checkInfo = async()=>{
+        const cookie = await cookies()
+        if (JSON.parse(cookie.get('user')!.value).firstName == '' || undefined)
+            redirect('/auth/login/completion')
+    }
+    await checkInfo()
+    
     const date = GetDateAPI();
     const classesStatus = [
         (<p key="OnlineClassesMessage" className="text-gray-500 flex gap-2"><CheckIcon className="text-emerald-400 size-8"/>شما امروز کلاس آنلاین ندارید!</p>),

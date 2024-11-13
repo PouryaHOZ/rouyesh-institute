@@ -23,11 +23,13 @@ export async function findUserByMobile(mobile:number){
       .eq('mobile', mobile)
       .single();
 
+      console.log(user)
+
     if (error) {
       throw error;
     } else if(user) return user;
   } catch (error) {
-    console.error('Error fetching user:', error);
+    console.error('Error fetching user (login):', error);
   }
 }
 
@@ -36,12 +38,11 @@ export async function createUser({ mobile, password}:{mobile:number, password:st
     const passwordHashed = await bcrypt.hash(password, 12)
     const id = nanoid()
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { data: user, error } = await supabase
       .from('users')
       .insert([{ id:id, mobile:mobile, password:passwordHashed }])
       .single();  
-
-      console.log(user)
 
     if (error) {
       throw error;
@@ -66,17 +67,8 @@ export async function getUserById(id: string) {
       throw error;
     } else if(user) return user;
   } catch (error) {
-    console.error('Error fetching user:', error);    
+    console.error('Error fetching user (signup):', error);    
   }
 }
 
-export function getCookie(cookieName: string) {
-  const cookies = document.cookie.split('; ');
-  for (const cookie of cookies) {
-    const [name, value] = cookie.split('=');
-    if (name === cookieName) {
-      return JSON.parse(decodeURIComponent(value));
-    }
-  }
-  return null;
-}
+

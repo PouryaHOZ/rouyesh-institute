@@ -19,7 +19,7 @@ export default function SignInPage() {
     const mobile = mobileRef.current?.value
     const password = passwordRef.current?.value
     const res = await signIn("credentials", {
-      callbackUrl: '/auth/login/completion',
+      callbackUrl: '/dashboard',
       mobile,
       password,
       rememberMe: (rememberMeRef.current?.checked?true:false),

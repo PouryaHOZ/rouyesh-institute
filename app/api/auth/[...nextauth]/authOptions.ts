@@ -17,6 +17,7 @@ export const authOptions: NextAuthOptions = {
           rememberMe: {label: "Remember Me", type: "checkbox"},
         },
         async authorize(credentials) {
+          console.log('start');
           if (credentials) {
             const { mobile, password, rememberMe } = credentials;
   
@@ -29,6 +30,7 @@ export const authOptions: NextAuthOptions = {
               
   
               if (isPasswordValid) {
+                console.log('logging in');
                 (await cookies()).set("user",
                   JSON.stringify({firstName:user.firstName, lastName:user.lastName}),
                   {
@@ -40,6 +42,8 @@ export const authOptions: NextAuthOptions = {
                 return null; // Invalid password
               }
             } else {
+              
+              console.log('signing up')
   
             // If user doesn't exist, register a new user (auto-signup)
             const newUser = await createUser({ mobile:Number(mobile), password });

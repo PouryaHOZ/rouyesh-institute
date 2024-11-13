@@ -17,7 +17,6 @@ export async function POST(request: Request){
 
     session!.user = {...session!.user,...newData}
     
-    console.log(session)
     if (error) {
         return NextResponse.redirect(new URL('/auth/login', request.url))
     }

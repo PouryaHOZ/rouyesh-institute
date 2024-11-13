@@ -9,7 +9,6 @@ export async function middleware(req: NextRequest) {
   if (!token) {
     return NextResponse.redirect(new URL('/auth/login', req.url))
   }
-  console.log(token.user)
 
   // If the token exists, continue the request
   return NextResponse.next()
