@@ -23,6 +23,26 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon"
       }
     ],
+    shortcuts: [
+    {
+      name: "داشبورد",
+      url: "/dashboard",
+    },
+    {
+      name: "دوره ها",
+      url: "/dashboard/courses",
+    },
+    {
+      name: "ترجمه ها",
+      url: "/dashboard/translations",
+    },
+    {
+      name: "فروشگاه",
+      url: "/dashboard/shop",
+    }
+    ],
+    dir:'rtl',
+    lang:'fa',
     id:'/',
     orientation:'any',
     display_override:['window-controls-overlay',"minimal-ui"],
