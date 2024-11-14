@@ -23,6 +23,9 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon"
       }
     ],
+    id:'/',
+    orientation:'any',
+    display_override:['window-controls-overlay',"minimal-ui"],
     theme_color: "#fff",
     background_color: "#fff",
     display: "standalone",
