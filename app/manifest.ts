@@ -38,20 +38,61 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose:'any',
       }
     ],
+    screenshots: [
+      {
+        src:'/img/screenshot-wide.jpg',
+        form_factor:'wide',
+        sizes:'1308x736',
+        type: "image/jpg",
+      },{
+        src:'/img/screenshot-narrow.jpg',
+        form_factor:'narrow',
+        sizes:'412x732',
+        "type": "image/jpg",
+      },
+    ],
     shortcuts: [
     {
+      icons: [
+        {
+          src:'/icon/home.svg',
+          type:'image/svg',
+          sizes:'150x150',
+        }
+      ],
       name: "داشبورد",
       url: "/dashboard",
     },
     {
+      icons: [
+        {
+          src:'/icon/academic-cap.svg',
+          type:'image/svg',
+          sizes:'150x150',
+        }
+      ],
       name: "دوره ها",
       url: "/dashboard/courses",
     },
     {
+      icons: [
+        {
+          src:'/icon/language.svg',
+          type:'image/svg',
+          sizes:'150x150',
+        }
+      ],
       name: "ترجمه ها",
       url: "/dashboard/translations",
     },
     {
+      icons: [
+        {
+          src:'/icon/shopping-cart.svg',
+          type:'image/svg',
+          sizes:'150x150',
+        }
+      ],
       name: "فروشگاه",
       url: "/dashboard/shop",
     }
