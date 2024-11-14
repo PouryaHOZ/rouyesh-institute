@@ -105,7 +105,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang:'fa',
     id:'/',
     orientation:'any',
-    display_override:['window-controls-overlay',"minimal-ui"],
+    display_override:['window-controls-overlay'],
     theme_color: "#fff",
     background_color: "#fff",
     display: "standalone",
