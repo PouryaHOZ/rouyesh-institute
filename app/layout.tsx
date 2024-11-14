@@ -26,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="rtl">
       <head>
+      <link rel="manifest" href="/manifest.webmanifest"/>
       </head>
       <body
         className={`${nahid.variable} antialiased`}
