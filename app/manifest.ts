@@ -10,17 +10,32 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         src: "/icon/android-chrome-192x192.png",
         sizes: "192x192",
-        type: "image/png"
+        type: "image/png",
+        purpose:'any',
       },
       {
         src: "/icon/android-chrome-512x512.png",
         sizes: "512x512",
-        type: "image/png"
+        type: "image/png",
+        purpose:'any',
+      },
+      {
+        src: "/icon/rouyesh-logo-maskable.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose:'maskable',
+      },
+      {
+        src: "/icon/rouyesh-logo-monochrome.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose:'monochrome',
       },
       {
         src: "/favicon.ico",
         sizes: "48x48",
-        type: "image/x-icon"
+        type: "image/x-icon",
+        purpose:'any',
       }
     ],
     shortcuts: [
