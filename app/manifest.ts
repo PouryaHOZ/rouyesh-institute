@@ -97,6 +97,9 @@ export default function manifest(): MetadataRoute.Manifest {
       url: "/dashboard/shop",
     }
     ],
+    launch_handler:{
+      client_mode:'auto'
+    },
     dir:'rtl',
     lang:'fa',
     id:'/',
