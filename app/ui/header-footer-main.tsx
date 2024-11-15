@@ -78,7 +78,7 @@ export function Footer(){
 		</div></div>
 		<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="link flex w-fit flex-row-reverse border-b-2 border-amber-400 pb-2 items-end h-fit">آدرس: ساوه، میدان مادر، خیابان شریعتی 12، کوچه داروخانه شبانه روزی<MapPinIcon className="size-8 inline-block mr-4"/></Link>
 	</footer>
-	<div className="flex flex-col bottom-5 relative bg-sky-400 rounded-2xl">
+	<div className="flex flex-col relative bg-sky-400">
 		<p className="relative pt-2 bottom-[18px] w-fit text-center text-gray-700 mx-auto px-6 bg-sky-400 rounded-3xl">تمام حقوق برای <span className="font-bold text-black">آموزشگاه زبان رویش</span> محفوظ است.</p>
 		<p className="text-gray-700 text-center flex gap-2 justify-center items-center">طراحی و توسعه، <span className="font-bold text-black">پوریا حبیب اله زاده</span><Image src={PouryaHOZ} className="rounded-full size-12" alt=""/></p>
 	</div>
