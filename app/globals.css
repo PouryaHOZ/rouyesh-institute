@@ -14,7 +14,7 @@
 }
 
 .home-first-banner-shade::after{
-  box-shadow: inset 0px 0px 125px 200px #fff;
+  box-shadow: inset 0px 0px 125px 200px #e0f2fe;
   content: '';
   height: 900px;
   top: -352px;

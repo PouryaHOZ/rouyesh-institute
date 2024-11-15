@@ -8,9 +8,13 @@ import Visibility from "./ui/main-layout-visibility";
 
 export const experimental_ppr = true;
 
-const nahid = localFont({
-  src: "./fonts/Nahid.woff",
-  variable: "--font-nahid"
+const IranSans = localFont({
+  src: "./fonts/IRANSansXV.woff",
+  variable: "--font-iransans"
+});
+const IranSansNum = localFont({
+  src: "./fonts/IRANSansXFaNum-Regular.woff",
+  variable: "--font-iransans-num"
 });
 
 export const metadata: Metadata = {
@@ -28,10 +32,10 @@ export default function RootLayout({
       <head>
       </head>
       <body
-        className={`${nahid.variable} antialiased`}
+        className={`${IranSans.variable} ${IranSansNum.variable} font-iransans-num font-iransans antialiased`}
       >
         <Visibility><Header/>
-        <div className="h-16 w-full"/></Visibility>
+        <div className="h-16 w-screen"/></Visibility>
            <main className="min-h-screen max-w-screen">{children}</main>
         <Visibility><Footer/></Visibility>
        <SpeedInsights />

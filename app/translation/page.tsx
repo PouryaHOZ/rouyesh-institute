@@ -1,5 +1,3 @@
-import PosterA from '@/public/img/Transition Main Poster A.png'
-import Image from 'next/image'
 import {ShowOnView} from '@/app/lib/clientFunc';
 import {BannerShowcase} from '@/app/ui/banner-showcase'
 import {InsightsOverTransition} from "@/app/lib/placeholder-data"
@@ -15,8 +13,6 @@ export default function Translation (){
         <ShowOnView><RequestForm/></ShowOnView>
         <ShowOnView><div className="w-fit mx-auto mt-5"><Link href="/translation/examples" className="link text-2xl">مشاهده نمونه کارها!</Link></div></ShowOnView>
         <ShowOnView><p className="absolute bottom-10 opacity-50 right-1/2 translate-x-1/2 w-fit text-center text-xl font-bold flex flex-col items-center">ادامه صفحه پایین<ChevronDownIcon className="size-16"/></p></ShowOnView>
-
-        <ShowOnView><Image className="mt-36 container mx-auto w-4/5" src={PosterA} alt="ترجمه انواع اسناد به زبان دلخواه، یا با فارسی!"/></ShowOnView>
         <ShowOnView><IntroductionBanner id={1} className=" bg-amber-50 border-amber-400" imgSrc={translationDocumentsImgListPrev}>
             <h1 className="text-3xl font-bold text-amber-500">ترجمه حرفه ای اسناد و مقالات!</h1>
             <p className="text-xl" >ترجمه به زبان های فرانسوی، انگلیسی، ترکی و آلمانی، یا برعکس!</p>

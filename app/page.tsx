@@ -4,21 +4,21 @@ import classroomImg from '@/public/img/classroom.jpeg'
 import {HomeTopFloatingTexts, IntroductionBanners} from '@/app/ui/home-objects'
 
 export default function Home() {
-  return (<>
+  return (<div className="bg-sky-100">
 	<ShowOnView>
 	<div className="h-[600px] home-first-banner-shade overflow-clip">
 		<Image quality={1} className="absolute h-[600px]" src={classroomImg}
 			style={{ objectFit: "cover", objectPosition: "center -70px"}} alt=""/>
 		<div>
 			<p style={{animation:"home-top-color-changing-text 5s infinite ease-in"}} className="backdrop-blur-sm w-fit duration-2 relative pt-5 mx-auto text-3xl rounded-2xl font-bold">رویش استعدادهای زبان</p>
-			<div className="flex justify-evenly flex-wrap w-full absolute top-80 gap-20">
+			<div className="flex justify-evenly flex-wrap w-screen absolute top-80 gap-20">
 				<HomeTopFloatingTexts/>
 			</div>
 		</div>
 	</div>
 	</ShowOnView>
-	<div className="mt-36 mx-auto mb-10 flex flex-col flex-wrap gap-10 container">
+	<div className="pt-24 flex flex-col flex-wrap container mx-auto">
 		<IntroductionBanners/>
 	</div>
-  </>);
+  </div>);
 }
