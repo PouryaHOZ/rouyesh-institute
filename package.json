@@ -24,9 +24,11 @@
     "react": "19.0.0-rc-1631855f-20241023",
     "react-datepicker": "^7.5.0",
     "react-dom": "19.0.0-rc-1631855f-20241023",
+    "react-loading-skeleton": "^3.5.0",
     "react-multi-date-picker": "^4.5.2",
     "serve": "^14.2.4",
-    "sms-typescript": "^1.0.2"
+    "sms-typescript": "^1.0.2",
+    "use-debounce": "^10.0.4"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

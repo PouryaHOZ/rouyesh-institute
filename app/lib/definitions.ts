@@ -5,6 +5,35 @@ export interface DropdownItem {
     href?: string;
 }
 
+export const flagsToClassName: { [key: number]: string } = {
+    0: 'bg-slate-100 border-slate-200',
+    1: 'bg-red-50 border-red-200',
+    2: 'bg-amber-50 border-amber-200',
+    3: 'bg-emerald-50 border-emerald-200',
+}
+
+export const flagsToString: { [key: number]: string } = {
+    0: 'در انتطار...',
+    1: 'رد شده!',
+    2: 'در صف قرار گرفته',
+    3: 'تکمیل شده!',
+}
+
+export const translateTypes: { [key: number]: string } = {
+    0: "ترجمه اسناد",
+    1: "ترجمه مدارک",
+    2: "ترجمه مقالات",
+    3: "ترجمه غیره",
+};
+
+export const translateLangs: { [key: number]: string } = {
+    0: "انگلیسی",
+    1: "ترکی",
+    2: "آلمانی",
+    3: "فرانسوی",
+    4: "فارسی",
+}
+
 export type getUser = {
     id: string;
       firstName?: string;
@@ -18,6 +47,7 @@ export type getUser = {
       rememberMe: boolean;
       email?:string;
       profileImage?:string
+    role: string[];
 }
 
 export type updateUser = {

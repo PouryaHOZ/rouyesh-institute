@@ -96,6 +96,25 @@ export async function updateUserData({id, userData}: {id:string, userData:update
   }
 }
 
+export async function checkFileExists(fileName: string, path: string) {
+  try {
+    const { data: fileExists, error } = await supabase
+      .storage
+      .from('rouyesh-bucket-A')
+      .list(path, {
+        search: fileName, // Search for the file in the directory
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    return fileExists && fileExists.length > 0;
+  } catch (error) {
+    console.error('Error checking file existence:', error);
+    return false;
+  }
+}
 export async function uploadProfileImage({id, file }:{id:string, file: File | null}) {
   
   if (!id || !file) {
@@ -131,11 +150,23 @@ export async function uploadProfileImage({id, file }:{id:string, file: File | nu
   }
 }
 
-export async function getFile( file: string){
+export function getFile( file: string){
   try {
-    const { data } = await supabase.storage
+    const { data } = supabase.storage
       .from('rouyesh-bucket-A')
       .getPublicUrl(file);
+    return data
+  } catch(error) {
+    console.error('Error uploading file:', error);
+  }
+}
+
+export async function uploadFile(file: File, path: string){
+  try {
+    const {data, error} = await supabase.storage
+      .from('rouyesh-bucket-A')
+      .upload(path, file);
+    if (error) throw error
     return data
   } catch(error) {
     console.error('Error uploading file:', error);
