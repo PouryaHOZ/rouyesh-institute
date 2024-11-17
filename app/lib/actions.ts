@@ -3,10 +3,13 @@ import bcrypt from 'bcryptjs'
 import { nanoid } from 'nanoid';
 import { updateUser } from './definitions';
 
-export async function GetDateAPI() {
+export async function GetDateAPI(): Promise<string> {
     let date = '';
     try {
       const res = await fetch('https://api.codebazan.ir/time-date/?td=date');
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
       date = await res.text();
     } catch (error) {
       console.error('Error fetching date:', error);
@@ -15,6 +18,7 @@ export async function GetDateAPI() {
   
     return date
 }
+
 
 export async function findUserByMobile(mobile:number){
   try {
@@ -73,20 +77,30 @@ export async function getUserById(id: string) {
 }
 
 export async function updateUserData({id, userData}: {id:string, userData:updateUser}){
+  if (!id) {
+    throw new Error('id is null');
+  }
+  
   try {
     const {data: user, error} = await supabase
     .from('users')
     .update(userData)
     .eq('id',id)
     .single();
+    
     if (error) throw error;
-    else if (user) return user
+    if (!user) throw new Error('User not found');
+    return user;
   } catch (error) {
     console.error('Error updating user:', error);  
   }
 }
 
-export async function uploadProfileImage({id, file }:{id:string, file: File}) {
+export async function uploadProfileImage({id, file }:{id:string, file: File | null}) {
+  
+  if (!id || !file) {
+    throw new Error('id or file is null');
+  }
   
   try {
     const {data: dataCheck, error: errorCheck} =await supabase.storage
@@ -94,8 +108,10 @@ export async function uploadProfileImage({id, file }:{id:string, file: File}) {
     .list("profile-images", {
       search: id, // Search for the file in the directory
     });
+    
     if (errorCheck) throw errorCheck
     if (dataCheck && dataCheck.length > 0) {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const {data, error} = await supabase.storage
       .from('rouyesh-bucket-A')
       .remove([`profile-images/${id}`]);
@@ -114,6 +130,7 @@ export async function uploadProfileImage({id, file }:{id:string, file: File}) {
     console.error('Error uploading file:', error);
   }
 }
+
 export async function getFile( file: string){
   try {
     const { data } = await supabase.storage

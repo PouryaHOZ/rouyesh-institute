@@ -19,7 +19,7 @@ export default async function Dashboard() {
     }
     await checkInfo()
     
-    const date = GetDateAPI();
+    const date = await GetDateAPI();
     const classesStatus = [
         (<p key="OnlineClassesMessage" className="text-gray-500 flex gap-2"><CheckIcon className="text-emerald-400 size-8"/>شما امروز کلاس آنلاین ندارید!</p>),
         (<p key="FaceToFaceClassesMessage" className="text-gray-500 flex gap-2"><CheckIcon className="text-emerald-400 size-8"/>شما امروز کلاس حضوری ندارید!</p>)]
