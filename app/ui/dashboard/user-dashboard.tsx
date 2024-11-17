@@ -14,7 +14,7 @@ const date = await GetDateAPI();
     ]
     return (<>
         <Suspense><h1 className="font-bold text-xl float-left mt-5 ml-5 border-b-2 border-gray-400 shadow-sm pb-2">{date}</h1></Suspense>
-        <div className="font-bold text-xl px-5 items-start flex flex-col justify-center gap-16 h-full">
+        <div className="font-bold text-xl px-5 items-start flex flex-col justify-center gap-16 h-full w-full">
             <div>
             <h1 className="text-3xl border-b-4 border-cyan-300 shadow-sm flex gap-2"><AcademicCapIcon className="w-10 h-10"/>دوره ها</h1>
             <div className="mt-5 mr-2">{classesStatus}</div></div>
