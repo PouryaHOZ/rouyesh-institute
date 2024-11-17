@@ -1,23 +1,9 @@
 
 import { AcademicCapIcon, CheckIcon, ClipboardDocumentListIcon } from "@heroicons/react/24/outline"
 import {GetDateAPI} from '@/app/lib/actions'
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 
 
 export default async function Dashboard() {
-    const checkInfo = async() => {
-        const cookie = await cookies();
-        if (cookie.has('user')) {
-            const user = cookie.get('user')
-            if (user && user.value) {
-                const {firstName} = JSON.parse(user.value)
-                if (!firstName)
-                    redirect('/auth/login/completion')
-            } else redirect('/auth/login')
-        } else redirect('/auth/login')
-    }
-    await checkInfo()
     
     const date = await GetDateAPI();
     const classesStatus = [
