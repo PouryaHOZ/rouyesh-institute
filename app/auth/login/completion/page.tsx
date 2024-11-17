@@ -16,11 +16,14 @@ export default function LoginCompletion(){
     const submitHandle = async(e:  React.SyntheticEvent)=>{
         e.preventDefault();
         setLoading(true)
+
         const fname = fnameRef.current?.value
         const lname = lnameRef.current?.value
         const edu = eduRef.current?.value
         const address = addressRef.current?.value
-        const bDate = [bdate?.day, bdate?.month.number, bdate?.year]
+
+        const nowDate = new DateObject().setCalendar(persian).setLocale(persianFa).setDate(new Date())
+        const bDate = bdate ? [bdate.day, bdate.month.number, bdate.year] : [nowDate.day, nowDate.month.number, nowDate.year]
         const newData = {
             firstName:fname,
             lastName:lname,
@@ -41,7 +44,7 @@ export default function LoginCompletion(){
         })
 
         if (!response.ok) throw new Error('Failed to update session');
-        
+
         await response.json();
 
         if (response.ok) { 
@@ -50,6 +53,7 @@ export default function LoginCompletion(){
 
         } catch (error) {
             console.error('Error updating session:', error);
+            setLoading(false)
         }
 
     }

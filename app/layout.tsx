@@ -5,6 +5,7 @@ import 'video.js/dist/video-js.css';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import {Header, Footer} from '@/app/ui/header-footer-main'
 import Visibility from "./ui/main-layout-visibility";
+import './utils/consoleErrorOverride';
 
 export const experimental_ppr = true;
 

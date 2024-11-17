@@ -85,3 +85,42 @@ export async function updateUserData({id, userData}: {id:string, userData:update
     console.error('Error updating user:', error);  
   }
 }
+
+export async function uploadProfileImage({id, file }:{id:string, file: File}) {
+  
+  try {
+    const {data: dataCheck, error: errorCheck} =await supabase.storage
+    .from('rouyesh-bucket-A')
+    .list("profile-images", {
+      search: id, // Search for the file in the directory
+    });
+    if (errorCheck) throw errorCheck
+    if (dataCheck && dataCheck.length > 0) {
+      const {data, error} = await supabase.storage
+      .from('rouyesh-bucket-A')
+      .remove([`profile-images/${id}`]);
+      if (error) throw error
+    }
+    const { data, error } = await supabase.storage
+      .from('rouyesh-bucket-A')
+      .upload(`profile-images/${id}`, file);
+
+    if (error) {
+      throw error;
+    }
+
+    return data;
+  } catch (error) {
+    console.error('Error uploading file:', error);
+  }
+}
+export async function getFile( file: string){
+  try {
+    const { data } = await supabase.storage
+      .from('rouyesh-bucket-A')
+      .getPublicUrl(file);
+    return data
+  } catch(error) {
+    console.error('Error uploading file:', error);
+  }
+}

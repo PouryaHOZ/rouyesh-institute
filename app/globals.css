@@ -12,7 +12,10 @@
   position: relative;
   display: block;
 }
-
+@keyframes popup-loader{
+  0% {width:0%;}
+  100% {width:100%;}
+}
 .home-first-banner-shade::after{
   box-shadow: inset 0px 0px 125px 200px #e0f2fe;
   content: '';
