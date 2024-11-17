@@ -34,7 +34,7 @@ export const showSuccessPopup = (msg: string): void => {
     document.body.appendChild(container);
 
     setTimeout(() => container.remove(), 5000); // Auto-remove after 5 seconds
-    }
+    } else return;
 };
 
 console.error = (...args) => {
