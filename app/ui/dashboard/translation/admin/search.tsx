@@ -1,5 +1,5 @@
 'use client'
-import { redirect, usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {useDebouncedCallback} from 'use-debounce';
 
 export default function Search(){

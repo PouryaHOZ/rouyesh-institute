@@ -5,7 +5,7 @@ import { checkFileExists, getFile } from "@/app/lib/actions";
 
 export async function flag(flag:number, userId:string){
     try{
-        const {data,error} = await supabase.from('translationReq').update({flag:flag}).eq('userId',userId)
+        const error = (await supabase.from('translationReq').update({flag:flag}).eq('userId',userId)).error
         if (error) throw error
         return true;
     }catch(error){

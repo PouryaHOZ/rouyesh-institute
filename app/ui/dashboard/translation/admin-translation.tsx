@@ -5,8 +5,8 @@ import Search from "./admin/search";
 import {TranslationTableSkeleton} from '@/app/ui/skeletons'
 const N_OVER_EVERY_PAGE = 5;
 
-export default async function AdminTranslation({searchParams}:{searchParams?:Promise<{q?:string; p?:string}>}){
-    const {q,p} = await searchParams??{}
+export default async function AdminTranslation(/*{searchParams}:{searchParams?:Promise<{q?:string; p?:string}>}*/){
+    //const {q,p} = await searchParams??{}
     
     return(<div className="flex flex-col justify-center gap-4 items-center h-fit relative top-1/2 -translate-y-1/2">
         <Suspense><Search/></Suspense>
