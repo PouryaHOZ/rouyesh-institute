@@ -6,10 +6,10 @@ export interface DropdownItem {
 }
 
 export const flagsToClassName: { [key: number]: string } = {
-    0: 'bg-slate-100 border-slate-200',
-    1: 'bg-red-50 border-red-200',
-    2: 'bg-amber-50 border-amber-200',
-    3: 'bg-emerald-50 border-emerald-200',
+    0: 'bg-slate-100 border-slate-500',
+    1: 'bg-red-100 border-red-500',
+    2: 'bg-amber-100 border-amber-500',
+    3: 'bg-emerald-100 border-emerald-500',
 }
 
 export const flagsToString: { [key: number]: string } = {

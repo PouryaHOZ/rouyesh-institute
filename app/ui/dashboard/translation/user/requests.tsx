@@ -41,14 +41,3 @@ export async function Requests(){
         </div>)
     }):<h1 className="text-xl sm:text-3xl md:text-4xl text-gray-300">تا به حال درخواستی برای ترجمه نداده اید</h1>}</div>)
 }
-
-
-
-/*
-<div className="flex flex-wrap gap-2">{translationRequests.map((e,i)=>{
-                    return (<div key={"translation-request-item-"+i} className={statusNumbertoClass(e.status) + ' border-4 p-3 rounded-2xl'}>
-                        <h1 className="text-2xl">{e.title}</h1>
-                        <h2 className="text-lg">{statusNumbertoString(e.status)}</h2>
-                    </div>)
-                })}</div>
-*/
