@@ -47,7 +47,7 @@ export default function ShowingUpBoxes({setPfpImageSrc, pfpImageFileInputRef, pf
             <button onClick={async()=>{try{await updateUserData({id:userId, userData:bDate});setShowBoxes(0);showSuccessPopup('با موفقیت ذخیره شد!');}catch(e){console.error(e)}}} type="submit">ذخیره</button>
         </div>
         <div className="flex-col gap-2" style={{display:showBoxes===4?'flex':'none'}}>
-        <label>میزان تحصیلات: <select onChange={(e)=>{setEdu({education:e.target.value})}} className="bg-sky-50 p-2 rounded-2xl" name="edu" defaultValue={userData.education}>
+        <label>میزان تحصیلات: <select onChange={(e)=>{setEdu({education:Number(e.target.value)})}} className="bg-sky-50 p-2 rounded-2xl" name="edu" defaultValue={userData.education}>
             <option value="0">زیر دیپلم</option>
             <option value="1">دیپلم</option>
             <option value="2">فوق دیپلم</option>
@@ -59,7 +59,7 @@ export default function ShowingUpBoxes({setPfpImageSrc, pfpImageFileInputRef, pf
             <button onClick={async()=>{try{await updateUserData({id:userId, userData:edu});setShowBoxes(0);showSuccessPopup('با موفقیت ذخیره شد!');}catch(e){console.error(e)}}} type="submit">ذخیره</button>
         </div>
         <div className="flex-col gap-2" style={{display:showBoxes===5?'flex':'none'}}>
-            <input  onChange={(e)=>{setMobile({mobile:e.target.value})}} type='number' placeholder="09xx-xxx-xxxx" defaultValue={userData.mobile}/>
+            <input  onChange={(e)=>{setMobile({mobile:Number(e.target.value)})}} type='number' placeholder="09xx-xxx-xxxx" defaultValue={userData.mobile}/>
             <button onClick={async()=>{try{await updateUserData({id:userId, userData:mobile});setShowBoxes(0);showSuccessPopup('با موفقیت ذخیره شد!');}catch(e){console.error(e)}}} type="submit">ذخیره</button>
         </div>
         <div className="flex-col gap-2" style={{display:showBoxes===6?'flex':'none'}}>
