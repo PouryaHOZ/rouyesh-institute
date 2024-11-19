@@ -38,15 +38,16 @@ export type getUser = {
     id: string;
       firstName?: string;
       lastName?: string;
-      mobile: string;
+      mobile: number;
       birthDay?: number;
       birthMonth?: number;
       birthYear?: number;
-      education?: string;
+      education?: number;
       address?: string;
       rememberMe: boolean;
       email?:string;
-      profileImage?:string
+      profileImage?:string;
+      created_at: string;
     role: string[];
 }
 

@@ -16,9 +16,9 @@ export default async function Layout({children} : {children: React.ReactNode}) {
     }
     await checkInfo()
 
-    return(<div className="flex w-screen h-screen">
+    return(<div className="flex h-screen overflow-x-scroll">
         <Sidenav/>
-        <div className="w-full">
+        <div className="overflow-x-scroll w-full">
         {children}
         </div>
     </div>)

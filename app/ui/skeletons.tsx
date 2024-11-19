@@ -18,7 +18,6 @@ export function TranslationTableSkeleton() {
             <TranslationTableRow/>
             <TranslationTableRow/>
             <TranslationTableRow/>
-            <TranslationTableRow/>
             </tbody></table>)
 }
 

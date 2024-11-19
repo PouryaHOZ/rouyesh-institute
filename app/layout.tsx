@@ -7,8 +7,6 @@ import {Header, Footer} from '@/app/ui/header-footer-main'
 import Visibility from "./ui/main-layout-visibility";
 import './utils/consoleErrorOverride';
 
-export const experimental_ppr = true;
-
 const IranSans = localFont({
   src: "./fonts/IRANSansXV.woff",
   variable: "--font-iransans"
@@ -36,8 +34,8 @@ export default function RootLayout({
         className={`${IranSans.variable} ${IranSansNum.variable} font-iransans-num font-iransans antialiased`}
       >
         <Visibility><Header/>
-        <div className="h-16 w-screen"/></Visibility>
-           <main className="min-h-screen max-w-screen">{children}</main>
+        <div className="h-16 w-full"/></Visibility>
+           <main className="min-h-screen">{children}</main>
         <Visibility><Footer/></Visibility>
        <SpeedInsights />
       </body>
