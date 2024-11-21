@@ -25,7 +25,7 @@ export default function Form(){
         console.log(newRow)
         const error = (await supabase.from('courses').insert(newRow)).error
         if (error) throw error
-        Router.push('/dashboard/courses')
+        Router.push('')
         }catch(e){console.error(e)}
     }
     return(<form onSubmit={formHandle} className="flex flex-col gap-5 mx-auto">

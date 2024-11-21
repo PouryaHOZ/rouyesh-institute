@@ -62,6 +62,7 @@ export type getUser = {
       profileImage?:string;
       created_at: string;
     role: string[];
+    courses: string[];
 }
 
 export type updateUser = {

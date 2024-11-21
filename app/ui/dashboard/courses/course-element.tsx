@@ -14,7 +14,7 @@ export default function CourseElement({e}:{e:any}){
         setRemovePopup(false);
         const error = (await supabase.from('courses').delete().eq('course_id',id)).error
         if (error) throw error
-        Router.push('/dashboard/courses')
+        Router.push('')
         } catch(e) {console.error(e)}
     }
     return <><div  onClick={()=>{setRemovePopup(true)}} className={"flex flex-col hover:bg-red-100 hover:border-red-500 hover:cursor-pointer duration-500 items-center gap-2 px-2 py-2 w-fit rounded-2xl shadow-md font-bold border-4 "+(e.is_online?" bg-cyan-100 border-cyan-300":" bg-orange-100 border-orange-300")}>

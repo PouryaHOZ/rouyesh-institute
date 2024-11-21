@@ -10,6 +10,11 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
       const role = Number(params?.role || null);
       const startRange = (page - 1) * N_OVER_EVERY_PAGE;
       const endRange = page * N_OVER_EVERY_PAGE-1;
+      const {data:courseList, error:courseListError} = await supabase
+          .from('courses')
+          .select('*')
+          .order('created_at', { ascending: false })
+      if (courseListError) throw courseListError
   
       const queries = {
         users: (query ? `firstName.ilike.%${query}%, lastName.ilike.%${query}%` : 'firstName.neq.null'),
@@ -42,6 +47,7 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
               <th>نام و نام خانوادگی</th>
               <th>تاریخ ثبت</th>
               <th>نقش ها</th>
+              <th>دوره ها</th>
               <th>تحصیلات</th>
               <th>شماره تماس</th>
               <th>ایمیل</th>
@@ -51,7 +57,7 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
           </thead>
           <tbody className="text-gray-700">
             {profileImages && profileImages.map(({ e, profileImageSrc }, i) => (
-              <Row e={e} key={i} profileImageSrc={profileImageSrc} />
+              <Row e={e} key={i} existingCoursesList={courseList} profileImageSrc={profileImageSrc} />
             ))}
           </tbody>
         </table>

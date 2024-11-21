@@ -3,7 +3,7 @@ import { classLangs } from "@/app/lib/definitions";
 import supabase from "@/app/lib/supabaseClient";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import CourseElement from "./course-element";
+import CourseElement from "./livestream-course-element";
 export default function Livestream({courseList}:{courseList:any[]|null}) {
     const [selectedClass, setSelectedClass] = useState(0);
     const Router = useRouter()
@@ -11,10 +11,16 @@ export default function Livestream({courseList}:{courseList:any[]|null}) {
     const formHandle = async(e:React.FormEvent)=>{
         e.preventDefault();
         try {
+            //Safety first!
         if (!selectedClass) throw 'لطفا کلاس را انتخاب کنید';
+        if (courseList && courseList.find((e:any)=>e.course_id === selectedClass).is_live) throw 'این کلاس در حال پخش زنده است';
+        if(!username_live) throw 'لطفا نام کاربری لایو را وارد کنید';
+        if(username_live.includes(' ')) throw 'نام کاربری لایو نباید فاصله داشته باشد';
+        courseList?.map((e)=>{if (e.is_live) throw "بیشتر از یک کلاس نمی توانید پخش زنده همزمان انجام بدهمید"})
+            //Updating row
         const update = {is_live:true, username_live:username_live}
         const error = (await supabase.from('courses').update(update).eq('course_id',selectedClass)).error;
-        Router.push('/dashboard/courses')
+        Router.push('')
         if(error) throw error
         } catch(e) {console.error(e)}
     }
