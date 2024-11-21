@@ -284,6 +284,22 @@ export const dashboardNavBttnList: dashboardNavBttnItem[] = [
     }
 ]
 
+export const adminDashboardNavBttnList: dashboardNavBttnItem[] = [
+    {
+        name:'داشبورد',
+        href:'/dashboard',
+        icon:HomeIcon,
+    },{
+        name:"ترجمه ها",
+        href:"/dashboard/translations",
+        icon:LanguageIcon,
+    },{
+        name:"اعضا",
+        href:"/dashboard/users",
+        icon:UserCircleIcon,
+    }
+]
+
 export const shopList = [{
     title:'حضوری',
     list:[{

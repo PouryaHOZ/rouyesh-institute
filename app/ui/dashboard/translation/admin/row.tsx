@@ -42,7 +42,7 @@ export default function Row({e,profileImageSrc,translateFileSrc}:{e:translationR
         <Popup onCancel={()=>{}} show={showProfilePopup} setShow={setShowProfilePopup}>
             <div className="flex flex-row-reverse gap-2 items-center"><Image className="rounded-full size-32" src={profileImageSrc} alt="" width="128" height="128"/>
             <div className="flex flex-col gap-2"><h1 className="text-2xl font-bold">{e.users.firstName} {e.users.lastName}</h1>
-            <h1 className="text-lg">نقش: {e.users.role}</h1></div></div>
+            <h1 className="text-lg flex-wrap flex whitespace-normal">نقش: {e.users.role.join(', ')}</h1></div></div>
             <div className="flex gap-2 flex-col">
             <p>تحصیلات: {e.users.education?educationToText[Number(e.users.education)]:'تنظیم نشده'}</p>
             <p>شماره تلفن: {e.users.mobile}</p>

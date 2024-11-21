@@ -5,6 +5,17 @@ export interface DropdownItem {
     href?: string;
 }
 
+export const educationToText: { [key: number]: string } = {
+    0:"زیر دیپلم",
+    1: "دیپلم",
+    2: "لیسانس",
+    3: "فوق لیسانس",
+    4: "دکتری",
+    5: "فوق دکتری",
+}
+
+export const roleToText: string[] = ['','anonymous','student', 'teacher', 'admin', 'translator', 'developer', 'designer']
+
 export const flagsToClassName: { [key: number]: string } = {
     0: 'bg-slate-100 border-slate-500',
     1: 'bg-red-100 border-red-500',
