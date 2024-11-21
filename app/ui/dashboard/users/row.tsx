@@ -73,16 +73,16 @@ export default function Row({e,profileImageSrc, existingCoursesList}:{e:getUser,
                     </select></label>
                 </form>
             </Popup>}</td>
-        <td className="">{e.courses.join(', ')}
+        <td className="">{e.courses.map((e:string)=>{return [existingCoursesList?.find(obj=>obj.course_id==e)?.title]}).join('، ')}
             <PlusCircleIcon className="hover:cursor-pointer size-6 inline-block mr-2" onClick={()=>{(setShowChangeCoursesPopup(true),setCourseList(defCourseList))}}/>
             <Popup show={showChangeCoursesPopup} setShow={setShowChangeCoursesPopup} onCancel={courseFormReset} onAccept={courseHandle}>
                 <form className="flex flex-col gap-4 justify-stretch">
                     <div className="flex flex-wrap gap-2">
                     {courseList.map((e:string,i:number)=>{
-                        return (<div key={"course-item-"+i} onClick={()=>{courseList.splice(i,1);setCourseList([...courseList])}} className="w-fit px-1 py-2 bg-slate-50 duration-500 hover:cursor-pointer border-4 border-slate-500 rounded-2xl hover:bg-red-50 hover:border-red-500">{e}</div>);
+                        return (<div key={"course-item-"+i} onClick={()=>{courseList.splice(i,1);setCourseList([...courseList])}} className="w-fit px-1 py-2 bg-slate-50 duration-500 hover:cursor-pointer border-4 border-slate-500 rounded-2xl hover:bg-red-50 hover:border-red-500">{existingCoursesList?.find(obj=>obj.course_id==e)?.title}</div>);
                     })}</div>
                     <label>برای افزودن انتخاب کنید: <select ref={courseSelectElementRef} onChange={(e)=>{setCourseList([...courseList,e.target.value])}}>
-                        {existingCoursesList && existingCoursesList.map((e,i)=>(<option key={"course-"+i} value={e.title}>{e.title}</option>))}
+                        {existingCoursesList && existingCoursesList.map((e,i)=>(<option key={"course-"+i} value={e.course_id}>{e.title}</option>))}
                     </select><PlusCircleIcon className="hover:cursor-pointer size-6 inline-block mr-2" onClick={()=>{setCourseList([...courseList,courseSelectElementRef.current!.value])}}/></label>
                 </form>
             </Popup></td>

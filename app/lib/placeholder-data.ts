@@ -274,10 +274,6 @@ export const dashboardNavBttnList: dashboardNavBttnItem[] = [
         href:"/dashboard/translations",
         icon:LanguageIcon,
     },{
-        name:"فروشگاه",
-        href:"/dashboard/shop",
-        icon:ShoppingCartIcon,
-    },{
         name:"پروفایل", 
         href:"/dashboard/profile",
         icon:UserCircleIcon,
