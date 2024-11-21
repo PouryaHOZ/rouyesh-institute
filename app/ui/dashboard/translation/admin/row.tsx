@@ -35,7 +35,6 @@ export default function Row({e,profileImageSrc,translateFileSrc}:{e:translationR
 
     const [showProfilePopup, setShowProfilePopup] = useState<boolean>(false);
     const [flagState, setFlagState] = useState(e.flag);
-    console.log(e.flag, flagState===3)
 
     return(<><tr>
         <td><Image onClick={()=>setShowProfilePopup(true)} className="hover:cursor-pointer shadow-md rounded-2xl" src={profileImageSrc} alt="" width="64" height="64"/>

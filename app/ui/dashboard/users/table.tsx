@@ -63,7 +63,7 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
         </table>
       );
     } catch (error) {
-      console.log(error);
+      console.error(error);
       return <div>اشکالی در دریافت اطلاعات پیش آمده!</div>;  // Add a fallback UI for errors
     }
   }

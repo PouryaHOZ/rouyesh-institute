@@ -22,7 +22,6 @@ export default function Form(){
             language:languageRef.current?.value,
             is_online:isOnlineRef.current?.checked,
         }
-        console.log(newRow)
         const error = (await supabase.from('courses').insert(newRow)).error
         if (error) throw error
         Router.push('')

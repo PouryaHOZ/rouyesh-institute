@@ -27,8 +27,6 @@ export default async function UserCourses() {
             }
         })
     )).filter(item => item !== null);
-    
-    console.log(SubscriptionList);
 
     return (
         <div className="mx-5 flex-col flex gap-10 mt-20">

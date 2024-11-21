@@ -28,8 +28,6 @@ export async function findUserByMobile(mobile:number){
       .eq('mobile', mobile)
       .single();
 
-      console.log(user)
-
     if (error) {
       throw error;
     } else if(user) return user;

@@ -10,7 +10,6 @@ export default async function Dashboard() {
         const link= session?(await getFile('profile-images/'+session.user.id)):null
         return link?.publicUrl?`${link.publicUrl}?t=${new Date().getTime()}`:'/img/noprofile.svg'
     }
-    console.log(profileImageLink)
     return (<>
         <DataScroller userData={userData} userId={userId} profileImage={await profileImageLink()}/>
         </>)
