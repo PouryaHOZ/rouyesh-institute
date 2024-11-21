@@ -45,6 +45,8 @@ export const translateLangs: { [key: number]: string } = {
     4: "فارسی",
 }
 
+export const classLangs: string[] = ["انگلیسی", "ترکی", "آلمانی", "فرانسوی", "فارسی"];
+
 export type getUser = {
     id: string;
       firstName?: string;

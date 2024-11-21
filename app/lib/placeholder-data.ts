@@ -290,6 +290,10 @@ export const adminDashboardNavBttnList: dashboardNavBttnItem[] = [
         href:'/dashboard',
         icon:HomeIcon,
     },{
+        name:"دوره ها",
+        href:"/dashboard/courses",
+        icon:AcademicCapIcon,
+    },{
         name:"ترجمه ها",
         href:"/dashboard/translations",
         icon:LanguageIcon,
