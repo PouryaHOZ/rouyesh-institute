@@ -19,12 +19,12 @@
 .home-first-banner-shade::after{
   box-shadow: inset 0px 0px 125px 200px #e0f2fe;
   content: '';
-  height: 900px;
+  height: 850px;
   top: -352px;
   width: calc(100% + 600px);
   left: 300px;
   position: relative;
-  display: block;
+  display: inline-block;
 }
 .link {
 	@apply hover:text-amber-500 font-bold w-fit

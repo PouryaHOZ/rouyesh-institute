@@ -39,17 +39,17 @@ export function HomeTopFloatingTexts(){
 export function IntroductionBanners(){
 	return(<>
 	<div className="bg-sky-200 w-full"><ShowOnView>
-		<div className="min-m-5 container mx-auto flex items-center justify-evenly pb-5 px-6 rounded-2xl border-solid max-h-[600px] border-4 shadow-md flex-col-reverse  bg-[rgb(255,236,216)] border-[rgb(255,209,169)]">
+		<div className="min-m-5 container mx-auto flex-col items-center justify-evenly pb-5 px-6 rounded-2xl border-solid border-4 shadow-md flex  bg-[rgb(255,236,216)] border-[rgb(255,209,169)]">
+		<Image quality={1} className="md:left-36 -top-36 relative md:size-[500px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
+			<div className="flex flex-col flex-wrap w-full sm:w-[500px] sm:px-10 gap-5">
+					<h1 className="ml-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">کلاس های متنوع!</h1>
+					<h1 className="mr-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">زبان های متنوع!</h1>
+			</div>
 			<div className="flex flex-col w-full items-center flex-wrap gap-5">
 					<p className="text-lg text-center">آموزش زبان های انگلیسی، فرانسه، آلمانی، ترکی!</p>
 					<p className="text-lg text-center">اساتید مجرب، سابقه چندین و چند ساله!</p>
 					<Link className="link text-2xl" href='/courses'>بیشتر بدانید</Link>
 			</div>
-			<div className="flex flex-col flex-wrap w-full sm:w-[500px] sm:px-10 gap-5">
-					<h1 className="ml-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">کلاس های متنوع!</h1>
-					<h1 className="mr-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">زبان های متنوع!</h1>
-			</div>
-			<Image quality={1} className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
 		</div>
 	</ShowOnView></div>
 	<div className="bg-teal-200 w-full py-10"><ShowOnView>
@@ -59,14 +59,14 @@ export function IntroductionBanners(){
 	</ShowOnView></div>
 	
 	<div className="bg-teal-200 w-full"><ShowOnView>
-		<div className="min-m-5 mx-auto flex items-center justify-evenly pb-5 px-6 rounded-2xl border-solid mt-36 max-h-[600px] border-4 shadow-md flex-col-reverse  bg-[rgb(150,255,181)] border-[rgb(95,230,135)]">
+		<div className="min-m-5 mx-auto flex items-center justify-evenly pb-5 px-6 rounded-2xl border-solid mt-36 border-4 shadow-md flex-col-reverse  bg-[rgb(150,255,181)] border-[rgb(95,230,135)]">
 			<div className="flex flex-col w-full items-center flex-wrap gap-5">
 				<p className="text-lg ">ترجمه انواع متون، به زبان های انگلیسی، فرانسوی، آلمانی و ترکی، یا بالعکس!</p>
 				<p className="text-lg ">ترجمه های عالی برای مقالات علمی و مدارک تحصیلی!</p>
 				<Link className="link text-2xl" href='/translation'>بیشتر بدانید</Link>
 			</div>
 				<h1 className="text-4xl font-bold text-[#299900] bottom-16 relative">ترجمه حرفه ای!</h1>
-			<Image quality={1} className="md:left-36 bottom-24 relative md:size-[600px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
+			<Image quality={1} className="md:left-36 -top-36 relative md:size-[500px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
 		</div>
 	</ShowOnView></div>
 	<div className="bg-teal-200 w-full py-10"><ShowOnView>

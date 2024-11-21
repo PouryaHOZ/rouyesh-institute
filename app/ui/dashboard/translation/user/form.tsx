@@ -1,9 +1,11 @@
 'use client'
 
 import { uploadFile } from "@/app/lib/actions";
+import { getUser } from "@/app/lib/definitions";
 import supabase from "@/app/lib/supabaseClient";
 import { showSuccessPopup } from "@/app/utils/consoleErrorOverride";
 import { nanoid } from "nanoid";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function TranslationReqForm({userId}:{userId:string}){
@@ -12,6 +14,7 @@ export default function TranslationReqForm({userId}:{userId:string}){
     const [translateTo, settranslateTo] = useState(0);
     const [translateSource, setTranslateSource] = useState<FileList |null>(null);
     const [translateDescription, settranslateDescription] = useState<string | null>(null);
+    const Router = useRouter()
     
     const formSubmit = async(e:React.FormEvent)=>{
         e.preventDefault()
@@ -20,6 +23,18 @@ export default function TranslationReqForm({userId}:{userId:string}){
         if (!translateSource || !translateDescription) {
             throw 'تکمیل تمام فرم الزامی است'
         }
+        const userData:getUser = (await supabase.from('users').select('*').eq('id', userId).single()).data
+        if (!userData.address || !userData.birthDay || !userData.birthMonth || !userData.birthYear || !userData.education || !userData.firstName || !userData.lastName || !userData.mobile){
+            Router.push('/auth/login/completion')
+            throw 'تکمیل تمام اطلاعات کاربری الزامی است';
+        }
+        if(!translateType || !translateFrom || !translateTo || !translateDescription || !translateSource) throw 'تکمیل تمام فرم الزامی است'
+        if(translateSource.length===0) throw 'انتخاب فایل الزامی است'
+        if(translateSource.length>1) throw 'فقط یک فایل انتخاب کنید'
+        if(translateSource[0].size>5000000) throw 'اندازه فایل باید کمتر از 5 مگابایت باشد'
+        if(translateDescription.length>200) throw 'توضیحات باید کمتر از 200 کاراکتر باشد'
+        if(translateDescription.length<5) throw 'توضیحات باید بیشتر از 5 کاراکتر باشد'
+
         const reqId = nanoid();
         const reqObject = {
             translateType:translateType,
