@@ -10,10 +10,10 @@ const IranSans = localFont({
   src: "./fonts/IRANSansXV.woff",
   variable: "--font-iransans"
 });
-const IranSansNum = localFont({
+/*const IranSansNum = localFont({
   src: "./fonts/IRANSansXFaNum-Regular.woff",
   variable: "--font-iransans-num"
-});
+});*/
 
 export const metadata: Metadata = {
   title: "آموزشگاه رویش",
@@ -30,7 +30,7 @@ export default function RootLayout({
       <head>
       </head>
       <body
-        className={`${IranSans.variable} ${IranSansNum.variable} font-iransans-num font-iransans antialiased`}
+        className={`${IranSans.variable} font-iransans-num font-iransans antialiased`}
       >
         <Visibility><Header/>
         <div className="h-16 w-full"/></Visibility>
