@@ -55,7 +55,7 @@ export default async function UserCourses() {
                 <div className="mr-5 w-full">
                     <h2 className="text-xl flex gap-1 items-center"><GlobeAltIcon className="size-8"/>دوره های آنلاین</h2>
                     <div className="mr-5 flex flex-col gap-2">{(SubscriptionList.map((e,i)=>{
-                        if (e.is_online) return <Link href={e.is_live?`https://www.skyroom.online/ch/pouryahoz/${e.username_live}`:''} key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>
+                        if (e.is_online) return <Link href={e.is_live?`${e.username_live}`:''} key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>
                             {e.title} <span className="text-sm text-gray-500 mr-3">{!e.is_live?"لایو ندارید!":"به کلاس وارد شوید!"}</span><span className="text-gray-400 float-left">{e.details}</span>
                         </Link>
                     }))}</div>

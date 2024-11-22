@@ -32,7 +32,7 @@ export default function Livestream({courseList}:{courseList:any[]|null}) {
                 return <CourseElement e={e} key={"course-box-"+i}/>
             }
         })}</div>
-        <form onSubmit={formHandle} className="flex flex-col gap-5"><label>نام کاربری لایو (به انگلیسی و با "_" بجای فاصله): <input onChange={(e)=>setUsername_live(e.target.value)} required name="username_live" className="bg-white border-4 border-rose-400 rounded-2xl px-4 shadow-md hover:bg-rose-50 focus:ring focus:ring-rose-300" type="text" /></label>
+        <form onSubmit={formHandle} className="flex flex-col gap-5"><label>لینک لایو (گوگل میت ترجیحا):<input onChange={(e)=>setUsername_live(e.target.value)} required name="username_live" className="bg-white border-4 border-rose-400 rounded-2xl px-4 shadow-md hover:bg-rose-50 focus:ring focus:ring-rose-300" type="text" /></label>
         <label className="flex gap-2">کلاس مورد نظر را انتخاب کنید: <div className="flex flex-wrap gap-5">{courseList && courseList.map((e,i)=>e.is_online &&<div key={"class-"+i} onClick={()=>{selectedClass === e.course_id ? setSelectedClass(0) : setSelectedClass(e.course_id);}} className={"hover:cursor-pointer border-4 border-rose-400 hover:text-black rounded-2xl px-4 shadow-md hover:bg-rose-50  w-fit " + (selectedClass === e.course_id ? " bg-rose-500 ring ring-rose-300 text-white" : " bg-white")}>{e.title} | {classLangs[e.language]}</div>)}</div></label>
         <button type="submit" className="bg-rose-400 text-white rounded-2xl px-4 shadow-md hover:bg-rose-500">اضافه کردن</button>
         </form>
