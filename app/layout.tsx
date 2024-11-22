@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import 'video.js/dist/video-js.css';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import {Header, Footer} from '@/app/ui/header-footer-main'
 import Visibility from "./ui/main-layout-visibility";

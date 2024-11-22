@@ -7,7 +7,7 @@ export default function Home() {
   return (<div className="bg-sky-100">
 	<ShowOnView>
 	<div className="h-[600px] home-first-banner-shade overflow-clip">
-		<Image quality={1} className="absolute h-[600px]" src={classroomImg}
+		<Image loading="eager" fetchPriority="high" quality={1} className="absolute h-[600px]" src={classroomImg}
 			style={{ objectFit: "cover", objectPosition: "center -70px"}} alt=""/>
 		<div>
 			<p className="backdrop-blur-sm text-white w-fit duration-2 relative pt-5 mx-auto text-2xl sm:text-3xl rounded-2xl font-bold">آموزشگاه پسرانه رویش | دخترانه شکوفه</p>
