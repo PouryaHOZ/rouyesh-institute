@@ -1,5 +1,5 @@
 import type { Metadata } from "next/types";
-import localFont from "next/font/local/";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import {Header, Footer} from '@/app/ui/header-footer-main'
