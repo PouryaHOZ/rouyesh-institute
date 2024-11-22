@@ -15,7 +15,7 @@ export default function DataScroller({userData, userId, profileImage}:{userData:
         <div className="flex flex-col gap-2 items-center font-bold text-2xl mt-2">
             {/* Personal Information Section*/}
             <div className="flex w-80 flex-col gap-4 items-center font-bold text-lg border-2 border-gray-100 shadow-md rounded-2xl py-4">
-                <Image quality={5} onClick={()=>{pfpClickHandle()}} width='128' height='128' className="size-36 border-2 border-gray-100 p-2 shadow-md hover:opacity-50 duration-500 hover:cursor-pointer w-fit rounded-full" src={pfpImageSrc} alt="عکس پروفایل"/>
+                <Image onClick={()=>{pfpClickHandle()}} width='128' height='128' className="size-36 border-2 border-gray-100 p-2 shadow-md hover:opacity-50 duration-500 hover:cursor-pointer w-fit rounded-full" src={pfpImageSrc} alt="عکس پروفایل"/>
                 <div className="flex flex-col w-full items-start mr-20 gap-6">
                     <button className="" onClick={()=>{setShowBoxes(1)}}>نام کامل</button>
                     <button className=""  onClick={()=>{setShowBoxes(2)}}>ایمیل</button>
