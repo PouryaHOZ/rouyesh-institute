@@ -32,7 +32,7 @@ export default function Courses(){
                 <h1 className="text-3xl font-bold text-indigo-600">کلاس های خصوصی</h1>
                 <p className="font-bold text-xl">با مکالمه حرفه ای!</p>
 		    </div>
-            <div className="w-full md:w-96 border-2 shadow-md rounded-2xl overflow-clip"><VideoPlayer options={Video1}/></div>
+            <div className="size-full aspect-square md:size-96 border-2 shadow-md rounded-2xl overflow-clip"><VideoPlayer options={Video1}/></div>
         </div></ShowOnView>
         <ShowOnView><IntroductionBanner id={3} imgSrc={coursesImgListCA} className="bg-green-50 border-green-200">
             <h1 className="text-3xl font-bold text-green-600">کلاس های آنلاین</h1>
