@@ -41,11 +41,10 @@ export async function createUser({ mobile, password}:{mobile:number, password:st
     const passwordHashed = await bcrypt.hash(password, 12)
     const id = nanoid()
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { data: user, error } = await supabase
+    const error = (await supabase
       .from('users')
       .insert([{ id:id, mobile:mobile, password:passwordHashed }])
-      .single();  
+      .single()).error;  
 
     if (error) {
       throw error;
@@ -128,10 +127,10 @@ export async function uploadProfileImage({id, file }:{id:string, file: File | nu
     
     if (errorCheck) throw errorCheck
     if (dataCheck && dataCheck.length > 0) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const {data, error} = await supabase.storage
+      
+      const error = (await supabase.storage
       .from('rouyesh-bucket-A')
-      .remove([`profile-images/${id}`]);
+      .remove([`profile-images/${id}`])).error;
       if (error) throw error
     }
     const { data, error } = await supabase.storage

@@ -46,10 +46,11 @@ export default function TranslationReqForm({userId}:{userId:string}){
         }
         const fileUpload = uploadFile(translateSource![0], (`translateReq/${reqId}`))
         if (!fileUpload) throw 'ناتوانی در آپلود فایل'
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const {data, error} = await supabase.from('translationReq').insert(reqObject);
-        showSuccessPopup('با موفقیت درخواست انجام شد!')
+        
+        const error = (await supabase.from('translationReq').insert(reqObject)).error;
+        
         if (error) throw error;
+        showSuccessPopup('با موفقیت درخواست انجام شد!')
         } catch (error) {
             console.error(error);
         }

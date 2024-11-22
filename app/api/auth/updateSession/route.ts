@@ -11,20 +11,23 @@ export async function POST(request: Request){
 
     const newData = await request.json()
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { data, error } = await supabase
+    const error = (await supabase
     .from('users')
     .update(newData)
-    .eq('id',userId);
+    .eq('id',userId)).error;
 
-    session.user = {...session.user,...newData}
+    const {data:userData, error:userDataError} = await supabase
+    .from('users')
+    .select('*')
+    .eq('id',userId)
+    .single();
     
-    if (error) {
+    if (error || userDataError) {
         return NextResponse.redirect(new URL('/auth/login', request.url))
     }
     
     (await cookies()).set("user",
-        JSON.stringify({firstName:session.user.firstName, lastName:session.user.lastName}),
+        JSON.stringify({firstName:userData.firstName, lastName:userData.lastName, role:userData.role}),
         {
           path:'/',
           maxAge: session.user.rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),

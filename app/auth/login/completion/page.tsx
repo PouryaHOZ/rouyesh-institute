@@ -4,10 +4,12 @@ import persianFa from 'react-date-object/locales/persian_fa'
 import persian from 'react-date-object/calendars/persian'
 import { useRef, useState } from "react"
 import { ArrowPathIcon } from "@heroicons/react/24/outline"
+import {useRouter} from "next/navigation"
 
 export default function LoginCompletion(){
     const [bdate, setBdate] = useState<DateObject | null>(null)
     const [loading, setLoading] = useState(false);
+    const Router=useRouter()
     const fnameRef = useRef<HTMLInputElement>(null);
     const lnameRef = useRef<HTMLInputElement>(null);
     const eduRef = useRef<HTMLSelectElement>(null);
@@ -48,7 +50,7 @@ export default function LoginCompletion(){
         await response.json();
 
         if (response.ok) { 
-            window.location.href = '/dashboard'
+            Router.push('/dashboard')
         }
 
         } catch (error) {
