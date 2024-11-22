@@ -20,6 +20,7 @@ export default function TranslationReqForm({userId}:{userId:string}){
         e.preventDefault()
         console.log('running')
         try {
+            console.log(translateSource, translateDescription)
         if (!translateSource || !translateDescription) {
             throw 'تکمیل تمام فرم الزامی است'
         }
@@ -28,7 +29,6 @@ export default function TranslationReqForm({userId}:{userId:string}){
             Router.push('/auth/login/completion')
             throw 'تکمیل تمام اطلاعات کاربری الزامی است';
         }
-        if(!translateType || !translateFrom || !translateTo || !translateDescription || !translateSource) throw 'تکمیل تمام فرم الزامی است'
         if(translateSource.length===0) throw 'انتخاب فایل الزامی است'
         if(translateSource.length>1) throw 'فقط یک فایل انتخاب کنید'
         if(translateSource[0].size>5000000) throw 'اندازه فایل باید کمتر از 5 مگابایت باشد'
