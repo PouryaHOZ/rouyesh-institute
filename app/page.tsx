@@ -1,11 +1,13 @@
+/*
 import Image from "next/image";
 import {ShowOnView} from '@/app/lib/clientFunc';
 import classroomImg from '@/public/img/classroom.jpeg'
 import {HomeTopFloatingTexts, IntroductionBanners} from '@/app/ui/home-objects'
+*/
 
 export default function Home() {
   return (<div className="bg-sky-100">
-	<ShowOnView>
+	{/*<ShowOnView>
 	<div className="h-[600px] home-first-banner-shade overflow-clip">
 		<Image loading="eager" fetchPriority="high" quality={1} className="absolute h-[600px]" src={classroomImg}
 			style={{ objectFit: "cover", objectPosition: "center -70px"}} alt=""/>
@@ -20,6 +22,6 @@ export default function Home() {
 	</ShowOnView>
 	<div className="pt-24 flex flex-col flex-wrap container mx-auto">
 		<IntroductionBanners/>
-	</div>
+	</div>*/}
   </div>);
 }
