@@ -1,6 +1,6 @@
 {
   "name": "rouyesh-institute",
-  "version": "0.1.0",
+  "version": "0.8.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,24 +10,17 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.1.5",
-    "@next-auth/supabase-adapter": "^0.2.1",
-    "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.46.1",
-    "@vercel/analytics": "^1.4.0",
     "@vercel/speed-insights": "^1.1.0",
-    "bcrypt": "^5.1.1",
     "clsx": "^2.1.1",
     "heroicons": "^2.1.5",
     "nanoid": "^5.0.8",
     "next": "15.0.3",
     "next-auth": "^4.24.10",
     "react": "18.3.1",
-    "react-datepicker": "^7.5.0",
+    "react-date-object": "^2.1.9",
     "react-dom": "18.3.1",
-    "react-loading-skeleton": "^3.5.0",
     "react-multi-date-picker": "^4.5.2",
-    "serve": "^14.2.4",
-    "sms-typescript": "^1.0.2",
     "use-debounce": "^10.0.4"
   },
   "devDependencies": {
