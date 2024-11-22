@@ -89,7 +89,7 @@ export default function ShowingUpBoxes({setPfpImageSrc, pfpImageFileInputRef, pf
             <button>فعال سازی رمزعبور با شماره تماس</button>
             <button>فعال سازی رمزعبور با ایمیل</button>
         </div>
-        <input ref={pfpImageFileInputRef}
+        <input className="hidden" ref={pfpImageFileInputRef}
              type="file"
              onChange={async(e)=>{
                 if (e.target.files) try{
