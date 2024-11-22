@@ -1,6 +1,7 @@
 import Sidenav from '@/app/ui/dashboard/sidenav'
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 
 export default async function Layout({children} : {children: React.ReactNode}) {
     const checkInfo = async() => {
@@ -19,7 +20,7 @@ export default async function Layout({children} : {children: React.ReactNode}) {
     return(<div className="flex h-screen overflow-x-scroll">
         <Sidenav/>
         <div className="overflow-x-scroll w-full">
-        {children}
+        <Suspense>{children}</Suspense>
         </div>
     </div>)
 }
