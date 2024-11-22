@@ -20,7 +20,7 @@ export default function Courses(){
         }]
       };
     return(<>
-        <ShowOnView><h1 className="font-bold text-3xl mt-10 border-b-8 border-emerald-300 pb-2 mx-auto w-fit shadow-sm">زبان جدیدیت رو با اساتید حرفه ای یاد بگیر</h1></ShowOnView>
+        <ShowOnView><h1 className="font-bold text-2xl sm:text-3xl mt-10 border-b-8 border-emerald-300 pb-2 mx-auto w-fit shadow-sm">زبان جدیدیت رو با اساتید حرفه ای یاد بگیر</h1></ShowOnView>
 
         <ShowOnView><IntroductionBanner id={1} imgSrc={coursesImgListAA} className="bg-sky-50 border-sky-200">
             <h1 className="text-3xl font-bold text-sky-600">کلاس های متنوع حضوری</h1>

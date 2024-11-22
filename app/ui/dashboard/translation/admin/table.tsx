@@ -2,20 +2,7 @@ import supabase from "@/app/lib/supabaseClient";
 import Row from './row'
 import { checkFileExists, getFile } from "@/app/lib/actions";
 
-export async function flag(flag: number, userId: string) {
-  try {
-    const { error } = await supabase
-      .from('translationReq')
-      .update({ flag: flag })
-      .eq('userId', userId);
 
-    if (error) throw error;
-    return true;
-  } catch (error) {
-    console.error(error);
-    return false;
-  }
-}
 
 export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVERY_PAGE: number, params: { [key: string]: string | string[] | undefined } | undefined }) {
   try {

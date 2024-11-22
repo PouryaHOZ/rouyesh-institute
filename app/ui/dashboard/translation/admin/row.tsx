@@ -1,6 +1,5 @@
 "use client"
 import Image from "next/image"
-import {flag} from "./table";
 import { LinkIcon, QueueListIcon, NoSymbolIcon, DocumentCheckIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useState } from "react";
@@ -9,6 +8,22 @@ import Popup from "@/app/ui/popup";
 import { DateObject } from "react-multi-date-picker";
 import persianFa from 'react-date-object/locales/persian_fa'
 import persian from 'react-date-object/calendars/persian'
+import supabase from "@/app/lib/supabaseClient";
+
+async function flag(flag: number, reqId: string) {
+    try {
+      const { error } = await supabase
+        .from('translationReq')
+        .update({ flag: flag })
+        .eq('reqId', reqId);
+  
+      if (error) throw error;
+      return true;
+    } catch (error) {
+      console.error(error);
+      return false;
+    }
+  }
 
 type translationRequest = {
     userId:string,
@@ -57,10 +72,10 @@ export default function Row({e,profileImageSrc,translateFileSrc}:{e:translationR
         <td>{translateLangs[e.translateFrom] || "نامشخص"}</td>
         <td>{translateLangs[e.translateTo] || "نامشخص"}</td>
         <td><Link target="_blank" href={translateFileSrc}><LinkIcon className="size-6"/></Link></td>
-        <td><button onClick={async()=>{if(await flag(1,e.userId)) setFlagState(1)}} className={" hover:bg-red-100 px-1 border-2 rounded-full p-1 border-red-500 " + (flagState===1?"bg-red-500":"bg-white")}><NoSymbolIcon className="size-6"/></button>
-        <button onClick={async()=>{if(await flag(2,e.userId)) setFlagState(2)}} className={"hover:bg-yellow-100 mx-1 px-1 border-2 rounded-full p-1 border-yellow-500 " + (flagState===2?"bg-yellow-500":"bg-white")}><QueueListIcon className="size-6"/></button>
-        <button onClick={async()=>{if(await flag(3,e.userId)) setFlagState(3)}} className={"hover:bg-emerald-100 mx-1 px-1 border-2 rounded-full p-1 border-emerald-500 " + (flagState===3?"bg-emerald-500":"bg-white")}><DocumentCheckIcon className="size-6"/></button></td>
-        <td className="w-32 text-justify text-sm font-normal whitespace-normal text-wrap">{e.translateDescription}</td>
+        <td><button onClick={async()=>{if(await flag(1,e.reqId)) setFlagState(1)}} className={" hover:bg-red-100 px-1 border-2 rounded-full p-1 border-red-500 " + (flagState===1?"bg-red-500":"bg-white")}><NoSymbolIcon className="size-6"/></button>
+        <button onClick={async()=>{if(await flag(2,e.reqId)) setFlagState(2)}} className={"hover:bg-yellow-100 mx-1 px-1 border-2 rounded-full p-1 border-yellow-500 " + (flagState===2?"bg-yellow-500":"bg-white")}><QueueListIcon className="size-6"/></button>
+        <button onClick={async()=>{if(await flag(3,e.reqId)) setFlagState(3)}} className={"hover:bg-emerald-100 mx-1 px-1 border-2 rounded-full p-1 border-emerald-500 " + (flagState===3?"bg-emerald-500":"bg-white")}><DocumentCheckIcon className="size-6"/></button></td>
+        <td className="text-justify text-sm font-normal">{e.translateDescription}</td>
         </tr>
         </>)
 }

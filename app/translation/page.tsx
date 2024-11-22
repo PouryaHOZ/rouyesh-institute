@@ -9,7 +9,7 @@ import {IntroductionBanner} from '@/app/ui/home-objects'
 import {translationDocumentsImgListPrev,translationCertificatesImgListPrev} from '@/app/lib/placeholder-data'
 
 export default function Translation (){
-    return(<><ShowOnView><h1 className="font-bold mt-10 text-4xl text-center border-8 py-6 rounded-xl shadow-md container mx-auto border-red-400 bg-red-200">سابقه درخشان - ترجمه حرفه ای - کادر حرفه ای</h1></ShowOnView>
+    return(<><ShowOnView><h1 className="font-bold mt-10 text-2xl sm:text-3xl text-center border-8 py-6 rounded-xl shadow-md container mx-auto border-red-400 bg-red-200">سابقه درخشان - ترجمه حرفه ای - کادر حرفه ای</h1></ShowOnView>
         <ShowOnView><RequestForm/></ShowOnView>
         <ShowOnView><div className="w-fit mx-auto mt-5"><Link href="/translation/examples" className="link text-2xl">مشاهده نمونه کارها!</Link></div></ShowOnView>
         <ShowOnView><p className="absolute bottom-10 opacity-50 right-1/2 translate-x-1/2 w-fit text-center text-xl font-bold flex flex-col items-center">ادامه صفحه پایین<ChevronDownIcon className="size-16"/></p></ShowOnView>

@@ -5,6 +5,7 @@ import supabase from "@/app/lib/supabaseClient"
 import { AcademicCapIcon, ArrowDownOnSquareStackIcon, GlobeAltIcon, BuildingOfficeIcon } from "@heroicons/react/24/outline"
 import { getServerSession } from "next-auth"
 import Link from 'next/link'
+
 export default async function UserCourses() {
     const session = await getServerSession(authOptions)
     const {data:CoursesArray, error:CoursesArrayError} = session?(await supabase.from('users').select('courses').eq('id', session.user.id).single()):{data:{courses:[]},error:'Session Not Found'};
@@ -32,7 +33,7 @@ export default async function UserCourses() {
         <div className="mx-5 flex-col flex gap-10 mt-20">
             <div className="flex flex-col gap-5">
                 <h1 className="flex gap-2 text-3xl font-bold border-b-4 border-amber-300 w-fit"><ArrowDownOnSquareStackIcon className="size-10"/>اشتراک های فعال</h1>
-                <div className="flex flex-wrap gap-5 mr-5">{SubscriptionList.map((e,i)=>{
+                <div className="flex flex-wrap gap-5 mr-2 sm:mr-5">{SubscriptionList.map((e,i)=>{
                     return (<div className={"flex flex-col items-center gap-2 px-2 py-2 w-fit rounded-2xl shadow-md font-bold border-4 "+(e.is_online?" bg-cyan-100 border-cyan-300":" bg-orange-100 border-orange-300")}>
                     <div className="flex gap-2 items-baseline"><h1 className="text-2xl">{e.title}</h1><p className="text-sm opacity-50">{e.is_online?"آنلاین":"حضوری"}</p></div>
                     <h2 className="text-lg text-gray-700 font-bold">توضیحات: <span className="font-normal">{e.details}</span></h2>
@@ -40,10 +41,10 @@ export default async function UserCourses() {
                 })}</div>
             </div>
 
-            <div className="font-bold text-lg px-5 items-start flex flex-col justify-center gap-8 h-full">
+            <div className="font-bold text-lg items-start flex flex-col gap-8 h-full">
                 <h1 className="flex gap-2 text-3xl font-bold border-b-4 border-red-300 w-fit"><AcademicCapIcon className="size-10"/>دوره ها</h1>
 
-                <div className="mr-5 w-full">
+                <div className="mr-2 sm:mr-5 w-full">
                     <h2 className="text-xl mb-5 flex gap-1 items-center"><BuildingOfficeIcon className="size-8"/>دوره های حضوری</h2>
                     <div className="mr-5 flex flex-col gap-2">{(SubscriptionList.map((e,i)=>{
                         if (!e.is_online) return <div key={"facetoface-course-box-"+i} className="h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 border-gray-100">
@@ -52,7 +53,7 @@ export default async function UserCourses() {
                     }))}</div>
                 </div>
 
-                <div className="mr-5 w-full">
+                <div className="mr-2 sm:mr-5 w-full">
                     <h2 className="text-xl flex gap-1 items-center"><GlobeAltIcon className="size-8"/>دوره های آنلاین</h2>
                     <div className="mr-5 flex flex-col gap-2">{(SubscriptionList.map((e,i)=>{
                         if (e.is_online) return <Link href={e.is_live?`${e.username_live}`:''} key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>

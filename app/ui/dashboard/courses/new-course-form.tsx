@@ -27,11 +27,11 @@ export default function Form(){
         Router.push('')
         }catch(e){console.error(e)}
     }
-    return(<form onSubmit={formHandle} className="flex flex-col gap-5 mx-auto">
+    return(<form onSubmit={formHandle} className="flex flex-col gap-5 mx-auto bg-rose-50">
         <label>نام کلاس: <input ref={titleRef} required className="bg-white border-4 border-rose-400 rounded-2xl px-4 shadow-md hover:bg-rose-50 focus:ring focus:ring-rose-300" type="text" /></label>
         <label>توضیحات: <input ref={detailsRef} required className="bg-white border-4 border-rose-400 rounded-2xl px-4 shadow-md hover:bg-rose-50 focus:ring focus:ring-rose-300" type="text" /></label>
         <label>زبان: <select ref={languageRef} required className="bg-white border-4 border-rose-400 rounded-2xl px-4 shadow-md hover:bg-rose-50 focus:ring focus:ring-rose-300">{classLangs.map((e,i)=>{return(<option key={"lang-"+i} value={i}>{e}</option>)})}</select></label>
         <label>آنلاین <input ref={isOnlineRef} type="checkbox"/></label>
-        <button type="submit">افزودن</button>
+        <button type="submit" className="bg-rose-400 text-white rounded-2xl px-4 shadow-md hover:bg-rose-500">افزودن</button>
         </form>)
 }

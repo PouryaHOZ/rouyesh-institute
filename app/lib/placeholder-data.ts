@@ -45,11 +45,11 @@ export const navBttnList: DropdownList = [
         title:"تماس با ما",
         type: false,
         href:"/contactus",
-    }*/,{
+    },{
         title:"وبلاگ",
         type: false,
         href:"/blog",
-    }
+    }*/
 ];
 
 export const bannerShowcaseList: BannerShowcaseItem[][] = [[

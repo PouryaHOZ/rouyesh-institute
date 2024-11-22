@@ -13,13 +13,14 @@ export default function Pagination({maxPages}:{maxPages:number}){
         params.set('p', page);
         return `${pathname}?${params.toString()}`
     }
-    return(<div className="flex gap-1 justify-center items-center h-full" style={{direction:'ltr'}}>
+    return(<div className="flex gap-1 justify-center w-fit" style={{direction:'ltr'}}>
             <Link href={paginationHandle('1')} className="py-1 text-2xl bg-amber-100 hover:bg-amber-200"><ChevronDoubleLeftIcon className="size-8"/></Link>
             <Link href={paginationHandle((currentPage-1).toString())} className="py-1 text-2xl bg-amber-100 hover:bg-amber-200"><ChevronLeftIcon className="size-8"/></Link>
             { 
-                Array.from({ length: (maxPages>10?10:maxPages) }, (_, index) => (index + 1)).map((value) => {
-                return(<Link key={value} href={paginationHandle(value.toString())} className={"px-2 py-1 text-2xl hover:bg-amber-200 " + (value===currentPage?'bg-amber-300':'bg-amber-100')}>
-                  {value}
+                Array.from({ length: (9) }, (_, index) => (index + 1)).map((value) => {
+                  const newValue = currentPage>4?currentPage-5+value:value;
+                return(<Link key={newValue} href={paginationHandle(newValue.toString())} className={"px-2 py-1 text-2xl hover:bg-amber-200 " + (newValue===currentPage?'bg-amber-300':'bg-amber-100')}>
+                  {newValue}
                 </Link>)}
               )
             }
