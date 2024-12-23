@@ -1,14 +1,15 @@
-import { GetDateAPI } from "@/app/lib/actions";
+import { GetDateAPI, getUserById } from "@/app/lib/actions";
 import { AcademicCapIcon, CheckIcon, ClipboardDocumentListIcon } from "@heroicons/react/24/outline"
 import { Suspense } from "react";
 import { Requests } from "./translation/user/requests";
-import Link from "next/link";
 import { authOptions } from "@/app/api/auth/[...nextauth]/authOptions";
 import { getServerSession } from "next-auth";
 import supabase from "@/app/lib/supabaseClient";
 
 async function GetSubscriptionList() {
     const session = await getServerSession(authOptions)
+    const userId = session?session.user.id:null
+    const userData = await getUserById(userId)
     const {data:CoursesArray, error:CoursesArrayError} = session?(await supabase.from('users').select('courses').eq('id', session.user.id).single()):{data:{courses:[]},error:'Session Not Found'};
     if (CoursesArrayError) throw CoursesArrayError
 
@@ -29,10 +30,8 @@ async function GetSubscriptionList() {
             }
         })
     )).filter(item => item !== null);
-    return SubscriptionList && SubscriptionList.length!==0 && SubscriptionList.map((e,i)=>{
-        const isExternal = e.is_live && (e.username_live.startsWith("http://") || e.username_live.startsWith("https://"))
-                        const fixedHref = isExternal ? e.username_live : `https://${e.username_live}`;                      
-                        if (e.is_online) return <a rel="noopener noreferrer" href={e.is_live?`${fixedHref}`:''} target="_blank" key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>
+    return SubscriptionList && SubscriptionList.length!==0 && SubscriptionList.map((e,i)=>{                 
+                        if (e.is_online) return <a rel="noopener noreferrer" href={e.is_live?`https://meet.jit.si/${e.username_live}#userInfo.displayName="${userData.firstName} ${userData.lastName}"&config.language=fa&config.startWithAudioMuted=true&config.startWithVideoMuted=true&config.prejoinPageEnabled=false`:''} target="_blank" key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>
                             {e.title} <span className="text-sm text-gray-500 mr-3">{!e.is_live?"لایو ندارید!":"به کلاس وارد شوید!"}</span><span className="text-gray-400 float-left">{e.details}</span>
                         </a>
     })
