@@ -30,9 +30,11 @@ async function GetSubscriptionList() {
         })
     )).filter(item => item !== null);
     return SubscriptionList && SubscriptionList.length!==0 && SubscriptionList.map((e,i)=>{
-        if (e.is_online) return (<Link href={e.is_live?`${e.username_live}`:''} key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>
-            {e.title} <span className="text-sm text-gray-500 mr-3">{!e.is_live?"لایو ندارید!":"به کلاس وارد شوید!"}</span><span className="text-gray-400 float-left">{e.details}</span>
-        </Link>)
+        const isExternal = e.is_live && (e.username_live.startsWith("http://") || e.username_live.startsWith("https://"))
+                        const fixedHref = isExternal ? e.username_live : `https://${e.username_live}`;                      
+                        if (e.is_online) return <a rel="noopener noreferrer" href={e.is_live?`${fixedHref}`:''} target="_blank" key={"facetoface-course-box-"+i} className={"h-fit font-bold gap-2 px-2 py-2 w-full rounded-2xl shadow-md border-4 " + (e.is_live?" border-sky-300":" border-gray-100")}>
+                            {e.title} <span className="text-sm text-gray-500 mr-3">{!e.is_live?"لایو ندارید!":"به کلاس وارد شوید!"}</span><span className="text-gray-400 float-left">{e.details}</span>
+                        </a>
     })
 }
 
@@ -54,7 +56,7 @@ const date = await GetDateAPI();
         <div className="font-bold text-xl px-5 flex flex-col justify-center gap-16 h-fit w-full">
             <div>
             <h1 className="text-3xl border-b-4 border-cyan-300 shadow-sm flex gap-2"><AcademicCapIcon className="w-10 h-10"/>دوره ها</h1>
-            <div className="mt-5 mr-2 flex flex-col flex-wrap">{classesOnline || noClasses}</div></div>
+            <div className="mt-5 mr-2 gap-2 flex flex-col flex-wrap">{classesOnline || noClasses}</div></div>
 
             <div>
             <h1 className="text-3xl border-b-4 border-indigo-300 shadow-sm flex gap-2"><ClipboardDocumentListIcon className="size-10"/>درخواست ها</h1>
