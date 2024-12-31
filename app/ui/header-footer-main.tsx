@@ -64,7 +64,7 @@ export function Footer(){
 			<h2 className="text-2xl font-bold mb-2">راه های ارتباطی</h2>
 			<div className="flex flex-col flex-wrap gap-10">
 				<div className="flex flex-row w-full flex-wrap gap-6 justify-evenly">
-					<Link rel="noopener noreferrer" className="link flex gap-2 items-end flex-row-reverse rounded-2xl border-b-2 hover:bg-amber-50 duration-500 border-amber-400 pb-2" href="mailto:Rouyesh@yahoo.com"><AtSymbolIcon className="size-10"/>Rouyesh@yahoo.com</Link>
+					<Link rel="noopener noreferrer" className="link flex gap-2 items-end flex-row-reverse rounded-2xl border-b-2 hover:bg-amber-50 duration-500 border-amber-400 pb-2" href="mailto:rouyesh78@yahoo.com"><AtSymbolIcon className="size-10"/>rouyesh78@yahoo.com</Link>
 					<Link rel="noopener noreferrer" className="link flex gap-2 items-end flex-row-reverse rounded-2xl border-b-2 hover:bg-amber-50 duration-500 border-amber-400 pb-2" target="_blank" href="https://www.instagram.com/amoozesh_zaban53"> <Image className="size-10" src={Instagram} alt="اینستاگرام"/>amoozesh_zaban53</Link>
 				</div>
 				<div className="flex flex-row-reverse items-end gap-4">
