@@ -1,7 +1,7 @@
 import supabase from '@/app/lib/supabaseClient'
 import bcrypt from 'bcryptjs'
 import { nanoid } from 'nanoid';
-import { updateUser } from './definitions';
+import { courseData, updateUser } from './definitions';
 
 export async function GetDateAPI(): Promise<string> {
     let date = '';
@@ -93,6 +93,26 @@ export async function updateUserData({id, userData}: {id:string, userData:update
   }
 }
 
+export async function updateCourseData(courseData:courseData){
+  if (!courseData.course_id) {
+    throw new Error('course_id is null');
+  }
+  
+  try {
+    const {data: user, error} = await supabase
+    .from('courses')
+    .update(courseData)
+    .eq('course_id',courseData.course_id)
+    .single();
+    
+    if (error) throw error;
+    if (!user) throw new Error('Course not found');
+    return user;
+  } catch (error) {
+    console.error(courseData)
+  }
+}
+
 export async function checkFileExists(fileName: string, path: string) {
   try {
     const { data: fileExists, error } = await supabase
@@ -168,4 +188,10 @@ export async function uploadFile(file: File, path: string){
   } catch(error) {
     console.error('Error uploading file:', error);
   }
+}
+
+export async function getProfileImageLink(id:string){
+  const fileCheck = await checkFileExists(id, 'profile-images')
+  const link= fileCheck?(getFile('profile-images/'+id)):null
+  return link?.publicUrl?`${link.publicUrl}?t=${new Date().getTime()}`:'/img/noprofile.svg'
 }
