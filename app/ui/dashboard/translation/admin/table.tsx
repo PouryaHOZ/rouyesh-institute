@@ -4,7 +4,7 @@ import { checkFileExists, getFile } from "@/app/lib/actions";
 
 
 
-export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVERY_PAGE: number, params: { [key: string]: string | string[] | undefined } | undefined }) {
+export default async function Table({ params }: { params: { [key: string]: string | string[] | undefined } | undefined }) {
   try {
     const page = Number(params?.p) || 1;
     const query = params?.q || null;
@@ -12,8 +12,9 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
     const translateFrom = Number(params?.from);
     const translateTo = Number(params?.to);
     const translateFlag = Number(params?.flag);
+    const N_OVER_EVERY_PAGE = Number(params?.count) || 5;
     const startRange = (page - 1) * N_OVER_EVERY_PAGE;
-    const endRange = page * N_OVER_EVERY_PAGE;
+    const endRange = page * N_OVER_EVERY_PAGE-1;
 
     const queries = {
       users: query ? `firstName.ilike.%${query}%, lastName.ilike.%${query}%` : 'firstName.neq.null',
@@ -49,7 +50,7 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
     }));
 
     return (
-      <table className="shadow-md text-xs md:text-sm lg:text-lg whitespace-nowrap rounded-2xl border-2 border-gray-100 text-right border-spacing-6 border-separate">
+      <div className="w-screen shadow-lg border-2 border-slate-100 overflow-x-auto rounded-2xl"><table className="text-xs md:text-sm lg:text-lg whitespace-nowrap text-right border-spacing-6 border-separate">
         <thead className="shadow-sm">
           <tr>
             <th>پروفایل</th>
@@ -68,7 +69,7 @@ export default async function Table({ N_OVER_EVERY_PAGE, params }: { N_OVER_EVER
             <Row e={e} key={i} profileImageSrc={profileImageSrc} translateFileSrc={translateFileSrc} />
           ))}
         </tbody>
-      </table>
+      </table></div>
     );
   } catch (error) {
     console.error(error);

@@ -20,6 +20,7 @@ export default function Search() {
     fromLangFilter: Number(params.get('from')) || 0,
     toLangFilter: Number(params.get('to')) || 0,
     flagFilter: Number(params.get('flag')) || 0,
+    countFilter: Number(params.get('count')) || 0,
   };
   const [filterState, setFilterState] = useState(filterStateNow);
   const filterFormRef = useRef<HTMLFormElement>(null);
@@ -38,6 +39,7 @@ export default function Search() {
     params.set('from', filterState.fromLangFilter.toString());
     params.set('to', filterState.toLangFilter.toString());
     params.set('type', filterState.typeFilter.toString());
+    params.set('count', filterState.countFilter.toString());
     // Update URL without reloading the page
     router.push(`${pathname}?${params.toString()}`);
   };
@@ -133,6 +135,20 @@ export default function Search() {
               <option value={2}>رد شده</option>
               <option value={3}>در صف</option>
               <option value={4}>تایید شده</option>
+            </select>
+          </label>
+
+          <label>
+            تعداد ردیف های هر صفحه:
+            <select
+              onChange={(e) => filterChangeHandle(e)}
+              className="bg-slate-100 rounded-2xl py-2 px-4"
+              value={filterState.countFilter}
+              name="countFilter">
+              <option value={5}>5</option>
+              <option value={10}>10</option>
+              <option value={25}>25</option>
+              <option value={50}>50</option>
             </select>
           </label>
         </form>

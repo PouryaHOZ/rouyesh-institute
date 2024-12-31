@@ -17,6 +17,7 @@ export default function Search() {
   const [searchTerm, setSearchTerm] = useState(params.get('q') || '');
   const filterStateNow = {
     roleFilter: Number(params.get('role')) || 0,
+    countFilter: Number(params.get('count')) || 0,
   };
   const [filterState, setFilterState] = useState(filterStateNow);
   const filterFormRef = useRef<HTMLFormElement>(null);
@@ -32,6 +33,7 @@ export default function Search() {
 
   const handleFilter = () => {
     params.set('role', filterState.roleFilter.toString());
+    params.set('count', filterState.countFilter.toString());
     // Update URL without reloading the page
     router.push(`${pathname}?${params.toString()}`);
   };
@@ -83,6 +85,20 @@ export default function Search() {
             <option value={6}>Developer</option>
             <option value={7}>Designer</option>
             </select></label>
+
+            <label>
+            تعداد ردیف های هر صفحه:
+            <select
+              onChange={(e) => filterChangeHandle(e)}
+              className="bg-slate-100 rounded-2xl py-2 px-4"
+              value={filterState.countFilter}
+              name="countFilter">
+              <option value={5}>5</option>
+              <option value={10}>10</option>
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+            </select>
+          </label>
         </form>
       </Popup>
     </>

@@ -45,6 +45,21 @@ export const translateLangs: { [key: number]: string } = {
     4: "فارسی",
 }
 
+export type courseData = {
+    course_id:string,
+    title:string,
+    details:string,
+    language:number,
+    gender:number,
+    created_at:string,
+    is_live:boolean,
+    username_live:string,
+    teacher_id:string,
+    start_time:string,
+    finish_time:string,
+    is_online:boolean,
+}
+
 export const classLangs: string[] = ["انگلیسی", "ترکی", "آلمانی", "فرانسوی", "فارسی"];
 
 export type getUser = {
