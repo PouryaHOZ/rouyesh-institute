@@ -113,13 +113,14 @@ export default function Aboutus(){
     };
     return(<div className="flex flex-col gap-32 text-slate-700 bg-slate-50 justify-center pb-24">
         <div className="bg-slate-50">
-        <Image quality={10} className="size-[30vw] absolute right-1/2 translate-x-1/2"src={rouyeshLogo} alt=""/>
-            <Image quality={10} className="h-full" src={grassImage} alt=""/>
+        <Image quality={10} className="size-[50vw] absolute right-1/2 translate-x-1/2"src={rouyeshLogo} alt=""/>
+            <Image quality={10} className="h-96 object-cover" src={grassImage} alt=""/>
             
         </div>
-        <div className="flex text-4xl flex-col w-full px-5 md:px-0 md:w-4/5 lg:w-1/2 mt-24 text-center mx-auto">
+        <div className="flex text-4xl flex-col w-full px-5 md:px-0 md:w-4/5 mt-24 text-center items-center mx-auto">
+            <div className="w-96 sm:w-[500px] flex flex-col">
             <p className="font-bold text-cyan-700 ml-auto">آموزشگاه پسرانه رویش</p>
-            <p className="font-bold text-pink-700 mr-auto">دخترانه شکوه دانش</p>
+            <p className="font-bold text-pink-700 mr-auto">دخترانه شکوه دانش</p></div>
             <p className="font-bold text-emerald-700 mx-auto text-xl md:text-2xl mt-10 lg:text-nowrap"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای شما عزیزان</p>
         </div>
         <div className="flex flex-col gap-24">
