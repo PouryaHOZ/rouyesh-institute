@@ -39,6 +39,26 @@ export default function Aboutus(){
         controls: true,
         autoplay: true,
         muted:true,
+        loop:true,
+        Children:[
+            'controlBar',
+        ],
+        controlBar:{
+            children:[
+                'muteToggle',
+            ]
+        },
+        preload: 'auto',
+        sources: [{
+          src: '/video/1.mp4',
+          type: 'video/mp4'
+        }]
+    };
+    const newMethodsVideoB = {
+        controls: true,
+        autoplay: true,
+        muted:true,
+        loop:true,
         Children:[
             'controlBar',
         ],
@@ -53,10 +73,11 @@ export default function Aboutus(){
           type: 'video/mp4'
         }]
     };
-    const newMethodsVideoB = {
+    const newMethodsVideoC = {
         controls: true,
         autoplay: true,
         muted:true,
+        loop:true,
         Children:[
             'controlBar',
         ],
@@ -67,7 +88,7 @@ export default function Aboutus(){
         },
         preload: 'auto',
         sources: [{
-          src: '/video/12.mp4',
+          src: '/video/5.mp4',
           type: 'video/mp4'
         }]
     };
@@ -75,6 +96,7 @@ export default function Aboutus(){
         controls: true,
         autoplay: true,
         muted:true,
+        loop:true,
         Children:[
             'controlBar',
         ],
@@ -97,11 +119,11 @@ export default function Aboutus(){
         <div className="flex text-4xl flex-col sm:w-1/2 mt-24 text-center mx-auto">
             <p className="font-bold text-cyan-700 ml-auto">آموزشگاه پسرانه رویش</p>
             <p className="font-bold text-pink-700 mr-auto">دخترانه شکوه دانش</p>
-            <p className="font-bold text-emerald-700 mx-auto text-2xl mt-10"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای همه</p>
+            <p className="font-bold text-emerald-700 mx-auto text-2xl mt-10 text-nowrap"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای شما عزیزان</p>
         </div>
         <div className="flex flex-col gap-24">
         <p className="font-bold text-4xl  text-center flex gap-5 items-end mx-auto"><Image className="size-12" src={trophyPrizeMedalIcon} alt=""/>با بیش از <span className="text-yellow-500 flex gap-1 font-khodkar text-6xl items-end">30 سال<Image className="size-12" src={smilingFaceWithHeartEyesIcon} alt=""/></span> سابقه تدریس زبان های خارجه!</p>
-        <div className="flex font-bold justify-evenly text-3xl text-center mx-auto sm:w-3/4">
+        <div className="flex flex-col w-3/4 mx-auto"><div className="flex font-bold justify-evenly text-3xl text-center mx-auto sm:w-3/4">
             <p className="flex gap-4 items-end">آلمانی <Image className="size-10" src={germanyFlag} alt=""/></p>
             <p>-</p>
             <p className="flex gap-4 items-end">ترکی <Image className="size-10" src={turkeyFlag} alt=""/></p>
@@ -110,6 +132,8 @@ export default function Aboutus(){
             <p>-</p>
             <p className="flex gap-4 items-end">فرانسوی <Image className="size-10" src={franceFlag} alt=""/></p>
         </div></div>
+        <div className="w-fit rounded-2xl shadow-lg my-20 overflow-clip mx-auto"><VideoPlayer className="mx-auto" options={newMethodsVideoC}/></div>
+        </div>
         <div className="flex text-4xl flex-col sm:w-2/3 text-center mx-auto">
             <p className="font-bold text-slate-700 ml-auto">کلاس‌های خصوصی و <span className="text-yellow-500 font-morvarid text-5xl font-normal">تضمینی</span> ما</p>
             <p className="font-bold text-slate-700 mr-auto">با متدهای <span className="text-red-500 font-bziba text-6xl">نوین</span> و آموزشی <span className="text-emerald-500 font-khodkar text-6xl font-normal">منحصربه‌فرد</span></p>
@@ -128,7 +152,7 @@ export default function Aboutus(){
                 })}</BannerShowcase></div>
         </div>
         <div className="flex text-4xl flex-col sm:w-3/4 gap-16 text-center mx-auto">
-            <p className="font-bold text-emerald-700 mx-auto flex gap-2 items-center"><Image src={checkmarkIcon} alt="" className="size-24"/>دارائه خدمات ترجمه، تحت عنوان <span className="text-rose-600 font-bold">دارالترجمه ادیب</span></p>
+            <p className="font-bold text-emerald-700 mx-auto flex gap-2 items-center"><Image src={checkmarkIcon} alt="" className="size-24"/>ارائه خدمات ترجمه، تحت عنوان <span className="text-rose-600 font-bold">دارالترجمه ادیب</span></p>
             <div className="flex items-center">
             <p className="font-bold text-rose-700 ml-auto flex gap-2 text-wrap items-center"><Image src={magnifierIcon} alt="" className="size-20"/>با دقت و تخصص بالا!</p>
             <Image src={translationImage} alt="" className="w-96 mx-auto rounded-2xl shadow-lg"/>
