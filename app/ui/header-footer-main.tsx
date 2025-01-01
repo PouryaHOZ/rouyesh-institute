@@ -57,7 +57,6 @@ export function Footer(){
 			<h2 className="text-2xl font-bold mb-2">آموزشگاه رویش</h2>
 			<div className="flex flex-col">
 				<Link className="link" href="/aboutus">درباره ما</Link>
-				<Link className="link" href="/contactus">تماس با ما</Link>
 			</div>
 		</div>
 		<div className=" flex-col flex gap-2 ">

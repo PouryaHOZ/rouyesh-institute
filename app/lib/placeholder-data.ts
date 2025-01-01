@@ -37,11 +37,11 @@ export const navBttnList: DropdownList = [
             href:'/translation?for=request'
         }
         ]
-    }/*, {
+    }, {
         title:"درباره ما",
         type: false,
-        href:"َ/aboutus",
-    }, {
+        href:"/aboutus",
+    },/* {
         title:"تماس با ما",
         type: false,
         href:"/contactus",
