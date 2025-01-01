@@ -191,6 +191,30 @@ export const InsightsOverCourses:CommentOverInstitute[] = [
     },
 ]
 
+import eTeacherProfile from "@/public/img/165536352_134450888613996_2492544391835931474_n2.jpg"
+export const teachersList = [
+    {
+        name:"استاد مهدی خیابانی",
+        position:"مدرس فرانسوی",
+        details:'فارغ التحصیل فرانسه!',
+        profile:noProfile,
+    },{
+        name:"استاد حمدالله نمازی",
+        position:"مدرس ترکی",
+        details:'بیش از 20 سال تدریس!',
+        profile:noProfile,
+    },{
+        name:"استاد مریم کریمیان",
+        position:"مدرس آلمانی",
+        details:'رتبه برتر کنکور زبان آلمانی',
+        profile:noProfile,
+    },{
+        name:"استاد حسین همتی",
+        position:"مدرس انگلیسی",
+        details:'با بیش از 30 سال سابقه تدریس!',
+        profile:eTeacherProfile,
+    }
+]
 import imgAA from '@/public/img/courses/290221031_359602819654602_6996102942761902215_n.jpg'
 import imgAB from '@/public/img/courses/290825083_1628439774193613_5607291426409119480_n.jpg'
 import imgAC from '@/public/img/courses/299360065_1564325813982741_1742224814714303395_n.jpg'
@@ -259,6 +283,7 @@ export const coursesImgListCA: StaticImageData[] = [coursesImgAA,
 
 import { dashboardNavBttnItem } from '@/app/lib/definitions'
 import {UserCircleIcon, LanguageIcon, AcademicCapIcon, HomeIcon, ShoppingCartIcon} from '@heroicons/react/24/outline'
+import { profile } from 'console';
 
 export const dashboardNavBttnList: dashboardNavBttnItem[] = [
     {

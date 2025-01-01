@@ -11,6 +11,9 @@ const config: Config = {
 	  fontFamily: {
 	    nahid: "var(--font-nahid)",
 	    iransans: "var(--font-iransans)",
+      bziba: "var(--font-bziba)",
+      khodkar: "var(--font-khodkar)",
+      morvarid: "var(--font-morvarid)",
 	    //iransansnum: "var(--font-iransans-num)",
 	  },
     },

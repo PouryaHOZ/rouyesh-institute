@@ -1,7 +1,127 @@
 import Image from 'next/image'
 import grassImage from '@/public/img/aboutus/grass-faded.png'
 import rouyeshLogo from '@/public/img/Rouyesh Logo.png'
+import franceFlag from "@/public/icon/france.svg"
+import germanyFlag from "@/public/icon/germany.svg"
+import turkeyFlag from "@/public/icon/turkey.svg"
+import usFlag from "@/public/icon/united-states.svg"
+import trophyPrizeMedalIcon from '@/public/icon/trophy-prize-medal.svg'
+import smilingFaceWithHeartEyesIcon from '@/public/icon/smiling-face-with-heart-eyes.svg'
+import magnifierIcon from '@/public/icon/magnifier.svg'
+import rocketImage from "@/public/img/aboutus/rocket.png"
+import { teachersList } from '../lib/placeholder-data'
+import { BannerShowcase } from '../ui/banner-showcase'
+import checkmarkIcon from '@/public/icon/checkmark.svg'
+import noProfile from "@/public/img/noprofile.svg"
+import academicCapIcon from "@/public/icon/academic-cap.svg"
+import dartTargetImage from "@/public/img/aboutus/dart-target.png"
+import translationImage from "@/public/img/translation/photo_1_2025-01-01_13-42-50.jpg"
+import Link from 'next/link'
+import VideoPlayer from '../ui/video-player'
+import { Children } from 'react'
+
+function InsightCommentBox({box}:{box:any}){
+    const {profile, name, position, details} = box;
+    return(<div className="flex flex-col justify-center text-black w-64 items-center shadow-lg h-fit p-4 rounded-2xl bg-gradient-to-tr from-cyan-100 to-blue-100 bg-opacity-25">
+        <div className="flex flex-col items-center w-full justify-evenly">
+            <Image className="size-24 shadow-lg rounded-full" src={profile} alt=''/>
+            <div className="flex flex-col">
+                <h1 className="font-bold text-2xl">{name}</h1>
+                <h2 className="font-bold text-slate-700 text-lg">{position}</h2>
+                <h2 className="font-bold text-emerald-800 text-3xl font-khodkar">{details}</h2>
+            </div>
+        </div>
+    </div>)
+}
+
 export default function Aboutus(){
-    return(<div className="flex flex-col gap-24 justify-center"><div className="bg-sky-100 object-cover h-[550px]"><Image src={grassImage} alt=""/><Image className="size-96 mx-auto bottom-80 relative"src={rouyeshLogo} alt=""/></div>
+    const newMethodsVideoA = {
+        controls: true,
+        autoplay: true,
+        muted:true,
+        Children:[
+            'controlBar',
+        ],
+        controlBar:{
+            children:[
+                'muteToggle',
+            ]
+        },
+        preload: 'auto',
+        sources: [{
+          src: '/video/10.mp4',
+          type: 'video/mp4'
+        }]
+    };
+    const newMethodsVideoB = {
+        controls: true,
+        autoplay: true,
+        muted:true,
+        Children:[
+            'controlBar',
+        ],
+        controlBar:{
+            children:[
+                'muteToggle',
+            ]
+        },
+        preload: 'auto',
+        sources: [{
+          src: '/video/video_2025-01-01_13-38-26.mp4',
+          type: 'video/mp4'
+        }]
+    };
+    return(<div className="flex flex-col gap-32 text-slate-700 bg-slate-50 justify-center pb-24">
+        <div className="bg-sky-100 object-cover h-[550px]">
+            <Image src={grassImage} alt=""/>
+            <Image className="size-96 mx-auto bottom-80 relative"src={rouyeshLogo} alt=""/>
+        </div>
+        <div className="flex text-4xl flex-col sm:w-1/2 mt-24 text-center mx-auto">
+            <p className="font-bold text-cyan-700 ml-auto">آموزشگاه پسرانه رویش</p>
+            <p className="font-bold text-pink-700 mr-auto">دخترانه شکوه دانش</p>
+            <p className="font-bold text-emerald-700 mx-auto text-2xl mt-10"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای همه</p>
+        </div>
+        <div className="flex flex-col gap-24">
+        <p className="font-bold text-4xl  text-center flex gap-5 items-end mx-auto"><Image className="size-12" src={trophyPrizeMedalIcon} alt=""/>با بیش از <span className="text-yellow-500 flex gap-1 font-khodkar text-6xl items-end">30 سال<Image className="size-12" src={smilingFaceWithHeartEyesIcon} alt=""/></span> سابقه تدریس زبان های خارجه!</p>
+        <div className="flex font-bold justify-evenly text-3xl text-center mx-auto sm:w-3/4">
+            <p className="flex gap-4 items-end">آلمانی <Image className="size-10" src={germanyFlag} alt=""/></p>
+            <p>-</p>
+            <p className="flex gap-4 items-end">ترکی <Image className="size-10" src={turkeyFlag} alt=""/></p>
+            <p>-</p>
+            <p className="flex gap-4 items-end">انگلیسی <Image className="size-10" src={usFlag} alt=""/></p>
+            <p>-</p>
+            <p className="flex gap-4 items-end">فرانسوی <Image className="size-10" src={franceFlag} alt=""/></p>
+        </div></div>
+        <div className="flex text-4xl flex-col sm:w-2/3 text-center mx-auto">
+            <p className="font-bold text-slate-700 ml-auto">کلاس‌های خصوصی و <span className="text-yellow-500 font-morvarid text-5xl font-normal">تضمینی</span> ما</p>
+            <p className="font-bold text-slate-700 mr-auto">با متدهای <span className="text-red-500 font-bziba text-6xl">نوین</span> و آموزشی <span className="text-emerald-500 font-khodkar text-6xl font-normal">منحصربه‌فرد</span></p>
+            <div className="flex justify-evenly flex-wrap">
+            <div className="w-96 rounded-2xl shadow-lg my-20 overflow-clip mx-auto"><VideoPlayer className="size-96 mx-auto" options={newMethodsVideoA}/></div>
+            <div className="w-96 rounded-2xl shadow-lg my-20 overflow-clip mx-auto"><VideoPlayer className="size-96 mx-auto" options={newMethodsVideoB}/></div>
+            </div>
+            <p className="font-bold text-slate-700 mx-auto">شما را به سطحی از تسلط می رساند که خودتان باور نخواهید کرد!</p>
+            <Image src={rocketImage} alt="" className="size-96 mx-auto"/>
+        </div>
+        <div className="flex text-4xl flex-col sm:w-3/4 gap-24 text-center mx-auto">
+            <p className="font-bold text-emerald-700 ml-auto">با اساتید خبره و با تجربه ما آشنا شوید!</p>
+            <div className="flex flex-col items-center justify-center border-8 border-cyan-600 py-5 text-center w-full mx-auto bg-gradient-to-tr from-cyan-100 to-cyan-50 rounded-2xl">
+                <BannerShowcase className="text-cyan-50 w-[90%] h-fit" n={5}>{teachersList.map((e,i)=>{
+                    return <InsightCommentBox key={'insight-comment-box-'+i} box={e}/>
+                })}</BannerShowcase></div>
+        </div>
+        <div className="flex text-4xl flex-col sm:w-3/4 gap-16 text-center mx-auto">
+            <p className="font-bold text-emerald-700 mx-auto flex gap-2 items-center"><Image src={checkmarkIcon} alt="" className="size-24"/>دارائه خدمات ترجمه، تحت عنوان <span className="text-rose-600 font-bold">دارالترجمه ادیب</span></p>
+            <div className="flex items-center">
+            <p className="font-bold text-rose-700 ml-auto flex gap-2 text-wrap items-center"><Image src={magnifierIcon} alt="" className="size-20"/>با دقت و تخصص بالا!</p>
+            <Image src={translationImage} alt="" className="w-96 mx-auto rounded-2xl shadow-lg"/>
+            <p className="font-bold text-indigo-700 mr-auto flex gap-2 text-wrap items-center">از انگلیسی به فارسی و بالعکس!</p></div>
+            <div className="flex flex-col gap-0"><p className="font-bold text-yellow-500 mx-auto flex gap-2 items-center"><Image src={academicCapIcon} alt="" className="size-16"/>تحت نظر استاد <span className="text-6xl font-bziba pb-6 text-indigo-500">مریم مهدوی</span>!</p>
+            <div className=""><Image src={dartTargetImage} alt="" className="size-64 mt-16 absolute mr-auto"/><Image src={noProfile} alt="" className="size-96 rounded-full mx-auto"/></div></div>
+            <p className="font-bold text-slate-500 mx-auto">با رعایت استانداردهای بین المللی، ترجمه ای دقیق و معتبر ارائه می دهیم</p>
+            <div className="flex items-center">
+                <Link href="/translation" className="rounded-3xl text-2xl absolute font-bold px-4 py-2 bg-cyan-400 ml-auto">مشاهده نمونه کارها!</Link>
+                <video src="/video/video_2025-01-01_13-37-55.mp4" autoPlay muted loop className="w-96 rounded-2xl shadow-lg mx-auto"/>
+            </div>
+        </div>
     </div>)
 }

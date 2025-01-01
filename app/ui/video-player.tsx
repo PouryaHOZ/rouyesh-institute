@@ -5,7 +5,7 @@ import 'video.js/dist/video-js.css';
 
 import Player from 'video.js/dist/types/player';
 
-const VideoPlayer = ({ options, onReady }:{ options: object, onReady?:(player: Player)=>void }) => {
+const VideoPlayer = ({ options, onReady, className }:{ options: object, onReady?:(player: Player)=>void, className?: string }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<Player | null>(null);
 
@@ -27,7 +27,7 @@ const VideoPlayer = ({ options, onReady }:{ options: object, onReady?:(player: P
 
   return (
     <div data-vjs-player>
-      <video ref={videoRef} className="video-js vjs-default-skin" />
+      <video ref={videoRef} className={"video-js vjs-default-skin "+className} />
     </div>
   );
 };

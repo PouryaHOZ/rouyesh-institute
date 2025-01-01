@@ -14,7 +14,18 @@ const IranSans = localFont({
   src: "./fonts/IRANSansXFaNum-Regular.woff",
   variable: "--font-iransans-num"
 });*/
-
+const Khodkar = localFont({
+  src: "./fonts/far-khodkar.woff",
+  variable: "--font-khodkar"
+})
+const BZiba = localFont({
+  src: "./fonts/b-ziba.woff",
+  variable: "--font-bziba"
+})
+const Morvarid = localFont({
+  src: "./fonts/far-morvarid.woff",
+  variable: "--font-morvarid"
+})
 export const metadata: Metadata = {
   title: "آموزشگاه رویش",
   description: "آموزش زبان های خارجه و ترجمه متون انگلیسی، فرانسوی، آلمانی، عربی",
@@ -30,7 +41,7 @@ export default function RootLayout({
       <head>
       </head>
       <body
-        className={`${IranSans.variable} font-iransans-num font-iransans antialiased`}
+        className={`${IranSans.variable} ${Khodkar.variable} ${BZiba.variable} ${Morvarid.variable} font-iransans-num font-iransans antialiased`}
       >
         <Visibility><Header/>
         <div className="h-16 w-full"/></Visibility>

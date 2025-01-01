@@ -29,7 +29,7 @@ export function BannerShowcase({children, n, className} : {children: React.React
 			else changePos(pos-xJump*1)
 		}
 	}
-	return (<div style={{height:height}} className={"w-[85vw] container overflow-clip "+className}>
+	return (<div style={{height:height}} className={"w-[85vw] h-fit container overflow-clip "+className}>
 		<div className="banner-showcase h-full">
 			<div className="flex flex-nowrap w-max relative duration-[1s] gap-4" style={{right:(pos+"px")}} ref={divRef}>{children}{children}{children}</div>
 		</div>

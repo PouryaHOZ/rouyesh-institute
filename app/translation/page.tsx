@@ -17,13 +17,11 @@ export default function Translation (){
             <h1 className="text-3xl font-bold text-amber-500">ترجمه حرفه ای اسناد و مقالات!</h1>
             <p className="text-xl" >ترجمه به زبان های فرانسوی، انگلیسی، ترکی و آلمانی، یا برعکس!</p>
             <p className="text-xl" >با تجربه چندین ساله!</p>
-            <Link className="text-2xl link" href="/translation/examples">نمونه کارهای بیشتر!</Link>
         </IntroductionBanner></ShowOnView>
         <ShowOnView><IntroductionBanner id={2} className=" bg-emerald-50 border-emerald-400" imgSrc={translationCertificatesImgListPrev}>
             <h1 className="text-3xl font-bold text-emerald-500">ترجمه معتبر انواع مدارک!</h1>
             <p className="text-xl" >ترجمه به زبان های فرانسوی، انگلیسی، ترکی و آلمانی، یا برعکس!</p>
             <p className="text-xl" >دارای سابقه و نمونه کار فراوان</p>
-            <Link className="text-2xl link" href="/translation/examples">نمونه کارهای بیشتر!</Link>
         </IntroductionBanner></ShowOnView>
 
         <ShowOnView><div className="container pb-4  flex flex-col items-center border-8 border-sky-400 bg-sky-200 mx-auto rounded-3xl shadow-lg mb-10">
