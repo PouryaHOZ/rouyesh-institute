@@ -22,13 +22,13 @@ import { Children } from 'react'
 
 function InsightCommentBox({box}:{box:any}){
     const {profile, name, position, details} = box;
-    return(<div className="flex flex-col justify-center text-black w-64 items-center shadow-lg h-fit p-4 rounded-2xl bg-gradient-to-tr from-cyan-100 to-blue-100 bg-opacity-25">
+    return(<div className="flex flex-col justify-center text-black w-48 sm:w-64 items-center shadow-lg h-fit p-4 rounded-2xl bg-gradient-to-tr from-cyan-100 to-blue-100 bg-opacity-25">
         <div className="flex flex-col items-center w-full justify-evenly">
             <Image quality={10} className="size-24 shadow-lg rounded-full" src={profile} alt=''/>
             <div className="flex flex-col">
-                <h1 className="font-bold text-2xl">{name}</h1>
+                <h1 className="font-bold text-xl sm:text-2xl">{name}</h1>
                 <h2 className="font-bold text-slate-700 text-lg">{position}</h2>
-                <h2 className="font-bold text-emerald-800 text-3xl font-khodkar">{details}</h2>
+                <h2 className="font-bold text-emerald-800 text-2xl sm:text-3xl font-khodkar">{details}</h2>
             </div>
         </div>
     </div>)
@@ -117,7 +117,7 @@ export default function Aboutus(){
             <Image quality={10} className="h-full" src={grassImage} alt=""/>
             
         </div>
-        <div className="flex text-4xl flex-col w-4/5 lg:w-1/2 mt-24 text-center mx-auto">
+        <div className="flex text-4xl flex-col w-full px-5 md:px-0 md:w-4/5 lg:w-1/2 mt-24 text-center mx-auto">
             <p className="font-bold text-cyan-700 ml-auto">آموزشگاه پسرانه رویش</p>
             <p className="font-bold text-pink-700 mr-auto">دخترانه شکوه دانش</p>
             <p className="font-bold text-emerald-700 mx-auto text-xl md:text-2xl mt-10 lg:text-nowrap"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای شما عزیزان</p>
@@ -142,13 +142,13 @@ export default function Aboutus(){
             <p className="font-bold text-slate-700 mx-auto">شما را به سطحی از تسلط می رساند که خودتان باور نخواهید کرد!</p>
             <Image quality={10} src={rocketImage} alt="" className="size-96 mx-auto"/>
         </div>
-        {/*<div className="flex text-4xl flex-col sm:w-3/4 gap-24 text-center mx-auto">
+        <div className="flex text-4xl flex-col w-full px-5 sm:w-3/4 gap-24 text-center mx-auto">
             <p className="font-bold text-emerald-700 ml-auto">با اساتید خبره و با تجربه ما آشنا شوید!</p>
             <div className="flex flex-col items-center justify-center border-8 border-cyan-600 py-5 text-center w-full mx-auto bg-gradient-to-tr from-cyan-100 to-cyan-50 rounded-2xl">
                 <BannerShowcase className="text-cyan-50 w-[90%] h-fit" n={5}>{teachersList.map((e,i)=>{
                     return <InsightCommentBox key={'insight-comment-box-'+i} box={e}/>
                 })}</BannerShowcase></div>
-        </div>*/}
+        </div>
         <div className="flex text-2xl lg:text-4xl flex-col sm:w-3/4 gap-16 text-center mx-auto">
             <p className="font-bold text-emerald-700 mx-auto flex gap-2 flex-wrap justify-center items-center"><Image quality={10} src={checkmarkIcon} alt="" className="size-24"/>ارائه خدمات ترجمه، تحت عنوان <span className="text-red-500 text-4xl font-bold">دارالترجمه ادیب</span></p>
             <div className="flex lg:flex-row flex-col gap-10 lg:gap-0 items-center">
