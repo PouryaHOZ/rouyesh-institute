@@ -112,7 +112,7 @@ export default function Aboutus(){
         }]
     };
     return(<div className="flex flex-col gap-32 text-slate-700 bg-slate-50 justify-center pb-24">
-        <div className="bg-slate-100">
+        <div className="bg-slate-50">
         <Image quality={10} className="size-[30vw] absolute right-1/2 translate-x-1/2"src={rouyeshLogo} alt=""/>
             <Image quality={10} className="h-full" src={grassImage} alt=""/>
             
@@ -123,8 +123,8 @@ export default function Aboutus(){
             <p className="font-bold text-emerald-700 mx-auto text-xl md:text-2xl mt-10 lg:text-nowrap"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای شما عزیزان</p>
         </div>
         <div className="flex flex-col gap-24">
-        <p className="font-bold text-4xl text-center flex gap-5 items-end text-nowrap mx-auto flex-wrap justify-center"><span className="flex gap-1"><Image quality={10} className="size-12" src={trophyPrizeMedalIcon} alt=""/>با بیش از <span className="text-yellow-500 flex gap-1 font-khodkar text-6xl items-end flex-wrap">30 سال<Image quality={10} className="size-12" src={smilingFaceWithHeartEyesIcon} alt=""/></span></span> <span className="text-nowrap">تجربه موفق در آموزش زبان‌های خارجه!</span></p>
-        <div className="flex flex-col w-full px-5 lg:px-0 lg:w-3/4 mx-auto"><div className="flex font-bold justify-between flex-wrap w-full text-3xl text-center mx-auto">
+        <p className="font-bold text-4xl text-center flex gap-5 items-center sm:items-end text-wrap sm:text-nowrap mx-auto sm:flex-wrap sm:flex-row flex-col justify-center"><span className="flex gap-1 items-end"><Image quality={10} className="size-12" src={trophyPrizeMedalIcon} alt=""/>با بیش از <span className="text-yellow-500 flex gap-1 font-khodkar text-6xl items-end flex-wrap">30 سال<Image quality={10} className="size-12" src={smilingFaceWithHeartEyesIcon} alt=""/></span></span> <span className="sm:text-nowrap">تجربه موفق در آموزش زبان‌های خارجه!</span></p>
+        <div className="flex flex-col w-full px-5 lg:px-0 lg:w-3/4 mx-auto"><div className="flex font-bold justify-between gap-10 flex-wrap w-full text-3xl text-center mx-auto">
             <p className="flex gap-4 items-end">آلمانی <Image quality={10} className="size-10" src={germanyFlag} alt=""/></p>
             <p className="flex gap-4 items-end">ترکی <Image quality={10} className="size-10" src={turkeyFlag} alt=""/></p>
             <p className="flex gap-4 items-end">انگلیسی <Image quality={10} className="size-10" src={usFlag} alt=""/></p>
@@ -132,7 +132,7 @@ export default function Aboutus(){
         </div></div>
         <div className="w-2/3 lg:w-fit rounded-2xl shadow-lg my-20 overflow-clip mx-auto"><VideoPlayer className="mx-auto" options={newMethodsVideoC}/></div>
         </div>
-        <div className="flex text-4xl flex-col w-full px-5 lg::w-2/3 text-center mx-auto">
+        <div className="flex text-4xl flex-col w-full px-5 lg:w-3/4 text-center mx-auto">
             <p className="font-bold text-slate-700 ml-auto">کلاس‌های خصوصی و <span className="text-yellow-500 font-morvarid text-5xl font-normal">تضمینی</span> ما</p>
             <p className="font-bold text-slate-700 mr-auto">با متدهای <span className="text-red-500 font-bziba text-6xl">نوین</span> و آموزشی <span className="text-emerald-500 font-khodkar text-6xl font-normal">منحصربه‌فرد</span></p>
             <div className="flex justify-evenly flex-wrap">
