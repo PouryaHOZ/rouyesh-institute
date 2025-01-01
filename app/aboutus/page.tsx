@@ -49,7 +49,7 @@ export default function Aboutus(){
         },
         preload: 'auto',
         sources: [{
-          src: '/video/10.mp4',
+          src: '/video/8.mp4',
           type: 'video/mp4'
         }]
     };
@@ -67,7 +67,25 @@ export default function Aboutus(){
         },
         preload: 'auto',
         sources: [{
-          src: '/video/video_2025-01-01_13-38-26.mp4',
+          src: '/video/12.mp4',
+          type: 'video/mp4'
+        }]
+    };
+    const translationVideo = {
+        controls: true,
+        autoplay: true,
+        muted:true,
+        Children:[
+            'controlBar',
+        ],
+        controlBar:{
+            children:[
+                'muteToggle',
+            ]
+        },
+        preload: 'auto',
+        sources: [{
+          src: '/video/13.mp4',
           type: 'video/mp4'
         }]
     };
@@ -120,7 +138,7 @@ export default function Aboutus(){
             <p className="font-bold text-slate-500 mx-auto">با رعایت استانداردهای بین المللی، ترجمه ای دقیق و معتبر ارائه می دهیم</p>
             <div className="flex items-center">
                 <Link href="/translation" className="rounded-3xl text-2xl absolute font-bold px-4 py-2 bg-cyan-400 ml-auto">مشاهده نمونه کارها!</Link>
-                <video src="/video/video_2025-01-01_13-37-55.mp4" autoPlay muted loop className="w-96 rounded-2xl shadow-lg mx-auto"/>
+                <div className="w-96 rounded-2xl shadow-lg my-20 overflow-clip mx-auto"><VideoPlayer className="w-96 h-[683px] mx-auto" options={translationVideo}/></div>
             </div>
         </div>
     </div>)
