@@ -45,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="rtl">
       <head>
+      <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
       </head>
       <body
         className={`${IranSans.variable} ${Khodkar.variable} ${BZiba.variable} ${Morvarid.variable} font-iransans-num font-iransans antialiased`}
