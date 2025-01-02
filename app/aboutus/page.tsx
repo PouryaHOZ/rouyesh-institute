@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import grassImage from '@/public/img/aboutus/grass-faded.png'
+import grassImage from '@/public/img/aboutus/grass-faded.jpg'
 import rouyeshLogo from '@/public/img/Rouyesh Logo.png'
 import franceFlag from "@/public/icon/france.svg"
 import germanyFlag from "@/public/icon/germany.svg"
@@ -18,7 +18,6 @@ import dartTargetImage from "@/public/img/aboutus/dart-target.png"
 import translationImage from "@/public/img/translation/photo_1_2025-01-01_13-42-50.jpg"
 import Link from 'next/link'
 import VideoPlayer from '../ui/video-player'
-import { Children } from 'react'
 
 function InsightCommentBox({box}:{box:any}){
     const {profile, name, position, details} = box;
@@ -113,15 +112,15 @@ export default function Aboutus(){
     };
     return(<div className="flex flex-col gap-32 text-slate-700 bg-slate-50 justify-center pb-24">
         <div className="bg-slate-50">
-        <Image quality={10} className="size-[50vw] absolute right-1/2 translate-x-1/2"src={rouyeshLogo} alt=""/>
-            <Image quality={10} className="h-96 object-cover" src={grassImage} alt=""/>
+        <Image quality={1} loading='eager' fetchPriority='high' className="size-64 sm:size-96 absolute right-1/2 translate-x-1/2"src={rouyeshLogo} alt=""/>
+            <Image quality={20} loading='eager' fetchPriority='high' className="h-96 w-full object-cover lg:h-auto" src={grassImage} alt=""/>
             
         </div>
         <div className="flex text-4xl flex-col w-full px-5 md:px-0 md:w-4/5 mt-24 text-center items-center mx-auto">
             <div className="w-96 sm:w-[500px] flex flex-col">
             <p className="font-bold text-cyan-700 ml-auto">آموزشگاه پسرانه رویش</p>
             <p className="font-bold text-pink-700 mr-auto">دخترانه شکوه دانش</p></div>
-            <p className="font-bold text-emerald-700 mx-auto text-xl md:text-2xl mt-10 lg:text-nowrap"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl">حرفه‌ای</span> و متناسب برای شما عزیزان</p>
+            <p className="font-bold text-emerald-700 mx-auto text-xl md:text-2xl mt-10 lg:text-nowrap"><span className="font-khodkar text-4xl text-yellow-500">پیشرو</span> در آموزش زبان‌های خارجی با فضایی <span className="font-bziba text-4xl text-red-500 border-b-2 border-red-500 border-dashed">حرفه‌ای</span> و متناسب برای شما عزیزان</p>
         </div>
         <div className="flex flex-col gap-24">
         <p className="font-bold text-2xl lg:text-4xl text-center flex gap-5 items-center sm:items-end text-wrap sm:text-nowrap mx-auto sm:flex-wrap sm:flex-row flex-col justify-center"><span className="flex gap-1 items-end"><Image quality={10} className="size-12" src={trophyPrizeMedalIcon} alt=""/>با بیش از <span className="text-yellow-500 flex gap-1 font-khodkar text-6xl items-end flex-wrap">30 سال<Image quality={10} className="size-12" src={smilingFaceWithHeartEyesIcon} alt=""/></span></span> <span className="sm:text-nowrap">تجربه موفق در آموزش زبان‌های خارجه!</span></p>
@@ -151,7 +150,7 @@ export default function Aboutus(){
                 })}</BannerShowcase></div>
         </div>
         <div className="flex text-2xl lg:text-4xl flex-col sm:w-3/4 gap-16 text-center mx-auto">
-            <p className="font-bold text-emerald-700 mx-auto flex gap-2 flex-wrap justify-center items-center"><Image quality={10} src={checkmarkIcon} alt="" className="size-24"/>ارائه خدمات ترجمه، تحت عنوان <span className="text-red-500 text-4xl font-bold">دارالترجمه ادیب</span></p>
+            <p className="font-bold text-emerald-700 mx-auto flex gap-2 sm:flex-row flex-col flex-wrap justify-center items-center"><Image quality={10} src={checkmarkIcon} alt="" className="size-24"/>ارائه خدمات ترجمه، تحت عنوان <span className="text-red-500 text-4xl font-bold">دارالترجمه ادیب</span></p>
             <div className="flex lg:flex-row flex-col gap-10 lg:gap-0 items-center">
             <p className="font-bold text-rose-700 lg:ml-auto flex gap-2 text-wrap items-center"><Image quality={10} src={magnifierIcon} alt="" className="size-20"/>با دقت و تخصص بالا!</p>
             <Image quality={10} src={translationImage} alt="" className="w-96 mx-auto rounded-2xl shadow-lg"/>

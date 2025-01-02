@@ -70,9 +70,7 @@ export function IntroductionBanners(){
 		</div>
 	</ShowOnView></div>
 	<div className="bg-teal-200 w-full py-10"><ShowOnView>
-		<BannerShowcase n={4} className="h-[432px] mx-auto text-teal-200">
-			<ClassShopList t={1}/>
-		</BannerShowcase>
+		<div className="flex justify-center w-full"><ClassShopList t={1}/></div>
 	</ShowOnView></div>
 	</>)
 }
