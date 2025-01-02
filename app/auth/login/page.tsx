@@ -3,11 +3,6 @@ import { signIn } from "next-auth/react"
 import { useState, useRef} from "react"
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import Link from "next/link"
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-description: "آموزشگاه رویش، جایی برای یادگیری و پیشرفت! تدریس زبان‌های انگلیسی، آلمانی، فرانسوی و ترکی استانبولی. خدمات ترجمه انگلیسی با کیفیت عالی. به هدف‌های علمی و شغلی‌تان نزدیک‌تر شوید. در کنار ما رشد کنید!",
-};
 
 export default function SignInPage() {
     const [showPassword, changeShowPassword] = useState(false);
