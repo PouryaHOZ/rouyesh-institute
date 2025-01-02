@@ -36,8 +36,8 @@ function InsightCommentBox({box}:{box:any}){
 export default function Aboutus(){
     const newMethodsVideoA = {
         controls: true,
-        autoplay: true,
-        muted:true,
+        autoplay: false,
+        muted:false,
         loop:true,
         Children:[
             'controlBar',
@@ -45,9 +45,10 @@ export default function Aboutus(){
         controlBar:{
             children:[
                 'muteToggle',
+                'fullscreenToggle',
             ]
         },
-        preload: 'auto',
+        preload: false,
         sources: [{
           src: '/video/1.mp4',
           type: 'video/mp4'
@@ -55,8 +56,8 @@ export default function Aboutus(){
     };
     const newMethodsVideoB = {
         controls: true,
-        autoplay: true,
-        muted:true,
+        autoplay: false,
+        muted:false,
         loop:true,
         Children:[
             'controlBar',
@@ -64,9 +65,10 @@ export default function Aboutus(){
         controlBar:{
             children:[
                 'muteToggle',
+                'fullscreenToggle',
             ]
         },
-        preload: 'auto',
+        preload: false,
         sources: [{
           src: '/video/8.mp4',
           type: 'video/mp4'
@@ -74,8 +76,8 @@ export default function Aboutus(){
     };
     const newMethodsVideoC = {
         controls: true,
-        autoplay: true,
-        muted:true,
+        autoplay: false,
+        muted:false,
         loop:true,
         Children:[
             'controlBar',
@@ -83,9 +85,10 @@ export default function Aboutus(){
         controlBar:{
             children:[
                 'muteToggle',
+                'fullscreenToggle',
             ]
         },
-        preload: 'auto',
+        preload: false,
         sources: [{
           src: '/video/5.mp4',
           type: 'video/mp4'
