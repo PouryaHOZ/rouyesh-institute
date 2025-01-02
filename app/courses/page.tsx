@@ -6,7 +6,12 @@ import Link from 'next/link'
 import { BannerShowcase } from "../ui/banner-showcase";
 import InsightCommentBox from "../ui/insight-comment";
 import Promotion from "@/app/ui/promotion"
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+    title:"دوره ها",
+	description: "دوره‌های ویژه آموزشگاه رویش، برای هر سلیقه و نیاز! کلاس‌های خصوصی، گروهی و آنلاین در سراسر ایران. تدریس حرفه‌ای زبان‌های انگلیسی، آلمانی، فرانسوی و ترکی استانبولی. یادگیری سریع و مؤثر در دستان شماست! همین حالا دوره‌تان را انتخاب کنید و شروع به پیشرفت کنید!",
+};
 
 export default function Courses(){
     const Video1 = {

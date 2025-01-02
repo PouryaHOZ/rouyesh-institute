@@ -18,6 +18,12 @@ import dartTargetImage from "@/public/img/aboutus/dart-target.png"
 import translationImage from "@/public/img/translation/photo_1_2025-01-01_13-42-50.jpg"
 import Link from 'next/link'
 import VideoPlayer from '../ui/video-player'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+    title:"درباره ما",
+	description: "آموزشگاه رویش، جایی برای یادگیری و پیشرفت! تدریس زبان‌های انگلیسی، آلمانی، فرانسوی و ترکی استانبولی. خدمات ترجمه انگلیسی با کیفیت عالی. به هدف‌های علمی و شغلی‌تان نزدیک‌تر شوید. در کنار ما رشد کنید!",
+};
 
 function InsightCommentBox({box}:{box:any}){
     const {profile, name, position, details} = box;

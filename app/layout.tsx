@@ -27,8 +27,14 @@ const Morvarid = localFont({
   variable: "--font-morvarid"
 })
 export const metadata: Metadata = {
-  title: "آموزشگاه رویش",
-  description: "آموزش زبان های خارجه و ترجمه متون انگلیسی، فرانسوی، آلمانی، عربی",
+  title:{
+    template: "%s | آموزشگاه رویش",
+    default: "آموزشگاه رویش"
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
+  description: "آموزشگاه رویش، جایی برای یادگیری و پیشرفت! تدریس زبان‌های انگلیسی، آلمانی، فرانسوی و ترکی استانبولی. خدمات ترجمه انگلیسی با کیفیت عالی. به هدف‌های علمی و شغلی‌تان نزدیک‌تر شوید. در کنار ما رشد کنید!",
 };
 
 export default function RootLayout({

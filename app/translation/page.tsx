@@ -7,6 +7,12 @@ import Link from 'next/link'
 import RequestForm from '@/app/ui/translation/request-form';
 import {IntroductionBanner} from '@/app/ui/home-objects'
 import {translationDocumentsImgListPrev,translationCertificatesImgListPrev} from '@/app/lib/placeholder-data'
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title:"ترجمه",
+	description: "خدمات ترجمه حرفه‌ای آموزشگاه رویش در ساوه! ترجمه دقیق و روان متون انگلیسی با بهترین کیفیت. از مقالات علمی تا اسناد تجاری، ما به شما کمک می‌کنیم تا ارتباطات خود را به صورت بی‌نقص برقرار کنید. همین حالا سفارش دهید و از خدمات سریع و مطمئن ما بهره‌مند شوید!",
+};
 
 export default function Translation (){
     return(<><ShowOnView><h1 className="font-bold mt-10 text-2xl sm:text-3xl text-center border-8 py-6 rounded-xl shadow-md container mx-auto border-red-400 bg-red-200">سابقه درخشان - ترجمه حرفه ای - کادر حرفه ای</h1></ShowOnView>
