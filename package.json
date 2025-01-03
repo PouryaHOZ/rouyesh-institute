@@ -1,6 +1,6 @@
 {
   "name": "rouyesh-institute",
-  "version": "beta-1.0.2",
+  "version": "beta-1.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -20,13 +20,15 @@
     "react-date-object": "^2.1.9",
     "react-dom": "18.3.1",
     "react-multi-date-picker": "^4.5.2",
-    "use-debounce": "^10.0.4"
+    "use-debounce": "^10.0.4",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.9.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/web-push": "^3.6.4",
     "bcryptjs": "^2.4.3",
     "eslint": "^9.15.0",
     "eslint-config-next": "15.0.3",

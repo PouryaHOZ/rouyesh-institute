@@ -32,7 +32,7 @@ export const authOptions: NextAuthOptions = {
               if (isPasswordValid) {
                 console.log('logging in');
                 (await cookies()).set("user",
-                  JSON.stringify({firstName:user.firstName, lastName:user.lastName, role:user.role}),
+                  JSON.stringify({user_id:user.id,firstName:user.firstName, lastName:user.lastName, role:user.role}),
                   {
                     path:'/',
                     maxAge: rememberMe?Number(new Date(Date.now() + 30 * 24 * 60 * 60)):Number(60*60*24),

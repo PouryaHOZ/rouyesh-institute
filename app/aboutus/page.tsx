@@ -13,7 +13,7 @@ import { teachersList } from '../lib/placeholder-data'
 import { BannerShowcase } from '../ui/banner-showcase'
 import checkmarkIcon from '@/public/icon/checkmark.svg'
 import noProfile from "@/public/img/noprofile.svg"
-import academicCapIcon from "@/public/icon/academic-cap.svg"
+import academicCapIcon from "@/public/icon/academic-cap-color.svg"
 import dartTargetImage from "@/public/img/aboutus/dart-target.png"
 import translationImage from "@/public/img/translation/photo_1_2025-01-01_13-42-50.jpg"
 import Link from 'next/link'
