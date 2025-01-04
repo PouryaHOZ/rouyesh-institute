@@ -76,7 +76,7 @@ export function Footer(){
 					</div>
 				</div>
 				{/*<iframe title="institute-address-over-map" className="w-full sm:w-[300px] rounded-2xl shadow-md mx-auto lg:mr-auto" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3267.3222767826414!2d50.3539722!3d35.0236667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzXCsDAxJzI1LjIiTiA1MMKwMjEnMTQuMyJF!5e0!3m2!1sen!2s!4v1731311279453!5m2!1sen!2s" width="300" height="300" style={{border:0}} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>*/}
-				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="w-full sm:w-[300px] rounded-2xl shadow-md mx-auto lg:mr-auto"><Image quality={100} src={instituteLocationGmaps} alt=""/></Link>
+				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="w-fit sm:w-[300px] rounded-2xl shadow-md mx-auto lg:mr-auto"><Image quality={100} src={instituteLocationGmaps} alt=""/></Link>
 			</div>
 		</div></div>
 		<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="link flex w-fit flex-row-reverse border-b-2 border-amber-400 pb-2 items-end h-fit">آدرس: ساوه، میدان مادر، خیابان شریعتی 12، کوچه داروخانه شبانه روزی<MapPinIcon className="size-8 inline-block mr-4"/></Link>
