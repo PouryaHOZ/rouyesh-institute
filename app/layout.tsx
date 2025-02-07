@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import {Header, Footer} from '@/app/ui/header-footer-main'
 import Visibility from "./ui/main-layout-visibility";
 import './utils/consoleErrorOverride';
+import ServiceWorkerRegister from "./ServiceWorkerRegister";
 
 const IranSans = localFont({
   src: "./fonts/IRANSansXV.woff",
@@ -52,6 +53,7 @@ export default function RootLayout({
         <div className="h-16 w-full"/></Visibility>
            <main className="min-h-screen">{children}</main>
         <Visibility><Footer/></Visibility>
+        <ServiceWorkerRegister/>
        <SpeedInsights />
       </body>
     </html>

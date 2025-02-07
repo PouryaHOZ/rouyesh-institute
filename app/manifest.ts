@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "آموزشگاه زبان رویش",
     short_name: "زبان رویش",
     description: "آموزش زبان های خارجه و ترجمه",
-    start_url: "/",
+    start_url: "/dashboard",
     icons: [
       {
         src: "/icon/android-chrome-192x192.png",
@@ -103,9 +103,9 @@ export default function manifest(): MetadataRoute.Manifest {
     },
     dir:'rtl',
     lang:'fa',
-    id:'/',
+    id:'/dashboard',
     orientation:'any',
-    display_override:['window-controls-overlay'],
+    display_override:['window-controls-overlay', 'standalone'],
     theme_color: "#fff",
     background_color: "#fff",
     display: "standalone",
