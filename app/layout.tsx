@@ -29,7 +29,7 @@ const Morvarid = localFont({
 export const metadata: Metadata = {
   title:{
     template: "%s | آموزشگاه رویش",
-    default: "تدریس درجه یک زبان های خارجه و ترجمه حرفه ای | آموزشگاه زبان خارجه رویش"
+    default: "ترجمه یا تدریس حرفه ای زبان میخوای؟ | آموزشگاه زبان خارجه رویش"
   },
   openGraph:{
     siteName:"آموزشگاه زبان خارجه رویش",

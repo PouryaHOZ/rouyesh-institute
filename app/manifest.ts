@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
  
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "آموزشگاه زبان رویش",
-    short_name: "زبان رویش",
+    name: "آموزشگاه زبان خارجه رویش",
+    short_name: "آموزشگاه رویش",
     description: "آموزش زبان های خارجه و ترجمه",
     start_url: "/",
     icons: [
