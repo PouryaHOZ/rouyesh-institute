@@ -6,6 +6,7 @@ import {Header, Footer} from '@/app/ui/header-footer-main'
 import Visibility from "./ui/main-layout-visibility";
 import './utils/consoleErrorOverride';
 import { GoogleAnalytics } from '@next/third-parties/google'
+import CanonicalUrl from "./ui/canonical-url";
 
 const IranSans = localFont({
   src: "./fonts/IRANSansXV.woff",
@@ -50,6 +51,7 @@ export default function RootLayout({
       <head>
       <meta name="google-site-verification" content="kwIp4Q-9Q6eXoZODnPlCbRND7mfVAkTQ6yiVUMqNAI0" />
       <GoogleAnalytics gaId="G-EH8HEM0KWT"/>
+      <CanonicalUrl/>
       </head>
       <body
         className={`${IranSans.variable} ${Khodkar.variable} ${BZiba.variable} ${Morvarid.variable} font-iransans-num font-iransans antialiased`}
