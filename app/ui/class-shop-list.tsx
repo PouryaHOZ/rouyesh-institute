@@ -11,7 +11,7 @@ export function ClassShopList({ t }: { t: number }){
 				<div className={"aspect-[16/9] flex flex-col gap-2 w-72 pb-2 border-solid border-8 rounded-2xl shadow-md items-center justify-evenly m-4 "
 					+ (t===0?" bg-sky-50 border-blue-300 ":" bg-amber-50 border-amber-300 ")
 				}>
-				<Image quality={1} src={Logo} className="size-16" alt="آموزشگاه رویش"/>
+				<Image width={64} height={64} src={Logo} className="size-16" alt="آموزشگاه رویش"/>
 				<h1 className="font-bold text-3xl w-full text-center shadow-sm pb-2">{e.title}</h1>
 				<div className=" px-2">
 					{e.features.map((e,i)=>{

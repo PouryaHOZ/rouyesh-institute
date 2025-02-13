@@ -37,7 +37,7 @@ export async function Header(){
     : '';
 
 	return(<header className="h-16 flex w-screen shadow-lg bg-cyan-400 fixed items-center justify-between px-4 sm:px-0 sm:justify-around backdrop-blur-md z-50">
-		<Link className="sm:w-16 w-24 z-20" href="/"><Image quality={1} src={Logo} alt="آموزشگاه رویش"/></Link>
+		<Link className="sm:w-16 w-24 z-20" href="/"><Image height={64} width={64} src={Logo} alt="آموزشگاه رویش"/></Link>
 		<Nav list={navBttnList}/>
 		<Link className="link text-nowrap border-2 w-fit relative bg-white border-amber-300 rounded-lg p-2 z-20 h-fit hover:bg-amber-50 focus:bg-amber-100 focus:ring focus:ring-amber-50"
 			href={isSession?"/dashboard":"/auth/login"}>
@@ -76,14 +76,14 @@ export function Footer(){
 					</div>
 				</div>
 				{/*<iframe title="institute-address-over-map" className="w-full sm:w-[300px] rounded-2xl shadow-md mx-auto lg:mr-auto" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3267.3222767826414!2d50.3539722!3d35.0236667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzXCsDAxJzI1LjIiTiA1MMKwMjEnMTQuMyJF!5e0!3m2!1sen!2s!4v1731311279453!5m2!1sen!2s" width="300" height="300" style={{border:0}} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>*/}
-				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="w-fit sm:w-[300px] rounded-2xl shadow-md mx-auto lg:mr-auto"><Image quality={100} src={instituteLocationGmaps} alt=""/></Link>
+				<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="w-fit sm:w-[300px] rounded-2xl shadow-md mx-auto lg:mr-auto"><Image height={300} width={300} src={instituteLocationGmaps} alt=""/></Link>
 			</div>
 		</div></div>
 		<Link href="https://maps.app.goo.gl/gCtuXYquPZVzW4q38" className="link flex w-fit flex-row-reverse border-b-2 border-amber-400 pb-2 items-end h-fit">آدرس: ساوه، میدان مادر، خیابان شریعتی 12، کوچه داروخانه شبانه روزی<MapPinIcon className="size-8 inline-block mr-4"/></Link>
 	</footer>
 	<div className="flex flex-col relative bg-sky-400">
 		<p className="relative pt-2 bottom-[18px] w-fit text-center text-gray-700 mx-auto px-6 bg-sky-400 rounded-3xl">تمام حقوق برای <span className="font-bold text-black">آموزشگاه زبان رویش</span> محفوظ است.</p>
-		<p className="text-gray-700 text-center flex gap-2 justify-center items-center">طراحی و توسعه، <span className="font-bold text-black">پوریا حبیب اله زاده</span><Image src={PouryaHOZ} className="rounded-full size-12" alt=""/></p>
+		<p className="text-gray-700 text-center flex gap-2 justify-center items-center">طراحی و توسعه، <span className="font-bold text-black">پوریا حبیب اله زاده</span><Image src={PouryaHOZ} height={48} width={48} className="rounded-full size-12" alt=""/></p>
 	</div>
 	</>)
 }

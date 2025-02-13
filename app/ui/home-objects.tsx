@@ -4,8 +4,8 @@ import {BannerShowcase} from '@/app/ui/banner-showcase';
 import Link from 'next/link';
 import ImageShowcase from '@/app/ui/image-showcase';
 import { StaticImageData } from 'next/image';
-import classImage from '@/public/img/illustration of an english class.png'
-import translationImage from '@/public/img/a man writing.png'
+import classImage from '@/public/img/illustration-of-an-english-class-optimized.png'
+import translationImage from '@/public/img/a-man-writing-optimized.png'
 import Image from 'next/image'
 
 export function IntroductionBanner({
@@ -39,8 +39,8 @@ export function HomeTopFloatingTexts(){
 export function IntroductionBanners(){
 	return(<>
 	<div className="bg-sky-200 w-full"><ShowOnView>
-		<div className="min-m-5 container mx-auto flex-col items-center justify-evenly pb-5 px-6 rounded-2xl border-solid border-4 shadow-md flex  bg-[rgb(255,236,216)] border-[rgb(255,209,169)]">
-		<Image quality={1} className="md:left-36 -top-36 relative md:size-[500px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
+		<div className="min-m-5 container  mx-auto flex-col items-center justify-evenly pb-5 px-6 rounded-2xl border-solid border-4 shadow-md flex  bg-[rgb(255,236,216)] border-[rgb(255,209,169)]">
+		<Image width={500} height={500} className="md:left-36 -top-36 relative md:size-[500px]" alt="" style={{objectFit:"contain"}} src={classImage}/>
 			<div className="flex flex-col flex-wrap w-full sm:w-[500px] sm:px-10 gap-5">
 					<h1 className="ml-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">کلاس های متنوع!</h1>
 					<h1 className="mr-auto relative bottom-16 text-4xl text-center font-bold text-[rgb(219,102,0)]">زبان های متنوع!</h1>
@@ -66,7 +66,7 @@ export function IntroductionBanners(){
 				<Link className="link text-2xl" href='/translation'>بیشتر بدانید</Link>
 			</div>
 				<h1 className="text-4xl font-bold text-[#299900] bottom-16 relative">ترجمه حرفه ای!</h1>
-			<Image quality={1} className="md:left-36 -top-36 relative md:size-[500px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
+			<Image width={500} height={500} className="md:left-36 -top-36 relative md:size-[500px]" alt="" style={{objectFit:"contain"}} src={translationImage}/>
 		</div>
 	</ShowOnView></div>
 	<div className="bg-teal-200 w-full py-10"><ShowOnView>
